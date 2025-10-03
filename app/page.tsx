@@ -5,6 +5,9 @@ import LiveSessions from "./components/LiveSessions"
 import BusinessGrowthSection from "./components/BusinessGrowth"
 import FlagshipPrograms from "./components/FlagshipPrograms"
 import ClientLogos from "./components/ClientLogos"
+import HowSamagraHelps from "./components/HowSamagraHelps"
+import ClientTestimonial from "./components/ClientTestimonial"
+import YoutubeVideos from "./components/YoutubeVideos"
 
 
 export default function Home() {
@@ -15,6 +18,9 @@ export default function Home() {
       <BusinessGrowthSection />
       <FlagshipPrograms />
       <ClientLogos />
+      <HowSamagraHelps />
+      <ClientTestimonial />
+      <YoutubeVideos />
     </>
   )
 }
