@@ -874,7 +874,7 @@ line-height: 150%; /* 24px */
   /* Optional padding & sizing */
   padding: 20px;
   width: 388px;
-  height: 134px;
+  height: 160px;
 
   position: relative;
   z-index: 10;
@@ -897,6 +897,141 @@ line-height: 150%; /* 24px */
   font-weight: 400;
   line-height: 120%; /* 28.8px */
 }
+
+
+.playButton {
+  width: 48px; /* w-12 */
+  height: 48px; /* h-12 */
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.playButton svg {
+  color: #002B6B;
+  transition: color 0.3s ease;
+}
+
+.playButton:hover {
+  background-color: #00B0EE;
+}
+
+.playButton:hover svg {
+  color: #ffffff;
+}
+
+.arrowButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: #F3F4F6; /* light gray */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.arrowButton:hover {
+  background-color: #00B0EE;
+}
+
+.arrowButton svg {
+  color: #4b5563; /* text-gray-700 */
+  transition: color 0.3s ease;
+}
+
+.arrowButton:hover svg {
+  color: #ffffff; /* change icon color on hover */
+}
+
+.videoScrollWrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.videoScrollContainer {
+  display: flex;
+  gap: 24px; /* spacing between cards */
+  animation: scrollLeft 30s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); /* scroll half of total width, adjust if needed */
+  }
+}
+
+.videoCardDuplicate {
+  flex-shrink: 0;
+}
+
+.spaceHeading {
+  color: var(--neutral-neutral-900, #1E242C);
+  text-align: center;
+  font-family: "Microsoft Sans Serif", sans-serif;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  margin-bottom: 16px;
+}
+.spaceSection {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+  margin: 80px auto; /* separate from above components */
+  overflow: hidden;
+  width: 100%;
+  max-width: 1200px; /* box width */
+  border-radius: 40px; /* rounded box */
+  background: #ffffff; /* main box background */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.spaceBackground {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1300px;
+  height: 1346.368px;
+  border-radius: 1346.368px;
+  background: linear-gradient(152deg, #fff 62.37%, #273682 82.7%);
+  filter: blur(178.232px);
+  z-index: 0;
+}
+
+.spaceContent {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 800px;
+}
+.spaceParagraph {
+  color: var(--neutral-neutral-600, #414D60);
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  max-width: 42rem;
+  margin: 0 auto 32px;
+}
+
+
 
 /* iPad: max-width 1024px */
 @media (max-width: 1024px) {
