@@ -8,6 +8,8 @@ import ClientLogos from "./components/ClientLogos"
 import HowSamagraHelps from "./components/HowSamagraHelps"
 import ClientTestimonial from "./components/ClientTestimonial"
 import YoutubeVideos from "./components/YoutubeVideos"
+import FaqAndCommunity from "./components/FaqAndCommunity"
+import SpaceCommunitySection from "./components/SpaceCommunitySection"
 
 
 export default function Home() {
@@ -21,6 +23,8 @@ export default function Home() {
       <HowSamagraHelps />
       <ClientTestimonial />
       <YoutubeVideos />
+      <FaqAndCommunity />
+      <SpaceCommunitySection />
     </>
   )
 }
