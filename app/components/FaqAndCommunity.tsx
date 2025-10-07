@@ -23,7 +23,7 @@ export default function FaqAndCommunity() {
       style={{ marginLeft: "-80px" }}
     >
       {/* FAQ Section */}
-      <section className="w-full max-w-5xl mx-auto py-20 px-4">
+      <section className="w-full max-w-5xl mx-auto py-20 px-0">
         <h2
           style={{
             color: "var(--neutral-neutral-900, #1E242C)",
@@ -39,7 +39,7 @@ export default function FaqAndCommunity() {
         </h2>
 
         {/* ✅ FIX — Split into 2 columns manually */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-50">
           {Array.from({ length: 2 }).map((_, col) => (
             <div key={col} className="flex flex-col gap-6">
               {faqs
@@ -61,7 +61,7 @@ export default function FaqAndCommunity() {
                         isOpen
                           ? "bg-[#F3F8FF] border-[#BBD6FF] shadow-[0_4px_30px_rgba(0,43,107,0.15)]"
                           : "border-[#EDEEF0] bg-white"
-                      } p-6 transition-all duration-300 flex`}
+                      } p-6 w-145 transition-all duration-300 flex`}
                     >
                       {/* Number */}
                       <span

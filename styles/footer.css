@@ -1,0 +1,211 @@
+/* footer.css */
+
+/* Main Footer */
+.footer {
+  position: relative;
+  width: 100%;
+  padding: 4rem 2.5rem;
+  overflow: hidden;
+  color: #1E242C;
+  background: radial-gradient(circle at 20% 80%, rgba(0,43,107,0.25) 0%, #fff 70%);
+  backdrop-filter: blur(40px);
+}
+
+/* Background Blur Effects */
+.footer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 0% 100%, rgba(0,43,107,0.3) 0%, #fff 70%);
+  filter: blur(160px);
+}
+
+/* Footer Grid Layout */
+.footer-grid {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+/* Column Headings */
+/* Footer Column Headings */
+.footer-column h3 {
+  color: var(--neutral-neutral-900, #1E242C);
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%; /* 30px */
+  margin-bottom: 12px; /* spacing below heading */
+  margin-top: 25px; /* remove default top margin */
+}
+
+/* Footer Column List Items */
+.footer-column ul li {
+  color: var(--neutral-neutral-600, #414D60);
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 24px */
+  margin-bottom: 8px; /* spacing between list items */
+  list-style: none; /* optional: remove bullets */
+}
+
+
+/* Column 1 (Logo & Contact) */
+.footer-logo-contact {
+  margin-top: -3rem;
+  margin-bottom: 10px;
+}
+
+.footer-logo-contact img {
+  margin-bottom: -1rem;
+}
+
+.footer-logo-contact p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0.125rem 0;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 3rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  justify-content: space-between;
+  
+}
+
+.footer-bottom p {
+  color: #000;
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 24px */
+  margin: 0; /* optional: remove default margin */
+ 
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rem; /* spacing between columns */
+}
+.footer-columns h3,
+.footer-columns li {
+  white-space: nowrap; /* prevents text from wrapping to next line */
+}
+
+.footer-socials {
+  position: absolute;
+  right: -25px; /* distance from the right edge of the screen */
+  top: 50%; 
+  transform: translateY(-50%); /* vertically center it in the footer */
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-socials svg {
+  width: 20px;   /* optional: control width */
+  height: 20px;  /* optional: control height */
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-socials svg:hover {
+  color: #002B6B;
+}
+/* Footer Contact Text */
+.footer-logo-contact p {
+  display: inline-flex;       /* Keep strong + text in one line */
+  align-items: center;        /* Vertically center if needed */
+  gap: 4px;                   /* Small space between strong and text */
+  color: #282828;             /* Normal text color */
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;           /* normal text */
+  line-height: 150%;          /* 24px */
+  margin: 0.125rem 0;         /* spacing between lines */
+  white-space: nowrap;        /* Prevent line break */
+}
+
+.footer-logo-contact p strong {
+  color: #282828;             /* strong text color */
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;           /* bold */
+  line-height: 150%;          /* 24px */
+}
+
+
+/* Footer Column Responsiveness */
+@media (max-width: 640px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+     align-items: center;
+    text-align: center;
+  }
+
+  .footer-logo-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers horizontally */
+    text-align: center;  /* centers text inside the div */
+    margin: 0 auto;      /* optional, ensures proper centering */
+  }
+
+  .footer-logo-contact p {
+    text-align: center; /* ensure the <p> text is centered */
+  }
+   .footer-bottom {
+    flex-direction: column; /* stack items vertically */
+    align-items: center;    /* center all items horizontally */
+    gap: 1rem;              /* spacing between p and socials */
+  }
+
+  .footer-bottom p {
+    text-align: center;     /* center only on small screens */
+  }
+
+  .footer-socials {
+    position: static;       /* remove absolute positioning */
+    transform: none;        /* reset transform */
+    margin-top: 0.5rem;     /* optional spacing from p tag */
+  }
+}
+
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .footer-columns {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 5rem; /* spacing between columns */
+    text-align: left;
+    margin-left: 100px;
+    width: 100%;
+  }
+   .footer-bottom {
+    margin-left: 100px;
+  }
+
+  .footer-socials {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+}
