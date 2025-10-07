@@ -8,7 +8,8 @@ export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="relative bg-gradient-to-b from-[#7B61EB] via-[#a78bfa] to-white">
+   <header className="relative bg-gradient-to-b from-[#002B6B]/80 via-[#4C6FBF]/30 to-[#EDEDED]/80">
+
       {/* Navbar */}
       <nav className="container mx-auto flex justify-between items-center px-6 py-4 relative">
         {/* Logo */}
@@ -51,7 +52,7 @@ export default function Hero() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-[#7B61EB] flex flex-col items-center py-4 gap-4 md:hidden z-50">
+          <div className="absolute top-full left-0 w-full bg-[#002B6B] flex flex-col items-center py-4 gap-4 md:hidden z-50 text-white">
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
             <Link href="/services">Services</Link>
@@ -78,7 +79,7 @@ export default function Hero() {
 
         <h1 className={styles.heroHeading}>
           <span>Transform Your</span><br />
-          <span>Business, Leadership & Life</span><br />
+          <span>Business, Leadership Life</span><br />
           <span>with Samagra</span>
         </h1>
 

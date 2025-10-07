@@ -10,6 +10,7 @@ import ClientTestimonial from "./components/ClientTestimonial"
 import YoutubeVideos from "./components/YoutubeVideos"
 import FaqAndCommunity from "./components/FaqAndCommunity"
 import SpaceCommunitySection from "./components/SpaceCommunitySection"
+import Footer from "./components/Footer"
 
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <YoutubeVideos />
       <FaqAndCommunity />
       <SpaceCommunitySection />
+      <Footer />
     </>
   )
 }
