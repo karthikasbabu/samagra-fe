@@ -5,8 +5,8 @@ import Image from "next/image";
 
 export default function BusinessGrowthSection() {
   return (
-    <section className={styles.businessGrowthSection}>
-      <h2 className={styles.businessHeading}>
+    <section className={`${styles.businessGrowthSection} bg-white`}>
+      <h2 className={`${styles.businessHeading} text-black`}>
         Ready to Grow Your Business?
       </h2>
       <p className={styles.businessSubheading}>

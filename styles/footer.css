@@ -57,6 +57,11 @@
   list-style: none; /* optional: remove bullets */
 }
 
+.footer-logo-contact .logo {
+  content: url('/images/blue-logo.png'); /* Light mode logo */
+  width: 180px;
+  height: auto;
+}
 
 /* Column 1 (Logo & Contact) */
 .footer-logo-contact {
@@ -154,6 +159,14 @@
 
 /* Footer Column Responsiveness */
 @media (max-width: 640px) {
+ .footer {
+  background: radial-gradient(circle at top, rgba(0, 43, 107, 0.3) 0%, #ffffff 70%);
+}
+
+.footer-bg {
+  background: radial-gradient(circle at top, rgba(0, 43, 107, 0.3) 0%, #ffffff 70%);
+}
+
   .footer-columns {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -425,4 +438,15 @@
   font-weight: 700;           /* bold */
   line-height: 150%;          /* 24px */
 }
+}
+
+
+
+ /* Dark mode override */
+@media (prefers-color-scheme: dark) {
+  .footer-logo-contact .logo {
+    content: url('/images/white-logo.png'); /* Dark mode logo */
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
 }
