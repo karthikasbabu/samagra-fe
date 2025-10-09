@@ -44,18 +44,7 @@ export default function YoutubeVideos() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header with title + arrows */}
         <div className="flex items-center justify-between mb-10">
-          <h2
-            style={{
-              color: "var(--neutral-neutral-900, #1E242C)",
-              textAlign: "center",
-              fontFamily: "Microsoft Sans Serif",
-              fontSize: "56px",
-              fontStyle: "normal",
-              fontWeight: 400,
-              lineHeight: "120%", // 67.2px
-              margin: 0
-            }}
-          >
+          <h2 className={styles.youtubeTitle}>
             Our Latest Youtube Videos
           </h2>
 
