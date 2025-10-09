@@ -223,13 +223,13 @@
   }
 }
 /* ===== Dark Mode Fix for Navbar ===== */
-@media (prefers-color-scheme: dark) {
+/**@media (prefers-color-scheme: dark) {
   .homeNav {
-    color: #fff !important; /* light gray text for visibility */
+    color: #fff !important; /* light gray text for visibility 
   }
 
   .homeNav li:hover {
-    color: #00B0EE !important; /* keep hover white for clarity */
+    color: #00B0EE !important; /* keep hover white for clarity 
   }
   .heroHeading{
     color: #fff !important;
@@ -240,7 +240,7 @@
   .heroSubtext{
     color: #fff;
   }
-}
+} */
 
 
 /*  Mobile (max-width: 500px) */
