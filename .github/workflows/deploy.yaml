@@ -17,6 +17,7 @@ jobs:
           username: ${{ secrets.DEV_SSH_USER }}
           key: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
           script: |
+            set -e
             cd /NI/samagra.beta/samagra-fe || exit 1
 
             # Ensure we are on develop branch
