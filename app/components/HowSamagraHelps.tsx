@@ -5,22 +5,13 @@ import styles from '../../styles/Home.module.css'
 
 export default function HowSamagraHelps() {
   return (
-    <section className="w-full bg-white py-16">
+   <section className={`howSamagraSection ${styles.howSamagraSection}`}>
+
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-12 items-center">
         
         {/* Left Side Content */}
         <div className="space-y-8">
-          <h2
-  className="tracking-tight whitespace-nowrap"
-  style={{
-    color: "var(--neutral-neutral-900, #1E242C)",
-    fontFamily: '"Microsoft Sans Serif", sans-serif',
-    fontSize: "56px",
-    fontStyle: "normal",
-    fontWeight: "400",
-    lineHeight: "120%",
-  }}
->
+          <h2 className={`${styles.howSamagraHeading} tracking-tight`}>
   How Samagra Helps You Grow
 </h2>
 
@@ -172,21 +163,7 @@ export default function HowSamagraHelps() {
     />
 
     {/* Member Counter Badge (overlapping both images) */}
-    <div
-  className="absolute flex items-center gap-3 bg-white shadow-lg rounded-2xl"
-  style={{
-    width: "276px",
-    height: "56px",
-    bottom: "108px", // half overlaps outside the images
-    left: "-230px",  // positions starting from bottom of left image
-    padding: "16px",  // padding on all sides
-    borderRadius: "20px",
-    border: "1px solid var(--neutral-neutral-50, #EDEEF0)",
-    background: "var(--Pure-White-FFFFFF, #FFF)",
-    boxShadow: "10px 25px 100px 0 rgba(0, 43, 107, 0.25)",
-  }}
->
-  {/* Profile Images */}
+  <div className={`${styles.memberBadge}`}>
   <div className="flex -space-x-3">
     <Image
       src="/images/happymember-1.png"
@@ -211,35 +188,13 @@ export default function HowSamagraHelps() {
     />
   </div>
 
-  {/* Text */}
-  <p className="text-gray-800 font-medium text-sm leading-tight">
-    <span
-      style={{
-        color: "var(--Primary, #06F)",
-        fontFamily: "Manrope",
-        fontSize: "20px",
-        fontStyle: "normal",
-        fontWeight: 700,
-        lineHeight: "150%", // 30px
-      }}
-    >
-      500+
-    </span>
+  <p>
+    <span>500+</span>
     <br />
-    <span
-      style={{
-        color: 'var(--neutral-neutral-600, #414D60)',
-        fontFamily: 'Manrope, sans-serif',
-        fontSize: '14px',
-        fontStyle: 'normal',
-        fontWeight: 600,
-        lineHeight: '150%', // 21px
-      }}
-    >
-      Happy Members
-    </span>
+    <span>Happy Members</span>
   </p>
 </div>
+
 
   </div>
 </div>
