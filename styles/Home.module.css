@@ -222,7 +222,25 @@
     transform: translateY(0);
   }
 }
+/* ===== Dark Mode Fix for Navbar ===== */
+@media (prefers-color-scheme: dark) {
+  .homeNav {
+    color: #fff !important; /* light gray text for visibility */
+  }
 
+  .homeNav li:hover {
+    color: #00B0EE !important; /* keep hover white for clarity */
+  }
+  .heroHeading{
+    color: #fff !important;
+  }
+  .bookButton{
+    color: #00B0EE;
+  }
+  .heroSubtext{
+    color: #fff;
+  }
+}
 
 
 /*  Mobile (max-width: 500px) */
@@ -1059,43 +1077,57 @@ font-weight: 500;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;          /* spacing between each item */
-    padding: 0 16px;      /* prevent cards from touching edges */
+    gap: 1.5rem;
+    padding: 0 6px;
   }
 
-  /* Stack left and right features properly */
+  /* Left and Right Features */
   .leftFeatureCard,
   .rightFeatureCard {
-    position: static;      /* remove absolute positioning */
+    position: static;
     width: 100%;
-    max-width: 360px;
+    max-width: 100%; /* <-- allow full width on small screens */
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;            /* spacing between cards inside left/right */
-  }
-  .businessHeading{
-    font-size: 36px;
-  }
-  .businessSubheading{
-    font-size: 16px;
-  }
-  /* Center card */
-  .centerCard {
-    width: 100%;
-    max-width: 360px;
-    margin: 1rem 0;       /* spacing from top/bottom */
+    gap: 1rem;
   }
 
-  /* All feature cards, horizontal cards, small cards */
+  .businessHeading {
+    font-size: 36px;
+  }
+
+  .businessSubheading {
+    font-size: 16px;
+  }
+
+  /* Center card */
+  .centerCard {
+    align-items: center;
+    width: 100%;
+    max-width: 100%; /* <-- allow full width */
+    margin: 1rem 0;
+  }
+
+  /* All feature cards */
   .featureCard,
   .featureCardCenter,
   .featurehorizontalCard,
   .smallFeatureCard {
     width: 100%;
-    max-width: 360px;
-    margin-bottom: 1rem;   /* spacing between stacked cards */
+    max-width: 100%;  /* <-- make them expand fully to fit text */
+    margin-bottom: 1rem;
+    padding: 1rem;    /* optional: add some padding inside cards */
+    box-sizing: border-box; /* ensure padding doesn’t break layout */
   }
+.featureCardCenter{
+  height: auto;
+}
+  
+.smallfeatureTextWrapper{
+  width: 100%;
+padding-right: 10px;
+}
 
   /* Optional: text/video padding adjustments */
   .centerCardVideo {

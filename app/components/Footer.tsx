@@ -14,12 +14,9 @@ export default function Footer() {
         {/* Column 1: Logo & Contact */}
         <div className="footer-columns">
         <div className="footer-logo-contact">
-          <Image
-            src="/images/blue-logo.png"
-            alt="Samagra Logo"
-            width={180}
-            height={60}
-          />
+  <img src="/images/blue-logo.png" alt="Samagra Logo" className="logo" />
+
+
          <p><strong>Corporate Head Office:</strong> Kochi, Kerala, India.</p>
 <p><strong>Phone:</strong> +91 98765 43210</p>
 <p><strong>WhatsApp:</strong> +91 98765 43210</p>
