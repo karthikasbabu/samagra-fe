@@ -35,6 +35,10 @@ export default function BusinessGrowthSection() {
               <p className={styles.smallfeatureText}>Entrepreneurs supported</p>
             </div>
           </div>
+           <div className={`absolute -bottom-28 left-1/2 transform translate-x-5/6 ${styles.hideOnSmallerScreens}`}>
+  <Image src="/images/businessgrowth-arrow2.svg" alt="Arrow" width={95} height={95} />
+</div>
+
         </div>
 
         {/* Center Video */}
@@ -45,6 +49,15 @@ export default function BusinessGrowthSection() {
 
         {/* Right Features */}
         <div className={styles.rightFeatureCard}>
+        <div className={`absolute -top-26 right-0 transform -translate-x-21/9 ${styles.hideOnSmallerScreens}`}>
+  <Image
+    src="/images/businessgrowth-arrow1.svg"
+    alt="Arrow"
+    width={95}
+    height={95}
+  />
+</div>
+
           <div className={styles.featurehorizontalCard}>
             <div className="m-0">
               <Image src="/images/message-icon.svg" alt="Message Icon" width={48} height={48} />
