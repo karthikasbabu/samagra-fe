@@ -69,7 +69,7 @@
   transition: color 0.3s ease;
 }
 
-.arrowCircle {
+.bookButton .arrowCircle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,7 +86,7 @@
   background-color: #fff;
 }
 
-.arrowIcon {
+.bookButton .arrowIcon {
   width: 16px;
   height: 16px;
   color: #083F9B;
@@ -135,17 +135,18 @@
 }
 /* Hero Badge */
 .heroBadge {
-  display: inline-block;
+  display: inline-flex;       /* changed from inline-block to inline-flex */
+  align-items: center;        /* vertically centers icon and text */
   background-color: white;
   color: #002B6B;
   font-family: 'Manrope', sans-serif;
-  font-size: 16px;       /* corresponds to text-sm */
-  font-weight: 400;       /* corresponds to font-medium */
-  padding: 8px 24px; /* px-6 py-2 */
-  border-radius: 24px;  /* rounded-full */
- 
-  margin-bottom: 1.5rem; /* mb-6 */
-  align-items: center;
+  font-size: 16px;            /* text-sm */
+  font-weight: 400;           /* font-medium */
+  padding: 8px 24px;          /* px-6 py-2 */
+  border-radius: 24px;        /* rounded-full */
+  width: 400px;
+  margin-bottom: 1.5rem;      /* mb-6 */
+  gap: 8px;                   /* space between icon and text */
 }
 
 /* Hero Heading */
@@ -272,7 +273,7 @@
     font-size: 14px; /* optional: scale down text inside Book Webinar */
   }
 
-  .arrowCircle {
+  .bookArrowCircle {
     width: 26px;
     height: 26px;
   }
@@ -287,6 +288,7 @@
     font-size: 13px;
     padding: 6px 16px;
     margin-bottom: 1rem;
+    width: fit-content;
   }
  .heroHeading {
     font-size: 36px !important;
@@ -362,6 +364,7 @@
     font-size: 13px;
     padding: 6px 16px;
     margin-bottom: 1rem;
+    width: fit-content;
   }
  .heroHeading {
     font-size: 1.6rem !important;
@@ -1263,6 +1266,12 @@ padding-right: 10px;
     margin-bottom: 2rem;
   }
 }
+@media (max-width: 1228px) {
+  .hideOnSmallerScreens {
+    display: none;
+  }
+}
+
 
 
 
@@ -1378,9 +1387,9 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   align-items: center;
   padding: 8px 20px;
   border-radius: 100px;
-  border: 1px solid #04016C;
+  border: 1px solid #414D88;
   background-color: inherit;
-  color: #04016C;
+  color: #414D88;
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   font-weight: 700;
@@ -1401,21 +1410,23 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   margin-left: auto;  /* pushes arrow to right edge */
 }
 
-.arrowCircle {
+.programCard .arrowCircle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #04016C;
+  background-color: #414D88;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  margin-left: 8px;
+  margin-right: -12px;
 }
 
-.arrowIcon {
+.programCard .arrowIcon {
   width: 16px;
   height: 16px;
-  color: #1697EF;
+  color: #fff;
   transition: all 0.3s ease;
 }
 

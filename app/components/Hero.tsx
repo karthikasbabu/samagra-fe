@@ -1,14 +1,17 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "../../styles/Home.module.css";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="relative bg-gradient-to-b from-[rgb(39,29,113)]/80 via-[#4C6FBF]/30 to-[#EDEDED]/80">
+    <header className="relative bg-gradient-to-b from-[#263684]/80 via-[#A9AFCD]/30 to-[#fff]/80">
+      
       {/* Navbar */}
      <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
 
@@ -25,11 +28,18 @@ export default function Hero() {
         {/* Desktop Links (visible from 821px and above) */}
         <ul className={`${styles.homeNav} hidden min-[821px]:flex gap-8 lg:gap-6`}>
           <li><Link href="/">Home</Link></li>
-          <li><Link href="/about">About</Link></li>
-          <li><Link href="/services">Services</Link></li>
+         <li>
+  <Link
+    href="/about"
+    onClick={(e) => e.preventDefault()} // stops navigation
+  >
+    About
+  </Link>
+</li>
+          <li><Link href="/services" onClick={(e) => e.preventDefault()} >Services</Link></li>
           <li><Link href="/contact">Contact Us</Link></li>
-          <li><Link href="/books">Books</Link></li>
-          <li><Link href="/more">More</Link></li>
+          <li><Link href="/books" onClick={(e) => e.preventDefault()} >Books</Link></li>
+          <li><Link href="/more" onClick={(e) => e.preventDefault()} >More</Link></li>
         </ul>
 
         {/* Buttons (desktop only, hidden up to 820px) */}
@@ -58,11 +68,11 @@ export default function Hero() {
         {isMenuOpen && (
           <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[820.9px]:flex hidden z-50 text-white">
             <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/services">Services</Link>
+            <Link href="/about" onClick={(e) => e.preventDefault()} >About</Link>
+            <Link href="/services" onClick={(e) => e.preventDefault()} >Services</Link>
             <Link href="/contact">Contact Us</Link>
-            <Link href="/books">Books</Link>
-            <Link href="/more">More</Link>
+            <Link href="/books" onClick={(e) => e.preventDefault()} >Books</Link>
+            <Link href="/more" onClick={(e) => e.preventDefault()} >More</Link>
 
             <button className={styles.bookButton}>
               <span className={styles.buttonText}>Book Webinar</span>
@@ -79,26 +89,40 @@ export default function Hero() {
       {/* Hero Section */}
       <div className="container mx-auto px-6 text-center py-24">
         <span className={styles.heroBadge}>
-          Your #1 Platform for Business Development
-        </span>
+  <Image src="/images/herobadge-icon.svg" alt="Icon" width={20} height={20} />
+  Your #1 Platform for Business Development
+</span>
+
+
 
        <h1 className={styles.heroHeading}>
-  Transform Your Business, Leadership & Life with Samagra
+  Transform Your<br />
+   Business, Leadership & <br />
+ Life with Samagra
 </h1>
-
         <p className={styles.heroSubtext}>
           Expert-led webinars, programs, and coaching designed for <br />
           entrepreneurs & leaders.
         </p>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-4 mt-6">
-          <button className="px-6 py-3 rounded-full border border-white text-white hover:bg-white hover:text-[#7B61EB] transition">
-            Business Ideas
-          </button>
-          <button className="px-6 py-3 rounded-full bg-white text-[#7B61EB] hover:bg-gray-100 transition shadow-lg">
-            Explore Our Services
-          </button>
-        </div>
+    <div className="flex justify-center items-center mt-6 font-[Manrope]">
+  <div className="relative w-max flex flex-col sm:block gap-3"> {/* Stack on small screens */}
+    
+    {/* White base pill */}
+    <div className="bg-white border border-gray-300 rounded-full px-6 py-3 flex justify-start items-center w-[230px] sm:w-[380px] h-[56px] z-0">
+      <span className="text-black font-semibold text-left text-[20px] ml-4">
+        Business ideas
+      </span>
+    </div>
+
+    {/* Blue button */}
+    <button className="w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 bg-[#00B2FF] text-white font-semibold text-[18px] hover:bg-[#009BE0] rounded-full shadow-md flex justify-center items-center transition transform sm:translate-x-3/4 z-10">
+      Explore Our Services
+    </button>
+  </div>
+</div>
+
+
       </div>
     </header>
   );

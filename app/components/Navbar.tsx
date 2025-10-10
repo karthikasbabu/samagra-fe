@@ -23,11 +23,11 @@ export default function Navbar() {
       {/* Desktop Links */}
       <ul className={`${styles.homeNav} hidden min-[821px]:flex gap-8 lg:gap-6`}>
         <li><Link href="/">Home</Link></li>
-        <li><Link href="/about">About</Link></li>
-        <li><Link href="/services">Services</Link></li>
+        <li><Link href="/about" onClick={(e) => e.preventDefault()} >About</Link></li>
+        <li><Link href="/services" onClick={(e) => e.preventDefault()} >Services</Link></li>
         <li><Link href="/contact">Contact Us</Link></li>
-        <li><Link href="/books">Books</Link></li>
-        <li><Link href="/more">More</Link></li>
+        <li><Link href="/books" onClick={(e) => e.preventDefault()} >Books</Link></li>
+        <li><Link href="/more" onClick={(e) => e.preventDefault()} >More</Link></li>
       </ul>
 
       {/* Desktop Buttons */}
