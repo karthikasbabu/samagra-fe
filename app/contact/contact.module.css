@@ -2,14 +2,15 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  font-family: 'Arial', sans-serif;
+  font-family: 'Manrope', sans-serif;
+  
 }
 
 .title {
   text-align: center;
   margin-bottom: 2rem;
   font-size: 56px;
-  font-weight: 500;
+  font-weight: 700;
   color: #002B6B;
 }
 
@@ -89,7 +90,7 @@
 }
 
 .submitButton {
-  background-color: #002B6B;
+  background-color: #00B0EE;
   color: white;
   padding: 0.75rem 1.5rem;
   border: none;
@@ -100,7 +101,7 @@
 }
 
 .submitButton:hover {
-  background-color: #0050a0;
+  background-color: #003BB3;
 }
 
 /* Responsive: stack columns on smaller screens */

@@ -1,0 +1,157 @@
+.aboutPage {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Hero Section */
+.heroSection {
+  background: linear-gradient(
+  to bottom,
+  rgba(38, 54, 132, 0.8),
+  rgba(169, 175, 205, 0.3),
+  rgba(255, 255, 255, 0.8)
+);
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.heroContainer {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #002B6B;
+}
+
+.heroText {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+  color: black;
+  font-weight: 400;
+}
+
+/* Who We Are */
+.whoWeAre {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+@media (min-width: 1024px) {
+  .whoWeAre {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 1rem;
+}
+
+.sectionText {
+  color: #4b5563;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.teamImage {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Mission & Vision */
+.missionVisionSection {
+  background-color: #f9fafb;
+  padding: 4rem 1rem;
+}
+
+.missionVisionGrid {
+  display: grid;
+  gap: 2rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .missionVisionGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.subHeading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 0.75rem;
+}
+
+/* Team Section */
+.teamSection {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.teamGrid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .teamGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.teamCard {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.teamCard:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.teamImageRound {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1rem;
+}
+
+.teamName {
+  font-weight: 600;
+  color: #002b6b;
+  font-size: 1.125rem;
+}
+
+.teamRole {
+  color: #6b7280;
+  font-size: 0.9rem;
+}

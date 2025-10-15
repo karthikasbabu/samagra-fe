@@ -3,6 +3,7 @@
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, ChangeEvent, FormEvent } from "react";
+import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
 
 interface FormData {
@@ -65,7 +66,6 @@ export default function ContactPage() {
       setErrors({});
       setSubmitted(true);
       console.log("Form submitted", formData);
-      // TODO: send formData to backend API
       setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
     }
   };
@@ -73,22 +73,44 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
+      <motion.main
+  className={styles.contactContainer}
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+>
 
-      <div className={styles.contactContainer}>
-        <h1 className={styles.title}>Contact Us</h1>
+        <motion.h1
+          className={styles.title}
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Contact Us
+        </motion.h1>
 
         <div className={styles.contactWrapper}>
           {/* Left: Contact Details */}
-          <div className={styles.contactDetails}>
+          <motion.div
+            className={styles.contactDetails}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Address</h3>
-              <p className={styles.detailText}>Samagra progressive learning solutions pvt ltd C.C. 56/367E1, Second floor, Illy's Arcade, Parampithara Cross Road, Panampilly Nagar,
-Cochin-682036</p>
+              <p className={styles.detailText}>
+                Samagra Progressive Learning Solutions Pvt Ltd<br />
+                C.C. 56/367E1, Second floor, Illy's Arcade,<br />
+                Parampithara Cross Road, Panampilly Nagar,<br />
+                Cochin - 682036
+              </p>
             </div>
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Contact Numbers</h3>
               <p className={styles.detailText}>+91 9656123000</p>
-              <p className={styles.detailText}> 0484 3510610</p>
+              <p className={styles.detailText}>0484 3510610</p>
             </div>
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Email</h3>
@@ -96,13 +118,19 @@ Cochin-682036</p>
             </div>
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Working Hours</h3>
-              <p className={styles.detailText}>Monday - Friday : 9:30AM - 05:30PM</p>
-            
+              <p className={styles.detailText}>Monday - Friday : 9:30 AM - 05:30 PM</p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Contact Form */}
-          <form className={styles.contactForm} onSubmit={handleSubmit}>
+          <motion.form
+            className={styles.contactForm}
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
             {submitted && <p className={styles.success}>Your message has been sent!</p>}
 
             <div className={styles.formGroup}>
@@ -170,24 +198,39 @@ Cochin-682036</p>
               {errors.message && <p className={styles.error}>{errors.message}</p>}
             </div>
 
-            <button type="submit" className={styles.submitButton}>Send Message</button>
-          </form>
+            <motion.button
+              type="submit"
+              className={styles.submitButton}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Send Message
+            </motion.button>
+          </motion.form>
         </div>
-      </div>
+    
+      </motion.main>
 
       {/* Google Maps Embed */}
-<div className={styles.mapContainer}>
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.379878012248!2d76.2943412!3d9.9571111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b08734651133b11%3A0x16af4dbaa90f132c!2sSamagra%20Progressive%20Learning%20Solutions%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1696893825460!5m2!1sen!2sin"
-    width="100%"
-    height="400"
-    style={{ border: 0 }}
-    allowFullScreen={true}
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-    title="Samagra Location"
-  ></iframe>
-</div>
+      <motion.div
+        className={styles.mapContainer}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+      >
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.379878012248!2d76.2943412!3d9.9571111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b08734651133b11%3A0x16af4dbaa90f132c!2sSamagra%20Progressive%20Learning%20Solutions%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1696893825460!5m2!1sen!2sin"
+          width="100%"
+          height="400"
+          style={{ border: 0 }}
+          allowFullScreen={true}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Samagra Location"
+        ></iframe>
+      </motion.div>
+
       <Footer />
     </>
   );
