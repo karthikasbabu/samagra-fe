@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import styles from '../../styles/Home.module.css';
 import Image from "next/image";
 
@@ -23,7 +24,9 @@ export default function BusinessGrowthSection() {
             </div>
             <h4 className={styles.featureTitle}>Trusted Experts</h4>
             <p className={styles.featureText}>15+ years experience</p>
+            <Link href="/contact">
             <button className={styles.featureButton}>Talk to us</button>
+            </Link>
           </div>
 
           <div className={styles.smallFeatureCard}>
@@ -71,7 +74,9 @@ export default function BusinessGrowthSection() {
             </div>
             <h4 className={styles.featureTitle}>Proven Results</h4>
             <p className={styles.featureText}>Measurable growth & success stories</p>
+            <Link href="/services">
             <button className={styles.featureButton}>View Services</button>
+            </Link>
           </div>
         </div>
       </div>
