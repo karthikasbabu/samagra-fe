@@ -30,27 +30,27 @@ export default function Hero() {
           <li><Link href="/">Home</Link></li>
          <li>
   <Link
-    href="/about"
-    onClick={(e) => e.preventDefault()} // stops navigation
-  >
+    href="/about">
     About
   </Link>
 </li>
-          <li><Link href="/services" onClick={(e) => e.preventDefault()} >Services</Link></li>
+          <li><Link href="/services">Services</Link></li>
           <li><Link href="/contact">Contact Us</Link></li>
-          <li><Link href="/books" onClick={(e) => e.preventDefault()} >Books</Link></li>
+          <li><Link href="/books">Books</Link></li>
           <li><Link href="/more" onClick={(e) => e.preventDefault()} >More</Link></li>
         </ul>
 
         {/* Buttons (desktop only, hidden up to 820px) */}
         <div className="hidden min-[821px]:flex items-center gap-4 lg:gap-3">
-          <button className={styles.bookButton}>
-            <span className={styles.buttonText}>Book Webinar</span>
-            <span className={styles.arrowCircle}>
-              <ArrowUpRight className={styles.arrowIcon} />
-            </span>
-          </button>
-          <button className={styles.loginButton}>Login</button>
+          <Link href="/webinars" className={styles.bookButton}>
+      <span className={styles.buttonText}>Book Webinar</span>
+      <span className={styles.arrowCircle}>
+        <ArrowUpRight className={styles.arrowIcon} />
+      </span>
+    </Link>
+          <Link href="/login">
+      <button className={styles.loginButton}>Login</button>
+    </Link>
         </div>
 
         {/* Mobile Burger (visible up to and including 820px) */}
@@ -68,20 +68,22 @@ export default function Hero() {
         {isMenuOpen && (
           <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[820.9px]:flex hidden z-50 text-white">
             <Link href="/">Home</Link>
-            <Link href="/about" onClick={(e) => e.preventDefault()} >About</Link>
-            <Link href="/services" onClick={(e) => e.preventDefault()} >Services</Link>
+            <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
             <Link href="/contact">Contact Us</Link>
-            <Link href="/books" onClick={(e) => e.preventDefault()} >Books</Link>
+            <Link href="/books">Books</Link>
             <Link href="/more" onClick={(e) => e.preventDefault()} >More</Link>
 
-            <button className={styles.bookButton}>
-              <span className={styles.buttonText}>Book Webinar</span>
-              <span className={styles.arrowCircle}>
-                <ArrowUpRight className={styles.arrowIcon} />
-              </span>
-            </button>
+             <Link href="/webinars" className={styles.bookButton}>
+      <span className={styles.buttonText}>Book Webinar</span>
+      <span className={styles.arrowCircle}>
+        <ArrowUpRight className={styles.arrowIcon} />
+      </span>
+    </Link>
 
-            <button className={styles.loginButton}>Login</button>
+            <Link href="/login">
+      <button className={styles.loginButton}>Login</button>
+    </Link>
           </div>
         )}
       </nav>
@@ -116,9 +118,11 @@ export default function Hero() {
     </div>
 
     {/* Blue button */}
-    <button className="w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 bg-[#00B2FF] text-white font-semibold text-[18px] hover:bg-[#009BE0] rounded-full shadow-md flex justify-center items-center transition transform sm:translate-x-3/4 z-10">
-      Explore Our Services
-    </button>
+    <Link href="/services">
+      <button className="w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 bg-[#00B2FF] text-white font-semibold text-[18px] hover:bg-[#009BE0] rounded-full shadow-md flex justify-center items-center transition transform sm:translate-x-3/4 z-10">
+        Explore Our Services
+      </button>
+    </Link>
   </div>
 </div>
 

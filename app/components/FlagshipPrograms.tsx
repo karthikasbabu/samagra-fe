@@ -58,7 +58,7 @@ const FlagshipPrograms = () => {
 
 
      <div className={styles.viewAllContainer}>
-  <Link href="/all-services">
+  <Link href="/services">
     <span className={styles.viewAll}>
       View All Services
       <div className={styles.viewAllArrowCircle}>
