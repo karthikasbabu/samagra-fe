@@ -5,7 +5,7 @@ const ClientLogos = () => {
   return (
     <section className={styles.clientLogos}>
       <h3>We are happy to work with incredible clients</h3>
-      <p>Samagra's Business 360 helped us double our revenue in 1 year.</p>
+      <p>Samagra&apos;s Business 360 helped us double our revenue in 1 year.</p>
 
       <div className={styles.logosContainer}>
   {/* Row 1 - 8 logos */}

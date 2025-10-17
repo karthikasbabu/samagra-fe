@@ -25,8 +25,8 @@ export default function Hero() {
 </div>
 
 
-        {/* Desktop Links (visible from 821px and above) */}
-        <ul className={`${styles.homeNav} hidden min-[821px]:flex gap-8 lg:gap-6`}>
+        {/* Desktop Links (visible from 890px and above) */}
+        <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
           <li><Link href="/">Home</Link></li>
          <li>
   <Link
@@ -37,11 +37,12 @@ export default function Hero() {
           <li><Link href="/services">Services</Link></li>
           <li><Link href="/contact">Contact Us</Link></li>
           <li><Link href="/books">Books</Link></li>
-          <li><Link href="/more" onClick={(e) => e.preventDefault()} >More</Link></li>
+          <li><Link href="/gallery">Gallery</Link></li>
+          <li><Link href="/blog">Blog</Link></li>
         </ul>
 
         {/* Buttons (desktop only, hidden up to 820px) */}
-        <div className="hidden min-[821px]:flex items-center gap-4 lg:gap-3">
+        <div className="hidden min-[889.9px]:flex items-center gap-4 lg:gap-3">
           <Link href="/webinars" className={styles.bookButton}>
       <span className={styles.buttonText}>Book Webinar</span>
       <span className={styles.arrowCircle}>
@@ -54,7 +55,7 @@ export default function Hero() {
         </div>
 
         {/* Mobile Burger (visible up to and including 820px) */}
-        <div className="max-[820.9px]:flex hidden items-center">
+        <div className="max-[889.9px]:flex hidden items-center">
           <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? (
               <X color="white" size={28} />
@@ -66,13 +67,14 @@ export default function Hero() {
 
         {/* Mobile Menu (visible up to and including 820px) */}
         {isMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[820.9px]:flex hidden z-50 text-white">
+          <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex hidden z-50 text-white">
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
             <Link href="/services">Services</Link>
             <Link href="/contact">Contact Us</Link>
             <Link href="/books">Books</Link>
-            <Link href="/more" onClick={(e) => e.preventDefault()} >More</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/blog">Blog</Link>
 
              <Link href="/webinars" className={styles.bookButton}>
       <span className={styles.buttonText}>Book Webinar</span>
