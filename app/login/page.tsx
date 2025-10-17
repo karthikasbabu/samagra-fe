@@ -101,7 +101,7 @@ export default function LoginPage() {
           </motion.button>
 
           <p className={styles.switchText}>
-            Don't have an account? <a href="/register">Register here</a>
+            Don&apos;t have an account? <a href="/register">Register here</a>
           </p>
         </form>
       </motion.div>

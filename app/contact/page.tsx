@@ -102,7 +102,7 @@ export default function ContactPage() {
               <h3 className={styles.detailTitle}>Address</h3>
               <p className={styles.detailText}>
                 Samagra Progressive Learning Solutions Pvt Ltd<br />
-                C.C. 56/367E1, Second floor, Illy's Arcade,<br />
+                C.C. 56/367E1, Second floor, Illy&apos;s Arcade,<br />
                 Parampithara Cross Road, Panampilly Nagar,<br />
                 Cochin - 682036
               </p>

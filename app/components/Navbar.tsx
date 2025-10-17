@@ -21,17 +21,18 @@ export default function Navbar() {
       </div>
 
       {/* Desktop Links */}
-      <ul className={`${styles.homeNav} hidden min-[821px]:flex gap-8 lg:gap-6`}>
+      <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
         <li><Link href="/">Home</Link></li>
         <li><Link href="/about">About</Link></li>
         <li><Link href="/services">Services</Link></li>
         <li><Link href="/contact">Contact Us</Link></li>
         <li><Link href="/books">Books</Link></li>
-        <li><Link href="/more" onClick={(e) => e.preventDefault()} >More</Link></li>
+        <li><Link href="/gallery">Gallery</Link></li>
+        <li><Link href="/blog">Blog</Link></li>
       </ul>
 
       {/* Desktop Buttons */}
-      <div className="hidden min-[821px]:flex items-center gap-4 lg:gap-3">
+      <div className="hidden min-[890px]:flex items-center gap-4 lg:gap-3">
         <button className={styles.bookButton}>
           <span className={styles.buttonText}>Book Webinar</span>
           <span className={styles.arrowCircle}>
@@ -44,7 +45,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Burger */}
-      <div className="max-[820.9px]:flex hidden items-center">
+      <div className="max-[889.9px]:flex hidden items-center">
         <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
           {isMenuOpen ? <X color="white" size={28} /> : <Menu color="white" size={28} />}
         </button>
@@ -52,14 +53,14 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[820.9px]:flex z-50 text-white">
+        <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex z-50 text-white">
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           <Link href="/services">Services</Link>
           <Link href="/contact">Contact Us</Link>
           <Link href="/books">Books</Link>
-          <Link href="/more">More</Link>
-
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/blog">Blog</Link>
           <button className={styles.bookButton}>
             <span className={styles.buttonText}>Book Webinar</span>
             <span className={styles.arrowCircle}>
