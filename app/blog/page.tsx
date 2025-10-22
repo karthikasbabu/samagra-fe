@@ -4,6 +4,7 @@ import Footer from "../../app/components/Footer";
 import { motion } from "framer-motion";
 import { Eye, Heart, MessageCircle } from "lucide-react";
 import styles from "./blog.module.css";
+import Link from "next/link";
 
 const blogData = [
   {
@@ -51,10 +52,6 @@ export default function BlogPage() {
     className={styles.pulseCircle}
   />
 </section>
-
-
-
-
       {/* Blog Cards */}
       <section className={styles.blogGrid}>
         {blogData.map((post, index) => (
@@ -72,7 +69,6 @@ export default function BlogPage() {
                 whileHover={{ scale: 1.1 }}
                 className={styles.blogImageOverlay}
               >
-        
               </motion.div>
             </div>
             <div className={styles.blogContent}>
@@ -83,7 +79,10 @@ export default function BlogPage() {
                   <Heart className="w-4 h-4" /> {post.likes}
                   <MessageCircle className="w-4 h-4" /> {post.comments}
                 </div>
-                <button className={styles.readMoreBtn}>Read More</button>
+                <Link href={`/blog/blog${post.id}`}>
+  <button className={styles.readMoreBtn}>Read More</button>
+</Link>
+
               </div>
             </div>
           </motion.div>
