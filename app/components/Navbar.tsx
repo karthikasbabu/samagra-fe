@@ -33,12 +33,12 @@ export default function Navbar() {
 
       {/* Desktop Buttons */}
       <div className="hidden min-[890px]:flex items-center gap-4 lg:gap-3">
-        <button className={styles.bookButton}>
-          <span className={styles.buttonText}>Book Webinar</span>
-          <span className={styles.arrowCircle}>
-            <ArrowUpRight className={styles.arrowIcon} />
-          </span>
-        </button>
+        <Link href="/webinar" className={styles.bookButton}>
+      <span className={styles.buttonText}>Book Webinar</span>
+      <span className={styles.arrowCircle}>
+        <ArrowUpRight className={styles.arrowIcon} />
+      </span>
+    </Link>
        <Link href="/login">
       <button className={styles.loginButton}>Login</button>
     </Link>
@@ -61,12 +61,12 @@ export default function Navbar() {
           <Link href="/books">Books</Link>
           <Link href="/gallery">Gallery</Link>
           <Link href="/blog">Blog</Link>
-          <button className={styles.bookButton}>
-            <span className={styles.buttonText}>Book Webinar</span>
-            <span className={styles.arrowCircle}>
-              <ArrowUpRight className={styles.arrowIcon} />
-            </span>
-          </button>
+          <Link href="/webinar" className={styles.bookButton}>
+      <span className={styles.buttonText}>Book Webinar</span>
+      <span className={styles.arrowCircle}>
+        <ArrowUpRight className={styles.arrowIcon} />
+      </span>
+    </Link>
 
           <Link href="/login">
       <button className={styles.loginButton}>Login</button>

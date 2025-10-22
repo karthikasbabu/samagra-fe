@@ -1,0 +1,149 @@
+.termsPage {
+  font-family: "Manrope", sans-serif;
+  color: #1e1e1e;
+  padding: 4rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #191986 0%, #aec9ef 100%);
+  padding: 5rem 2rem;
+  border-radius: 16px;
+  position: relative;
+  animation: fadeInUp 1.2s ease-out forwards;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  overflow: hidden; /* ✅ Prevent scrollbars and right-side overflow */
+  isolation: isolate; /* ✅ Keeps pseudo-element contained */
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* ✅ replaces top/left/width/height */
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25), transparent 70%);
+  animation: floatGradient 6s infinite linear;
+  z-index: 0;
+  transform-origin: center center;
+}
+.header:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+@keyframes floatGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.header h1 {
+  font-size: 56px;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  animation: slideIn 1.2s ease forwards;
+  font-weight: 700;
+}
+
+.subHeading {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #fff;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Content Sections */
+.content section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 6px 20px rgba(106, 42, 233, 0.08);
+  margin-bottom: 2rem;
+  animation: fadeInUp 1.2s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.content section:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+.content h2 {
+  color: #002b6b;
+  font-size: 30px;
+  margin-bottom: 1rem;
+  position: relative;
+  font-weight: 500;
+}
+
+
+
+.content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+.content ul {
+  list-style: disc;
+  margin-left: 2rem;
+  color: #444;
+}
+
+.content li {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2.3rem;
+  }
+  .subHeading {
+    font-size: 1.1rem;
+  }
+  .content section {
+    padding: 2rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 3rem 1rem;
+  }
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

@@ -10,7 +10,19 @@ export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="relative bg-gradient-to-b from-[#263684]/80 via-[#A9AFCD]/30 to-[#fff]/80">
+     <header className="relative h-screen overflow-hidden">
+
+      {/* 🎬 Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+      >
+        <source src="/videos/home-video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
       
       {/* Navbar */}
      <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
@@ -43,7 +55,7 @@ export default function Hero() {
 
         {/* Buttons (desktop only, hidden up to 820px) */}
         <div className="hidden min-[889.9px]:flex items-center gap-4 lg:gap-3">
-          <Link href="/webinars" className={styles.bookButton}>
+          <Link href="/webinar" className={styles.bookButton}>
       <span className={styles.buttonText}>Book Webinar</span>
       <span className={styles.arrowCircle}>
         <ArrowUpRight className={styles.arrowIcon} />
@@ -76,7 +88,7 @@ export default function Hero() {
             <Link href="/gallery">Gallery</Link>
             <Link href="/blog">Blog</Link>
 
-             <Link href="/webinars" className={styles.bookButton}>
+             <Link href="/webinar" className={styles.bookButton}>
       <span className={styles.buttonText}>Book Webinar</span>
       <span className={styles.arrowCircle}>
         <ArrowUpRight className={styles.arrowIcon} />
