@@ -1,0 +1,246 @@
+/* Main Container */
+.serviceDetail {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+  color: #1e1e1e;
+  font-family: "Manrope", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------------- HEADER SECTION ---------------- */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #191986 0%, #aec9ef 100%);
+  padding: 5rem 2rem;
+  border-radius: 16px;
+  position: relative;
+  animation: fadeInUp 1.2s ease-out forwards;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  overflow-wrap: break-word; /* ensures long words break */
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Floating gradient overlay */
+.header::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 70%);
+  animation: floatGradient 6s infinite linear;
+  z-index: 0;
+}
+
+/* Header hover lift */
+.header:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Header Text */
+.header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideIn 1.2s forwards 0.2s;
+   word-break: break-word;
+}
+
+.subHeading {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideIn 1.2s forwards 0.5s;
+}
+
+/* ---------------- GALLERY ---------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+  perspective: 1000px;
+}
+
+.galleryImage {
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+  opacity: 0;
+  animation: fadeInCard 1s ease forwards;
+}
+
+.galleryImage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* Floating hover depth effect */
+.galleryImage:hover {
+  transform: translateY(-10px) rotate3d(1, 1, 0, 8deg) scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.galleryImage:hover img {
+  transform: scale(1.1);
+}
+
+/* ---------------- FEATURES ---------------- */
+.features {
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+  padding: 3.5rem 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(106, 42, 233, 0.08);
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeInUp 1.5s ease forwards;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* Glow animation for feature box */
+.features:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Animated heading underline */
+.features h2 {
+  margin-bottom: 1.5rem;
+  color: #002b6b;
+  font-size: 2.2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.features h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: #6a2ae9;
+  animation: underlineExpand 1s ease forwards 0.8s;
+}
+
+.features ul {
+  list-style: none;
+  padding-left: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.features li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+  opacity: 0;
+  animation: fadeInList 0.6s ease forwards;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Animated bullet */
+.features li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: #6a2ae9;
+  transform: scale(0);
+  animation: popIn 0.6s ease forwards;
+}
+
+/* Hover interaction */
+.features li:hover {
+  color: #003d99;
+  transform: translateX(8px);
+}
+
+/* Staggered list animation delays */
+.features li:nth-child(1) { animation-delay: 0.3s; }
+.features li:nth-child(2) { animation-delay: 0.5s; }
+.features li:nth-child(3) { animation-delay: 0.7s; }
+.features li:nth-child(4) { animation-delay: 0.9s; }
+
+/* Two-column List */
+.twoColumnList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 2rem;
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 768px) {
+  .twoColumnList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeInList {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes underlineExpand {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes floatGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hover glow effect for section */
+.features:hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(106, 42, 233, 0.15);
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}

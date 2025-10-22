@@ -48,7 +48,7 @@ export default function SessionCard({ title, speaker, time }: SessionCardProps) 
         fontSize: "16px",
       }}
     >
-      <span className="flex-1 text-left transition-colors duration-300">Book Webinar</span>
+      <span className="flex-1 text-left transition-colors duration-300">Enquiry</span>
 
       {/* Circle around arrow */}
       <div className="ml-3 w-8 h-8 rounded-full flex items-center justify-center 

@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { FaInstagram, FaTelegramPlane, FaTiktok, FaYoutube } from "react-icons/fa";
 import '../../styles/footer.css';
+import Link from "next/link";
+
 
 export default function Footer() {
   return (
@@ -41,8 +43,16 @@ export default function Footer() {
   <h3>Others</h3>
   <ul>
     <li>How it works</li>
-    <li>Terms and condition</li>
-    <li>Privacy Policy</li>
+      <li>
+    <Link href="/TermsAndConditions" className="navLink">
+      Terms and Conditions
+    </Link>
+  </li>
+    <li>
+    <Link href="/PrivacyPolicy" className="navLink">
+      Privacy Policy
+    </Link>
+  </li>
     <li>About Us</li>
   </ul>
 </div>

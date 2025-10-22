@@ -11,7 +11,7 @@ export default function LiveSessions() {
   return (
    <section className={styles.liveSessionsSection}>
   <h2 className={styles.sectionHeading}>
-    Join Our Next Live <br />Sessions
+    Join Our Next Upcoming <br />Programs
   </h2>
   <p className={styles.sectionSubtext}>
     Join the session for your company and boosts your <br /> business 10x!

@@ -5,66 +5,61 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import styles from "./service.module.css";
+import Link from "next/link";
 
 export default function ServicesPage() {
   const services = [
     {
-      title: "Space community",
+      title: "SPACE",
+      slug: "space-community",
       desc: "Interactive and scalable learning platforms designed to make education engaging and accessible for all.",
       icon: "/images/service-elearning.svg",
     },
     {
-      title: "samagra ELH",
+      title: "ELH (Entrepreneurial Leadership Hub)",
+      slug: "samagra-elh",
       desc: "We partner with educators to design impactful, inclusive, and learner-centric curriculums aligned with your goals.",
       icon: "/images/service-curriculum.svg",
     },
     {
-      title: "Business To The Next Level",
+      title: "IPO Readiness",
+      slug: "space-community",
       desc: "Track learner progress with real-time dashboards and data insights that empower better educational outcomes.",
       icon: "/images/service-analytics.svg",
     },
     {
       title: "Business 360",
+      slug: "business-360",
       desc: "We provide continuous professional development and training programs to help educators thrive in digital learning environments.",
       icon: "/images/service-training.svg",
     },
     {
-      title: "Starter Business 360",
+      title: "Coaching & Consulting",
+      slug: "space-community",
       desc: "Our creative team crafts multimedia learning content, combining design, pedagogy, and technology.",
       icon: "/images/service-content.svg",
     },
     {
-      title: "Business Coaching",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
-    },
-    {
-      title: "Customised HR Consultation",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
-    },
-    {
-      title: "Business Finance Optimization",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
-    },
-    {
-      title: "Person-Driven to System-Driven",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
-    },
-    {
-      title: "Employee Empowerment Program",
+      title: "Employee Engagement",
+      slug: "space-community",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/service-consulting.svg",
     },
     {
       title: "People Management Program",
+      slug: "space-community",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/service-consulting.svg",
     },
     {
-      title: "Sales Re-engineering",
+      title: "Performance Review System Mastery",
+      slug: "space-community",
+      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
+      icon: "/images/service-consulting.svg",
+    },
+    {
+      title: "Sales Reengineering",
+      slug: "space-community",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/service-consulting.svg",
     },
@@ -72,12 +67,12 @@ export default function ServicesPage() {
 
   const features = [
     {
-      title: "Innovative Approach",
+      title: "Ethical Business",
       desc: "We blend pedagogy and technology to deliver next-generation learning experiences.",
       img: "/images/feature-innovation.svg",
     },
     {
-      title: "Data-Driven Decisions",
+      title: "Implementation Oriented",
       desc: "Our analytics tools empower educators to make informed, outcome-oriented decisions.",
       img: "/images/feature-data.svg",
     },
@@ -141,12 +136,12 @@ export default function ServicesPage() {
       <h3 className={styles.cardTitle}>{service.title}</h3>
       <p className={styles.cardText}>{service.desc}</p>
 
-<a href="#" className={styles.learnMoreBtn}>
-  <span>Learn More</span>
-  <span className={styles.iconCircle}>
-    <ArrowUpRight size={16} />
-  </span>
-</a>
+<Link href={`/services/${service.slug}`} className={styles.learnMoreBtn}>
+      <span>Learn More</span>
+      <span className={styles.iconCircle}>
+        <ArrowUpRight size={16} />
+      </span>
+    </Link>
     </motion.div>
   ))}
 </div>
