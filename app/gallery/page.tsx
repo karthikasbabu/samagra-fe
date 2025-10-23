@@ -4,6 +4,7 @@ import Footer from "../../app/components/Footer";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./gallery.module.css";
+import { ImageIcon, VideoIcon } from "lucide-react";
 
 export default function GalleryPage() {
   const [selectedMedia, setSelectedMedia] = useState<string | null>(null);
@@ -45,32 +46,36 @@ export default function GalleryPage() {
             </p>
 
             {/* Pillar Toggle */}
-            <div className={styles.togglePillar}>
-              <div
-                className={`${styles.toggleOption} ${
-                  activeTab === "pictures" ? styles.active : ""
-                }`}
-                onClick={() => setActiveTab("pictures")}
-              >
-                📸 Pictures
-              </div>
-              <div
-                className={`${styles.toggleOption} ${
-                  activeTab === "videos" ? styles.active : ""
-                }`}
-                onClick={() => setActiveTab("videos")}
-              >
-                🎥 Videos
-              </div>
-              <motion.div
-                className={styles.toggleIndicator}
-                layout
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                style={{
-                  left: activeTab === "pictures" ? "2px" : "calc(50% + 2px)",
-                }}
-              />
-            </div>
+           <div className={styles.togglePillar}>
+      <div
+        className={`${styles.toggleOption} ${
+          activeTab === "pictures" ? styles.active : ""
+        }`}
+        onClick={() => setActiveTab("pictures")}
+      >
+        <ImageIcon size={20} style={{ marginRight: "8px" }} />
+        Pictures
+      </div>
+
+      <div
+        className={`${styles.toggleOption} ${
+          activeTab === "videos" ? styles.active : ""
+        }`}
+        onClick={() => setActiveTab("videos")}
+      >
+        <VideoIcon size={20} style={{ marginRight: "8px" }} />
+        Videos
+      </div>
+
+      <motion.div
+        className={styles.toggleIndicator}
+        layout
+        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+        style={{
+          left: activeTab === "pictures" ? "2px" : "calc(50% + 2px)",
+        }}
+      />
+    </div>
           </div>
         </section>
 

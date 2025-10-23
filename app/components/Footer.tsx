@@ -30,19 +30,32 @@ export default function Footer() {
 <div className="footer-column">
   <h3>Quick Links</h3>
   <ul>
-    <li>Home</li>
-    <li>Programs</li>
-    <li>Webinars</li>
-    <li>Community</li>
-    <li>Contact Us</li>
+   <li>
+  <Link href="/">
+    Home
+  </Link>
+</li>
+    <li><Link href="/services">
+    Services
+  </Link></li>
+    <li><Link href="/webinar">
+    Webinars
+  </Link></li>
+   
+    
   </ul>
 </div>
 
 {/* Column 3: Others */}
 <div className="footer-column">
-  <h3>Others</h3>
+  <h3>Discover</h3>
   <ul>
-    <li>How it works</li>
+     <li><Link href="/about">
+    About Us
+  </Link></li>
+  <li><Link href="/contact">
+    Contact Us
+  </Link></li>
       <li>
     <Link href="/TermsAndConditions" className="navLink">
       Terms and Conditions
@@ -53,18 +66,17 @@ export default function Footer() {
       Privacy Policy
     </Link>
   </li>
-    <li>About Us</li>
+   
   </ul>
 </div>
 
 {/* Column 4: About Us */}
 <div className="footer-column">
-  <h3>About us</h3>
+  <h3>Resources</h3>
   <ul>
-    <li>Company milestone</li>
-    <li>Web mail</li>
-    <li>Board of Directors</li>
-    <li>Senior Management</li>
+    <li><Link href="/gallery" className="navLink">Gallery</Link></li>
+    <li><Link href="/blog" className="navLink">Blog</Link></li>
+    <li><Link href="/books" className="navLink">Books</Link></li>
   </ul>
 </div>
 </div>
