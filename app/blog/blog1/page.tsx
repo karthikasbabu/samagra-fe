@@ -1,8 +1,8 @@
 "use client";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import { Eye, MessageCircle } from "lucide-react";
-import { useState } from "react";
+import { Eye, Heart, MessageCircle } from "lucide-react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -11,6 +11,7 @@ export default function Blog1Page() {
   const [liked, setLiked] = useState(false);
   const [particles, setParticles] = useState<number[]>([]);
   const [newComment, setNewComment] = useState("");
+  
 
   const handleAddComment = () => {
     if (newComment.trim() === "") return;
@@ -29,7 +30,9 @@ export default function Blog1Page() {
     }
   };
 
-  const [recentPosts, setRecentPosts] = useState([
+  const [recentPosts, setRecentPosts] = useState<
+    { id: number; title: string; image: string; description: string; likes: number; liked: boolean }[]
+  >([
     {
       id: 2,
       title: "Step-by-step guide to animations",
@@ -56,69 +59,70 @@ export default function Blog1Page() {
     },
   ]);
 
-  // Variants for smooth staggered entrance animations
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-    },
-  };
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 40 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
   return (
     <>
       <Navbar />
 
-      {/* Page Wrapper */}
+      {/* 🌟 Animated Header Section */}
       <motion.div
-        initial="hidden"
-        animate="show"
-        variants={containerVariants}
-        style={{ maxWidth: "900px", margin: "4rem auto", padding: "0 2rem" }}
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        style={{
+          textAlign: "center",
+          marginBottom: "4rem",
+          padding: "5rem 2rem",
+          background: "linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%)",
+          position: "relative",
+          overflow: "hidden",
+          borderRadius: "16px",
+        }}
       >
-        {/* Blog Header */}
         <motion.h1
-          variants={fadeUp}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 1 }}
           style={{
-            fontSize: "2.5rem",
-            marginBottom: "0.5rem",
+            fontSize: "2.8rem",
+            fontWeight: "700",
             color: "#002b6b",
-            fontWeight: 700,
+            marginBottom: "0.5rem",
           }}
         >
           Exploring the Latest Trends and Innovations in Creative Design
         </motion.h1>
+        <p style={{ fontSize: "1.2rem", color: "#333" }}>
+          Published by <strong>John Doe</strong> • Oct 22, 2025
+        </p>
 
+        {/* Floating Particles Background */}
         <motion.div
-          variants={fadeUp}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "1rem",
-            marginBottom: "1.5rem",
-            flexWrap: "wrap",
+            position: "absolute",
+            inset: 0,
+            zIndex: 0,
+            overflow: "hidden",
           }}
         >
-          <span>
-            <strong>John Doe</strong>
-          </span>
-          <span>• Published: Oct 22, 2025</span>
+          
         </motion.div>
+      </motion.div>
 
-        {/* Blog Content */}
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        style={{ maxWidth: "900px", margin: "0 auto", padding: "0 2rem" }}
+      >
+        {/* 📝 Blog Content */}
         <motion.div
-          variants={fadeUp}
-          style={{
-            fontSize: "1.1rem",
-            lineHeight: "1.8",
-            color: "#444",
-            marginBottom: "2rem",
-          }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          style={{ fontSize: "1.1rem", lineHeight: "1.8", color: "#444", marginBottom: "2rem" }}
         >
           <p>
             Full content of blog 1 goes here. You can include paragraphs, lists, code snippets, or any other content.
@@ -134,9 +138,11 @@ export default function Blog1Page() {
           </ul>
         </motion.div>
 
-        {/* Stats Section */}
+        {/* ❤️ Like Section with Animation */}
         <motion.div
-          variants={fadeUp}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -144,17 +150,15 @@ export default function Blog1Page() {
             marginBottom: "2rem",
           }}
         >
-          {/* Views & Comments */}
           <div style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
             <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-              <Eye size={18} /> 140 Views
+              <Eye className="w-4 h-4" /> Views
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-              <MessageCircle size={18} /> 12 Comments
+              <MessageCircle className="w-4 h-4" /> Comments
             </span>
           </div>
 
-          {/* Like Button */}
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <span style={{ fontSize: "1rem" }}>{likes}</span>
             <div style={{ position: "relative", width: "24px", height: "24px" }}>
@@ -163,19 +167,22 @@ export default function Blog1Page() {
                 viewBox="0 0 24 24"
                 width="20"
                 height="20"
-                style={{ cursor: "pointer", display: "block" }}
-                animate={{ scale: liked ? [1, 1.4, 1] : 1, rotate: liked ? [0, 10, -10, 0] : 0 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
+                style={{ cursor: "pointer" }}
+                animate={{ scale: liked ? [1, 1.4, 1] : 1 }}
+                transition={{ duration: 0.3 }}
               >
                 <motion.path
-                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 
+                     9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 
+                     19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 
+                     11.54L12 21.35z"
                   fill={liked ? "red" : "transparent"}
                   stroke="red"
                   strokeWidth="2"
                 />
               </motion.svg>
 
-              {/* Heart Burst Particles */}
+              {/* 💫 Heart Particles */}
               <AnimatePresence>
                 {particles.map((p, idx) => (
                   <motion.span
@@ -204,25 +211,31 @@ export default function Blog1Page() {
           </div>
         </motion.div>
 
-        {/* Recent Posts */}
-        <motion.div variants={fadeUp} style={{ marginBottom: "3rem" }}>
+        {/* 📰 Recent Posts with Stagger Animation */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { staggerChildren: 0.2 },
+            },
+          }}
+          viewport={{ once: true }}
+          style={{ marginBottom: "3rem" }}
+        >
           <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Recent Posts</h2>
-          <div
-            style={{
-              display: "flex",
-              gap: "1rem",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-            }}
-          >
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "space-between" }}>
             {recentPosts.map((post) => (
               <motion.div
                 key={post.id}
-                variants={fadeUp}
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
+                variants={{
+                  hidden: { opacity: 0, y: 40 },
+                  visible: { opacity: 1, y: 0 },
                 }}
+                transition={{ duration: 0.6 }}
+                whileHover={{ scale: 1.03 }}
                 style={{
                   flex: "1 1 calc(33.333% - 1rem)",
                   borderRadius: "12px",
@@ -233,102 +246,44 @@ export default function Blog1Page() {
                   minWidth: "260px",
                   display: "flex",
                   flexDirection: "column",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
                 }}
               >
                 <Link href={`/blog/blog${post.id}`}>
-                  <motion.img
-                    src={post.image}
-                    alt={post.title}
-                    style={{
-                      width: "100%",
-                      height: "160px",
-                      objectFit: "cover",
-                    }}
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.4 }}
-                  />
+                  <img src={post.image} style={{ width: "100%", height: "160px", objectFit: "cover" }} />
                 </Link>
 
-                <div
-                  style={{
-                    padding: "1rem",
-                    flex: "1 1 auto",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    height: "100%",
-                  }}
-                >
-                  <div>
-                    <Link href={`/blog/blog${post.id}`}>
-                      <h3
-                        style={{
-                          fontSize: "1.1rem",
-                          fontWeight: 600,
-                          marginBottom: "0.5rem",
-                          color: "#111827",
-                        }}
-                      >
-                        {post.title}
-                      </h3>
-                      <p
-                        style={{
-                          fontSize: "0.95rem",
-                          color: "#555",
-                          lineHeight: "1.5",
-                          minHeight: "70px",
-                        }}
-                      >
-                        {post.description}
-                      </p>
-                    </Link>
-                  </div>
+                <div style={{ padding: "1rem", display: "flex", flexDirection: "column", flex: 1 }}>
+                  <Link href={`/blog/blog${post.id}`}>
+                    <h3 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.5rem", color: "#111827" }}>
+                      {post.title}
+                    </h3>
+                    <p style={{ fontSize: "0.95rem", color: "#555", lineHeight: "1.5", minHeight: "70px" }}>
+                      {post.description}
+                    </p>
+                  </Link>
 
-                  {/* Card Stats */}
                   <div
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      marginTop: "1rem",
+                      marginTop: "auto",
                       paddingTop: "0.5rem",
                       borderTop: "1px solid #eee",
                     }}
                   >
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "1.2rem",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.25rem",
-                          fontSize: "0.9rem",
-                          color: "#333",
-                        }}
-                      >
+                    <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: "0.25rem", color: "#333" }}>
                         <Eye size={16} /> 45
                       </span>
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.25rem",
-                          fontSize: "0.9rem",
-                          color: "#333",
-                        }}
-                      >
+                      <span style={{ display: "flex", alignItems: "center", gap: "0.25rem", color: "#333" }}>
                         <MessageCircle size={16} /> 5
                       </span>
                     </div>
-
-                    {/* Like Button */}
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                    <motion.div
+                      whileTap={{ scale: 0.9 }}
+                      style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}
+                    >
                       <motion.svg
                         onClick={(e) => {
                           e.preventDefault();
@@ -340,19 +295,25 @@ export default function Blog1Page() {
                         viewBox="0 0 24 24"
                         width="18"
                         height="18"
-                        style={{ cursor: "pointer", display: "block" }}
                         animate={{ scale: post.liked ? [1, 1.4, 1] : 1 }}
                         transition={{ duration: 0.3 }}
+                        style={{ cursor: "pointer" }}
                       >
                         <motion.path
-                          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                          2 5.42 4.42 3 7.5 3 9.24 3 
+                          10.91 3.81 12 5.09 13.09 
+                          3.81 14.76 3 16.5 3 
+                          19.58 3 22 5.42 22 8.5
+                          c0 3.78-3.4 6.86-8.55 
+                          11.54L12 21.35z"
                           fill={post.liked ? "red" : "transparent"}
                           stroke="red"
                           strokeWidth="2"
                         />
                       </motion.svg>
                       <span style={{ fontSize: "0.85rem", color: "#333" }}>{post.likes}</span>
-                    </div>
+                    </motion.div>
                   </div>
                 </div>
               </motion.div>
@@ -360,38 +321,43 @@ export default function Blog1Page() {
           </div>
         </motion.div>
 
-        {/* Comments Section */}
-        <motion.div variants={fadeUp} style={{ marginBottom: "3rem" }}>
+        {/* 💬 Comments Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          style={{ marginBottom: "3rem" }}
+        >
           <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Comments</h2>
-          <textarea
-            rows={3}
-            placeholder="Add a comment..."
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            style={{
-              padding: "0.5rem",
-              borderRadius: "8px",
-              border: "1px solid #ccc",
-              width: "100%",
-              marginBottom: "0.75rem",
-            }}
-          />
-          <motion.button
-            onClick={handleAddComment}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            style={{
-              padding: "0.6rem 1.2rem",
-              background: "#00B0EE",
-              color: "#fff",
-              borderRadius: "8px",
-              cursor: "pointer",
-              fontWeight: 600,
-              border: "none",
-            }}
-          >
-            Add Comment
-          </motion.button>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <textarea
+              rows={3}
+              placeholder="Add a comment..."
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              style={{
+                padding: "0.5rem",
+                borderRadius: "8px",
+                border: "1px solid #ccc",
+                width: "100%",
+              }}
+            />
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleAddComment}
+              style={{
+                padding: "0.5rem 1rem",
+                background: "#00B0EE",
+                color: "#fff",
+                borderRadius: "8px",
+                maxWidth: "150px",
+                cursor: "pointer",
+              }}
+            >
+              Add Comment
+            </motion.button>
+          </div>
         </motion.div>
       </motion.div>
 

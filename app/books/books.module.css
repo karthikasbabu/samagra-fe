@@ -24,6 +24,7 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 40px;
   justify-items: center;
+  align-items: stretch; /* ensures all cards have equal height */
 }
 
 .bookCard {
@@ -35,6 +36,8 @@
   max-width: 320px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between; /* distributes content evenly */
+  height: 100%;
   transition: transform 0.3s ease;
 }
 
@@ -45,6 +48,9 @@
 }
 
 .bookContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
   padding: 20px;
   text-align: left;
 }
@@ -63,6 +69,7 @@
 }
 
 .bookDescription {
+  flex-grow: 1; /* lets long text expand without shifting buttons */
   font-size: 15px;
   color: #444;
   margin-bottom: 20px;
@@ -70,9 +77,10 @@
 }
 
 .buttonGroup {
+  margin-top: auto; /* pins button(s) to bottom */
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .button {
@@ -82,8 +90,9 @@
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
+
 .buyBtn {
   background-color: #00B0EE;
   color: #fff;
@@ -91,6 +100,7 @@
 
 .buyBtn:hover {
   background-color: #003BB3;
+  transform: scale(1.05);
 }
 
 @media (max-width: 768px) {

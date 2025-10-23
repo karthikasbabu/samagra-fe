@@ -19,30 +19,30 @@ interface Book {
 const books: Book[] = [
   {
     id: 1,
-    title: "The Art of Learning",
-    author: "Josh Waitzkin",
+    title: "VEEZHCHAKALILNINNU VIJAYATHILEKKU വീഴ്ചകളിൽ നിന്ന് വിജയത്തിലേക്ക്",
+    author: "Madhu Bhaskaran",
     description:
-      "A fascinating look at how to master any skill through mindset, patience, and deep practice.",
+      "(From Setbacks to Success) - a Malayalam book written by Madhu Bhaskaran, published by Malayala Manorama, a leading media group in Kerala. These books explain the Principles Of Success in and of human life. It is the milestone of motivational writings in Malayalam. He uses very simple language making it highly comprehensive and readable. Day to day incidents incorporated and interpreted with great success principles. The self-made and very successful trainer Madhu Bhaskaran gives concrete examples for the success principles from his own life experiences. If you start reading, it is difficult to stop without finishing the books. The book is available in Malayala Manorama offices and Manorama book stalls.",
     image: "/images/books/book1.jpg",
-    buyLink: "#",
+    buyLink: "https://amzn.in/d/iUuSYJH",
   },
   {
     id: 2,
-    title: "Atomic Habits",
-    author: "James Clear",
+    title: "LAKSHYAM NEDAAN SARIYAAYA THEERUMANANGAL ലക്ഷ്യം നേടാൻ ശരിയായ തീരുമാനങ്ങൾ",
+    author: "Madhu Bhaskaran",
     description:
-      "A powerful guide on building good habits and breaking bad ones to transform your life.",
+      "(Decision Making)- a Malayalam book written by Madhu Bhaskaran, published by Malayalam Manorama, a leading media group in Kerala This book explains the decision-making process and cognitive errors (thinking errors) in decision making. This book deals with the practical solutions to overcome the thinking errors. This is the first book in Malayalam on the subject of cognitive errors. The book is available in Malayala Manorama offices and Manorama book stalls.",
     image: "/images/books/book2.jpg",
-    buyLink: "#",
+    buyLink: "https://amzn.in/d/5oz3kAg",
   },
   {
     id: 3,
-    title: "Deep Work",
-    author: "Cal Newport",
+    title: "THOTTAVARKKUM JAIKKAM (BENEFITS OF FAILURE) തോറ്റവർക്കും ജയിക്കാം",
+    author: "Madhu Bhaskaran",
     description:
-      "Rules for focused success in a distracted world — learn how to achieve more in less time.",
+      "(Benefits Of Failure) a Malayalam book written by Madhu Bhaskaran, published by Malayala Manorama a leading media group in Kerala. This book deals with the benefits of failure. Unfortunately in our society, failing is considered as worst event in life. Madhu Bhaskaran strongly opposes this approach. He proves the great advantages of failures in life with beautiful examples. He explains the great motivational thoughts in simple language. It is one of the best sellers in motivational books. The English translated edition is coming soon The book is available in Malayala Manorama offices and Manorama book stalls.",
     image: "/images/books/book3.jpg",
-    buyLink: "#",
+    buyLink: "https://amzn.in/d/b9EvV0R",
   },
 ];
 
@@ -98,9 +98,11 @@ export default function BooksPage() {
                       Download
                     </motion.a>
                   )}
-                  {book.buyLink && (
+               {book.buyLink && (
   <motion.a
-    href={`/books/${book.id}`} // Dynamic route per book
+    href={book.buyLink}
+    target="_blank"        
+    rel="noopener noreferrer"  
     className={`${styles.button} ${styles.buyBtn}`}
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
@@ -108,6 +110,7 @@ export default function BooksPage() {
     Buy Now
   </motion.a>
 )}
+
                 </div>
               </div>
             </motion.div>
