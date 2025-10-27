@@ -130,8 +130,26 @@
   transition: color 0.3s;
 }
 
-.footer-socials svg:hover {
-  color: #002B6B;
+/* Hover brand colors */
+.footer-socials a[aria-label="Instagram"]:hover {
+  color: #E4405F; /* Instagram pink/red */
+}
+
+.footer-socials a[aria-label="Facebook"]:hover {
+  color: #1877F2; /* Facebook blue */
+}
+
+.footer-socials a[aria-label="LinkedIn"]:hover {
+  color: #0A66C2;  /* linkedIn blue */
+}
+
+.footer-socials a[aria-label="YouTube"]:hover {
+  color: #FF0000; /* YouTube red */
+}
+
+/* Optional: small lift on hover */
+.footer-socials a:hover {
+  transform: translateY(-3px) scale(1.1);
 }
 /* Footer Contact Text */
 .footer-logo-contact p {

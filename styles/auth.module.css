@@ -47,18 +47,49 @@
 }
 
 .submitButton {
-  background-color: #002b6b;
+  position: relative;
+  background: linear-gradient(102deg, #273682 0%, #262C4C 93.39%);
   color: #fff;
   font-weight: 600;
-  padding: 12px;
+  padding: 12px 24px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   margin-top: 10px;
+  overflow: hidden; /* keep the shine inside */
+  transition: all 0.3s ease;
+  font-family: "Manrope", sans-serif;
 }
 
+/* Shimmer overlay */
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%; /* start far left */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: all 0.75s ease;
+}
+
+/* Hover animation */
 .submitButton:hover {
-  background-color: #004399;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #2a0c7b, #3270e3);
+}
+
+/* Move the shine fully across */
+.submitButton:hover::before {
+  left: 150%; /* travels fully across */
+  transition: all 1.5s ease; /* slower = smoother travel */
 }
 
 .switchText {

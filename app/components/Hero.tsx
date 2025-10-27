@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../../styles/Home.module.css";
@@ -8,6 +8,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [active, setActive] = useState("services"); // default active
 
   return (
      <header className="relative h-screen overflow-hidden">
@@ -122,24 +123,36 @@ export default function Hero() {
         </p>
 
     <div className="flex justify-center items-center mt-6 font-[Manrope]">
-  <div className="relative w-max flex flex-col sm:block gap-3"> {/* Stack on small screens */}
-    
-    {/* White base pill */}
-    <div className="bg-white border border-gray-300 rounded-full px-6 py-3 flex justify-start items-center w-[230px] sm:w-[380px] h-[56px] z-0">
-      <span className="text-black font-semibold text-left text-[20px] ml-4">
-        Business ideas
-      </span>
+      <div className="relative w-max flex flex-col sm:block gap-3">
+        {/* Business Ideas */}
+        <Link href="/contact" onClick={() => setActive("business")}>
+          <div
+            className={`rounded-full px-6 py-3 flex justify-start items-center w-[230px] sm:w-[380px] h-[56px] z-0 transition-all duration-300 border ${
+              active === "business"
+                ? "bg-[#00B2FF] text-white border-[#00B2FF] shadow-md"
+                : "bg-white text-black border-gray-300"
+            }`}
+          >
+            <span className="font-semibold text-left text-[20px] ml-4">
+              Business ideas
+            </span>
+          </div>
+        </Link>
+
+        {/* Explore Our Services */}
+        <Link href="/services" onClick={() => setActive("services")}>
+          <button
+            className={`w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 rounded-full font-semibold text-[18px] shadow-md flex justify-center items-center transition-all duration-300 transform sm:translate-x-3/4 ${
+              active === "services"
+                ? "bg-[#00B2FF] text-white hover:bg-[#009BE0]"
+                : "bg-white text-black border border-gray-300 hover:bg-gray-100"
+            }`}
+          >
+            Explore Our Services
+          </button>
+        </Link>
+      </div>
     </div>
-
-    {/* Blue button */}
-    <Link href="/services">
-      <button className="w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 bg-[#00B2FF] text-white font-semibold text-[18px] hover:bg-[#009BE0] rounded-full shadow-md flex justify-center items-center transition transform sm:translate-x-3/4 z-10">
-        Explore Our Services
-      </button>
-    </Link>
-  </div>
-</div>
-
 
       </div>
     </header>

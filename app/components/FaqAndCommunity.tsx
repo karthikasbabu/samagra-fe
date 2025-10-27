@@ -6,15 +6,40 @@ export default function FaqAndCommunity() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
-    { q: "What is Samagra Learning?", a: "" },
+    { q: "What is Samagra?", a: `With more than 6 years of experience and expertise in
+improving and transforming the entrepreneurial journey
+of more than 2 lakh entrepreneurs worldwide, Samagra is
+a top entrepreneurial training and consulting organization
+in Kerala.` },
     {
-      q: "How do I book a webinar?",
-      a: `Simply visit our Webinars page, select the session you’re interested in, and click "Book Now."
-      You’ll receive a confirmation email/WhatsApp message with your unique join link and calendar invite.`,
+      q: "Who can participate in our programs?",
+      a: `Our training programs are designed for all Entrepreneurs,
+SME owners, business leaders, who thrive to take their
+business to the next level of growth, strengthen business
+systems, revenue and profit, build a scalable business
+and develop leaders in business. Samagra is accessible
+to entrepreneurs who enjoy learning and development.`,
     },
-    { q: "Are the webinars free?", a: "" },
-    { q: "What is the SPACE Community?", a: "" },
-    { q: "Do you provide recordings if I miss a webinar?", a: "" },
+    { q: "What are our offerings?", a: `Samagra provides a comprehensive learning experience
+through community learning, online and offline programs,
+live workshops, residential training programs, and
+mentoring sessions. These are all intended to assist
+business owners in converting all of their company's core
+functions into a system that generates steady growth.` },
+    { q: "How can Samagra support the growth of entrepreneurs?", a: `Samagra supports entrepreneurs by providing structured
+learning modules and syllabus, expert mentoring, and
+result-driven systems that strengthen core functions of
+business. During the entire learning journey
+entrepreneurs gain clarity, tools, and strategies needed to
+scale profitably. We leverage entrepreneurs to best utilise
+their energy and time to focus on what truly drives
+business success.` },
+    { q: "What sets Samagra apart from the competition?", a: `We combine expert learning with efficient tools and
+templates. More than just theory based learning, we equip
+entrepreneurs with innovative tools and ready to use
+templates that ease the implementation of learning from
+our programs. We help entrepreneurs to practically apply
+the learning to their business.`},
   ];
 
   return (

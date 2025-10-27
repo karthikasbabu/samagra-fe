@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { FaInstagram, FaTelegramPlane, FaTiktok, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import '../../styles/footer.css';
 import Link from "next/link";
 
@@ -87,12 +87,43 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>© 2025 Samagra Learning. All Rights Reserved.</p>
 
-        <div className="footer-socials">
-          <FaInstagram />
-          <FaTelegramPlane />
-          <FaTiktok />
-          <FaYoutube />
-        </div>
+       <div className="footer-socials">
+      <a
+        href="https://www.instagram.com/madhubhaskaranofficial/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <FaInstagram />
+      </a>
+
+      <a
+        href="https://www.facebook.com/madhubhaskaranofficial"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <FaFacebook />
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/madhubhaskaran/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <FaLinkedin />
+      </a>
+
+      <a
+        href="https://www.youtube.com/c/madhubhaskaran"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"
+      >
+        <FaYoutube />
+      </a>
+    </div>
       </div>
     </footer>
   );
