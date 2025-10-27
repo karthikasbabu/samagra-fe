@@ -12,7 +12,7 @@ export default function HowSamagraHelps() {
         {/* Left Side Content */}
         <div className="space-y-8">
           <h2 className={`${styles.howSamagraHeading} tracking-tight`}>
-  How Samagra Helps You Grow
+  How Samagra Helps You To Grow?
 </h2>
 
 
@@ -32,10 +32,12 @@ export default function HowSamagraHelps() {
     {/* Right Text Section */}
     <div className="ml-4">
       <h3 className={`${styles.customHeading} mb-1`}>
-        Explore Webinars & Resources
+       Expert-Guided Learning
       </h3>
       <p className="text-gray-600 text-sm leading-snug">
-        Attend free/live webinars, read blogs, and access insights to kick-start your learning journey.
+        Practical & proven strategies
+from experienced <strong>Business Strategist and Successful
+Entrepreneurs</strong>.
       </p>
     </div>
   </div>
@@ -60,10 +62,11 @@ export default function HowSamagraHelps() {
       {/* Text Section */}
       <div className="ml-4">
         <h3 className={`${styles.customHeading} mb-1`}>
-          Enroll in Flagship Programs
+           Practical Implementation
         </h3>
         <p className="text-gray-600 text-sm leading-snug">
-          Dive deeper with structured programs like Business 360 and ELH, designed for entrepreneurs and leaders.
+          <strong>Tools, methods and ready-to-use templates</strong> that drive measurable business outcomes.
+
         </p>
       </div>
     </div>
@@ -94,10 +97,10 @@ export default function HowSamagraHelps() {
       {/* Text */}
       <div className="ml-4">
         <h3 className={`${styles.customHeading} mb-1`}>
-          1:1 Mentorship & Consulting
+           Global Community of Achievers
         </h3>
         <p className="text-gray-600 text-sm leading-snug">
-          Work directly with our experts in HR, finance, and leadership to solve specific business challenges.
+         <strong>Powerful network of growth-minded entrepreneurs</strong> from 8+ countries, who learn, share, and scale together.
         </p>
       </div>
     </div>
@@ -123,10 +126,12 @@ export default function HowSamagraHelps() {
       {/* Texts */}
       <div className="ml-4">
         <h3 className={`${styles.customHeading} mb-1`}>
-          Be Part of SPACE Community
+          360° Transformation
         </h3>
         <p className="text-gray-600 text-sm leading-snug">
-          Connect, collaborate, and grow alongside like-minded entrepreneurs in our supportive ecosystem.
+          From <strong>mindset to management</strong> we
+help entrepreneurs to build a profitable, scalable and
+future-ready business.
         </p>
       </div>
     </div>

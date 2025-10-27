@@ -17,9 +17,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <LiveSessions />
+       <FlagshipPrograms />
       <BusinessGrowthSection />
-      <FlagshipPrograms />
+      <LiveSessions />
       <ClientLogos />
       <HowSamagraHelps />
       <ClientTestimonial />

@@ -2,6 +2,7 @@
 'use client'
 import React from "react"
 import { ArrowUpRight } from "lucide-react"
+import Link from "next/link";
 import styles from "../styles/Home.module.css"
 
 type SessionCardProps = {
@@ -39,26 +40,36 @@ export default function SessionCard({ title, speaker, time }: SessionCardProps) 
 
       {/* CTA Button */}
       <button
-      className="flex items-center justify-between w-48 h-12 max-w-xs px-4 py-2 rounded-full font-medium transition-all duration-300 group
-                 bg-white text-[#04016C] border border-[#04016C] hover:bg-[#04016C] hover:text-white"
-      style={{
-        borderRadius: "100px",
-        fontFamily: "Manrope, sans-serif",
-        fontWeight: 700,
-        fontSize: "16px",
-      }}
-    >
-      <span className="flex-1 text-left transition-colors duration-300">Enquiry</span>
+  className="flex items-center justify-between w-48 h-12 max-w-xs px-4 py-2 rounded-full font-medium transition-all duration-300 group
+             bg-white text-[#04016C] border border-[#04016C] hover:bg-[#04016C] hover:text-white"
+  style={{
+    borderRadius: "100px",
+    fontFamily: "Manrope, sans-serif",
+    fontWeight: 700,
+    fontSize: "16px",
+  }}
+>
+  <span
+    className="flex-1 text-left transition-colors duration-300 group-hover:text-white"
+  >
+    <Link href="/webinar" className="block w-full h-full">
+      Enquiry
+    </Link>
+  </span>
 
-      {/* Circle around arrow */}
-      <div className="ml-3 w-8 h-8 rounded-full flex items-center justify-center 
-                      bg-[#04016C] transition-colors duration-300 group-hover:bg-white -mr-3">
-        <ArrowUpRight
-          className="w-4 h-4 transition-colors duration-300 group-hover:text-[#04016C]"
-          style={{ color: "#1697EF" }}
-        />
-      </div>
-    </button>
+  {/* Circle around arrow */}
+   <Link href="/webinar">
+    <div
+      className="ml-3 w-8 h-8 rounded-full flex items-center justify-center 
+                 bg-[#04016C] transition-colors duration-300 group-hover:bg-white -mr-3"
+    >
+      <ArrowUpRight
+        className="w-4 h-4 transition-colors duration-300 group-hover:text-[#04016C]"
+        style={{ color: "#1697EF" }}
+      />
+    </div>
+  </Link>
+</button>
     </div>
   )
 }

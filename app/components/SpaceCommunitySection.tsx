@@ -11,13 +11,13 @@ export default function SpaceCommunitySection() {
       {/* Content */}
       <div className={styles.spaceContent}>
         <h3 className={styles.spaceHeading}>
-          The Space Community – a hub for <br />
-          entrepreneurs, leaders, and innovators
-        </h3>
+          SPACE- An Ecosystem for global entrepreneurs, leaders
+and innovators</h3>
 
         <p className={styles.spaceParagraph}>
-          Connect with entrepreneurs, share knowledge, and grow together in a
-          supportive ecosystem designed for collaboration and success.
+          Join our Global community of entrepreneurs spanning
+across 8+ countries, build to empower entrepreneurs
+through shared learning and collective growth.
         </p>
 
        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
