@@ -1,10 +1,10 @@
 "use client";
-
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./about.module.css";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 export default function AboutPage() {
   return (
@@ -237,7 +237,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-
+      <WhatsAppButton />
       <Footer />
     </>
   );

@@ -23,7 +23,7 @@ export default function BusinessGrowthSection() {
               <Image src="/images/trusted-icon.svg" alt="Trusted Icon" width={48} height={48} />
             </div>
             <h4 className={styles.featureTitle}>Trusted Experts</h4>
-            <p className={styles.featureText}>15+ years experience</p>
+            <p className={styles.featureText}>32+ years of Expertise</p>
             <Link href="/contact">
             <button className={styles.featureButton}>Talk to us</button>
             </Link>
@@ -34,8 +34,8 @@ export default function BusinessGrowthSection() {
               <Image src="/images/support-icon.svg" alt="Support Icon" width={48} height={48} />
             </div>
             <div className={styles.smallfeatureTextWrapper}>
-              <h4 className={styles.smallfeatureTitle}>500+</h4>
-              <p className={styles.smallfeatureText}>Entrepreneurs supported</p>
+              <h4 className={styles.smallfeatureTitle}>2,00,000+</h4>
+              <p className={styles.smallfeatureText}>Entrepreneurs transformed</p>
             </div>
           </div>
            <div className={`absolute -bottom-28 left-1/2 transform translate-x-5/6 ${styles.hideOnSmallerScreens}`}>
@@ -61,19 +61,26 @@ export default function BusinessGrowthSection() {
   />
 </div>
 
-          <div className={styles.featurehorizontalCard}>
-            <div className="m-0">
-              <Image src="/images/message-icon.svg" alt="Message Icon" width={48} height={48} />
-            </div>
-            <h4 className={styles.featureTitle}>Best in the Field</h4>
-          </div>
+         <div className={styles.featurehorizontalCard}>
+  {/* Optional icon on the left */}
+  <div className="m-0">
+    <Image src="/images/message-icon.svg" alt="Message Icon" width={48} height={48} />
+  </div>
+
+  {/* Text content stacked */}
+  <div className={styles.textContainer}>
+    <h4 className={styles.featureTitle}>Helping 500+</h4>
+    <p className={styles.featureText2}>SMEs grow stronger every year</p>
+  </div>
+</div>
+
 
           <div className={styles.featureCardCenter}>
             <div className={styles.featureIcon}>
               <Image src="/images/plus-icon.svg" alt="Plus Icon" width={48} height={48} />
             </div>
             <h4 className={styles.featureTitle}>Proven Results</h4>
-            <p className={styles.featureText}>Measurable growth & success stories</p>
+            <p className={styles.featureText}>Leaders in Business Transformation </p>
             <Link href="/services">
             <button className={styles.featureButton}>View Services</button>
             </Link>

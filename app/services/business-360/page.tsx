@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "../serviceDetail.module.css";
+import WhatsAppButton from "@/app/components/WhatsAppButton";
 
 export default function SpaceCommunityPage() {
   return (
@@ -120,6 +121,7 @@ export default function SpaceCommunityPage() {
           </ul>
         </motion.section>
       </main>
+      <WhatsAppButton />
       <Footer />
     </>
   );

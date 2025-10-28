@@ -5,6 +5,7 @@ import Footer from "../../app/components/Footer";
 import { useState, ChangeEvent, FormEvent } from "react";
 import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 interface FormData {
   firstName: string;
@@ -230,7 +231,7 @@ export default function ContactPage() {
           title="Samagra Location"
         ></iframe>
       </motion.div>
-
+      <WhatsAppButton />
       <Footer />
     </>
   );
