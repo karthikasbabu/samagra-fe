@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "../serviceDetail.module.css";
+import WhatsAppButton from "@/app/components/WhatsAppButton";
 
 export default function SpaceCommunityPage() {
   return (
@@ -35,7 +36,7 @@ export default function SpaceCommunityPage() {
             },
           }}
         >
-          {["/images/services-img.jpg", "/images/services-img.jpg"].map((src, i) => (
+          {["/images/flagship2.jpg", "/images/flagship3.jpg"].map((src, i) => (
             <motion.div
               key={i}
               className={styles.galleryImage}
@@ -115,6 +116,7 @@ Gain hands-on insights and strategies to strengthen the foundation of your busin
           </ul>
         </motion.section>
       </main>
+      <WhatsAppButton />
       <Footer />
     </>
   );

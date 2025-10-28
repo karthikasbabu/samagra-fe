@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { FaInstagram, FaTelegramPlane, FaTiktok, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import '../../styles/footer.css';
 import Link from "next/link";
 
@@ -16,9 +16,9 @@ export default function Footer() {
         {/* Column 1: Logo & Contact */}
         <div className="footer-columns">
         <div className="footer-logo-contact">
+          <Link href="/" aria-label="Go to Home">
   <img src="/images/blue-logo.png" alt="Samagra Logo" className="logo" />
-
-
+          </Link>
          <p><strong>Corporate Head Office:</strong> Kochi, Kerala, India.</p>
 <p><strong>Phone:</strong> +91 98765 43210</p>
 <p><strong>WhatsApp:</strong> +91 98765 43210</p>
@@ -85,14 +85,56 @@ export default function Footer() {
 
       {/* Footer Bottom */}
       <div className="footer-bottom">
-        <p>© 2025 Samagra Learning. All Rights Reserved.</p>
+       <p>
+  © 2025 Samagra Learning. All Rights Reserved. Designed By{" "}
+  <a
+    href="https://nerdience.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{ color: "#071b8f", fontWeight: 600, textDecoration: "none" }}
+  >
+    Nerdience.com
+  </a>
+</p>
 
-        <div className="footer-socials">
-          <FaInstagram />
-          <FaTelegramPlane />
-          <FaTiktok />
-          <FaYoutube />
-        </div>
+
+       <div className="footer-socials">
+      <a
+        href="https://www.instagram.com/madhubhaskaranofficial/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <FaInstagram />
+      </a>
+
+      <a
+        href="https://www.facebook.com/madhubhaskaranofficial"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <FaFacebook />
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/madhubhaskaran/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <FaLinkedin />
+      </a>
+
+      <a
+        href="https://www.youtube.com/c/madhubhaskaran"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"
+      >
+        <FaYoutube />
+      </a>
+    </div>
       </div>
     </footer>
   );

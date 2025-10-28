@@ -5,6 +5,7 @@ import { Eye, Heart, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import WhatsAppButton from "@/app/components/WhatsAppButton";
 
 export default function Blog1Page() {
   const [likes, setLikes] = useState(0);
@@ -360,7 +361,7 @@ export default function Blog1Page() {
           </div>
         </motion.div>
       </motion.div>
-
+      <WhatsAppButton />
       <Footer />
     </>
   );

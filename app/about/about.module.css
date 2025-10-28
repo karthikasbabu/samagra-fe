@@ -72,6 +72,25 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
+.madhuSection {
+  padding: 4rem 1rem;              /* matches other sections */
+  max-width: 1120px;               /* same width as whoWeAre & teamSection */
+  margin: 0 auto;
+  text-align: left;
+}
+
+.madhuSection ul {
+  list-style-type: disc;
+  margin-top: 1rem;
+  padding-left: 2rem;
+  color: #374151;
+  line-height: 1.8;
+}
+
+.madhuSection li {
+  margin-bottom: 0.8rem;
+}
+
 /* Mission & Vision */
 .missionVisionSection {
   background-color: #f9fafb;

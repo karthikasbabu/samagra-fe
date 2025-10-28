@@ -131,6 +131,12 @@
   color: #00B0EE;
 }
 
+.activeLink {
+  color: #00B0EE !important;
+  position: relative;
+}
+
+
 @media (max-width: 500px) {
   /* Logo */
   .logo {

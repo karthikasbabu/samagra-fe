@@ -2,46 +2,54 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation"; // ✅ import this
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import styles from "../../styles/navbar.module.css";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname(); // ✅ current route path
 
   return (
     <nav className={`${styles.navbar} mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative`}>
-
       {/* Logo */}
       <div className={`${styles.logoContainer} flex-shrink-0`}>
-        <img
-          src="/images/white-logo.png"
-          alt="Samagra Logo"
-          className={styles.logo}
-        />
+        <img src="/images/white-logo.png" alt="Samagra Logo" className={styles.logo} />
       </div>
 
       {/* Desktop Links */}
       <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
-        <li><Link href="/">Home</Link></li>
-        <li><Link href="/about">About</Link></li>
-        <li><Link href="/services">Services</Link></li>
-        <li><Link href="/contact">Contact Us</Link></li>
-        <li><Link href="/books">Books</Link></li>
-        <li><Link href="/gallery">Gallery</Link></li>
-        <li><Link href="/blog">Blog</Link></li>
+        {[
+          { href: "/", label: "Home" },
+          { href: "/about", label: "About" },
+          { href: "/services", label: "Services" },
+          { href: "/contact", label: "Contact Us" },
+          { href: "/books", label: "Books" },
+          { href: "/gallery", label: "Gallery" },
+          { href: "/blog", label: "Blog" },
+        ].map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className={`${pathname === item.href ? styles.activeLink : ""}`}
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
       </ul>
 
       {/* Desktop Buttons */}
       <div className="hidden min-[890px]:flex items-center gap-4 lg:gap-3">
         <Link href="/webinar" className={styles.bookButton}>
-      <span className={styles.buttonText}>Book Webinar</span>
-      <span className={styles.arrowCircle}>
-        <ArrowUpRight className={styles.arrowIcon} />
-      </span>
-    </Link>
-       <Link href="/login">
-      <button className={styles.loginButton}>Login</button>
-    </Link>
+          <span className={styles.buttonText}>Book Webinar</span>
+          <span className={styles.arrowCircle}>
+            <ArrowUpRight className={styles.arrowIcon} />
+          </span>
+        </Link>
+        <Link href="/login">
+          <button className={styles.loginButton}>Login</button>
+        </Link>
       </div>
 
       {/* Mobile Burger */}
@@ -54,23 +62,34 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex z-50 text-white">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/contact">Contact Us</Link>
-          <Link href="/books">Books</Link>
-          <Link href="/gallery">Gallery</Link>
-          <Link href="/blog">Blog</Link>
+          {[
+            { href: "/", label: "Home" },
+            { href: "/about", label: "About" },
+            { href: "/services", label: "Services" },
+            { href: "/contact", label: "Contact Us" },
+            { href: "/books", label: "Books" },
+            { href: "/gallery", label: "Gallery" },
+            { href: "/blog", label: "Blog" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${pathname === item.href ? styles.activeLink : ""}`}
+            >
+              {item.label}
+            </Link>
+          ))}
+
           <Link href="/webinar" className={styles.bookButton}>
-      <span className={styles.buttonText}>Book Webinar</span>
-      <span className={styles.arrowCircle}>
-        <ArrowUpRight className={styles.arrowIcon} />
-      </span>
-    </Link>
+            <span className={styles.buttonText}>Book Webinar</span>
+            <span className={styles.arrowCircle}>
+              <ArrowUpRight className={styles.arrowIcon} />
+            </span>
+          </Link>
 
           <Link href="/login">
-      <button className={styles.loginButton}>Login</button>
-    </Link>
+            <button className={styles.loginButton}>Login</button>
+          </Link>
         </div>
       )}
     </nav>

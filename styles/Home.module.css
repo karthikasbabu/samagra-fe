@@ -31,14 +31,20 @@
   font-family: 'Saira', sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #1B2336;
+  color: #ffff;
   margin: 0;            /* remove default ul spacing */
   padding: 0;
   list-style: none;
 }
 .homeNav li:hover {
-  color: #FFF;
+  color: #00B0EE;
 }
+/* Active link color (same as hover color) */
+.activeLink {
+  color: #00B0EE !important;
+  position: relative;
+}
+
 /* Book Webinar button */
 .bookButton {
   display: flex;
@@ -151,7 +157,7 @@
 
 /* Hero Heading */
 .heroHeading {
-  color: #002B6B;
+  color: #ffff;
   text-align: center;
   font-family: 'Poppins', sans-serif;
   font-size: 72px;
@@ -168,7 +174,7 @@
 .heroSubtext {
   font-family: 'Manrope', sans-serif;
   font-size: 16px;            /* corresponds to text-lg */
-  color: #414D60; /* text-white/90 */
+  color: #fff; /* text-white/90 */
   text-align: center;
   font-weight: 400;
   line-height: 24px;
@@ -925,8 +931,12 @@ font-weight: 500;
   width: 260px;
   display: flex;
   align-items: center;
+  gap: 1rem;
   font-family: 'Manrope', sans-serif;
-
+}
+.featureText2 {
+  font-size: 12px;
+  color: #4b5563;
 }
 
 .featureIcon {
@@ -1069,6 +1079,7 @@ font-weight: 500;
   margin: 0;
   font-weight: 400;
 }
+  
 
 
 
@@ -1348,7 +1359,7 @@ font-weight: 400;
   border-radius: 20px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
  display: flex;
-height: 368px;
+height: 370px;
 width: 600px;
 padding: 24px 16px;
 flex-direction: column;
@@ -1503,6 +1514,9 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   .flagshipHeading{
     font-size: 36px;
   }
+  .programCard{
+    height: 400px;
+  }
  }
 
 
@@ -1569,6 +1583,24 @@ line-height: 150%; /* 24px */
   width: 60px;
   height: 60px;
   object-fit: contain;
+}
+
+/* Floating animation for subtle movement */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.logoRow img:nth-child(odd) {
+  animation: float 4s ease-in-out infinite;
+}
+.logoRow img:nth-child(even) {
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 2s;
 }
 
 .nav li a:hover {
@@ -2032,6 +2064,17 @@ line-height: 150%; /* 24px */
   text-align: left;
   margin-left: 108px;
 }
+.subtitle {
+ color: var(--neutral-neutral-900, #1e242c);
+  font-family: "Microsoft Sans Serif";
+  font-size: clamp(22px, 3vw, 30px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+  text-align: left;
+  margin-left: 108px;
+}
 
 /* Grid layout: box + image in a row */
 .gridLayout {
@@ -2084,7 +2127,7 @@ line-height: 150%; /* 24px */
 }
 
 .quote {
-  font-size: 40px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.5;
   font-family: "Microsoft Sans Serif";
@@ -2160,7 +2203,11 @@ line-height: 150%; /* 24px */
     text-align: center;
     font-size: 36px;
   }
-
+  .subtitle{
+    margin-left: 0;
+    text-align: center;
+    font-size: 24px;
+  }
   .card {
     width: 100%;
     height: auto;

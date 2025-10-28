@@ -11,11 +11,33 @@ const FlagshipPrograms = () => {
       <p className={styles.flagshipDescription}>Join the session for your company and boosts your business 10x!</p>
 
       <div className={styles.programsContainer}>
+         <div className={styles.programCard}>
+    <h3 className={styles.programTitle}>SPACE Community</h3>
+    <Image src="/images/flagship6.jpg" className={styles.programImage} alt="SPACE Community" width={400} height={250} />
+    <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
+    <Link href="/services/space-community">
+      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
+      <ArrowUpRight className={styles.arrowIcon} />
+    </div></span>
+    </Link>
+  </div>
+
+    <div className={styles.programCard}>
+    <h3 className={styles.programTitle}>ELH (Entrepreneurial Leadership Hub)</h3>
+    <Image src="/images/flagship2.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
+    <p>The Ultimate Learning Community for All Entrepreneurs.</p>
+    <Link href="/services/samagra-elh">
+      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
+      <ArrowUpRight className={styles.arrowIcon} />
+    </div></span>
+    </Link>
+  </div>
+
   <div className={styles.programCard}>
     <h3 className={styles.programTitle}>Business 360</h3>
-    <Image src="/images/flagship.jpg" className={styles.programImage} alt="Business 360" width={400} height={250} />
-    <p>Comprehensive growth strategy for entrepreneurs.</p>
-    <Link href="/business-360">
+    <Image src="/images/flagship1.jpg" className={styles.programImage} alt="Business 360" width={400} height={250} />
+    <p>A Mini MBA Program for Entrepreneurs.</p>
+    <Link href="/services/business-360">
       <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
       <ArrowUpRight className={styles.arrowIcon} />
     </div></span>
@@ -23,32 +45,10 @@ const FlagshipPrograms = () => {
   </div>
 
   <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>ELH (Entrepreneurial Leadership Hub)</h3>
-    <Image src="/images/flagship.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
-    <p>Community & mentoring for future leaders.</p>
-    <Link href="/elh">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
-
-  <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>SPACE Community</h3>
-    <Image src="/images/flagship.jpg" className={styles.programImage} alt="SPACE Community" width={400} height={250} />
-    <p>A collaborative space for shared growth & learning.</p>
-    <Link href="/space-community">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
-
-  <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>Coaching & Consulting</h3>
-    <Image src="/images/flagship.jpg" className={styles.programImage} alt="Coaching & Consulting" width={400} height={250} />
-    <p>1:1 guidance for finance, HR & leadership challenges.</p>
-    <Link href="/coaching-consulting">
+    <h3 className={styles.programTitle}>Dedicated Business consultation</h3>
+    <Image src="/images/flagship4.jpg" className={styles.programImage} alt="Dedicated Business consultation" width={400} height={250} />
+    <p>Customized Strategies for Next Level Business Growth.</p>
+    <Link href="/services/coaching-consulting">
       <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
       <ArrowUpRight className={styles.arrowIcon} />
     </div></span>

@@ -11,21 +11,25 @@ import YoutubeVideos from "./components/YoutubeVideos"
 import FaqAndCommunity from "./components/FaqAndCommunity"
 import SpaceCommunitySection from "./components/SpaceCommunitySection"
 import Footer from "./components/Footer"
+import WhatsAppButton from "./components/WhatsAppButton"
+import ScrollToTopButton from "./components/ScrollToTopButton"
 
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <LiveSessions />
+       <FlagshipPrograms />
       <BusinessGrowthSection />
-      <FlagshipPrograms />
+      <LiveSessions />
       <ClientLogos />
       <HowSamagraHelps />
       <ClientTestimonial />
       <YoutubeVideos />
       <FaqAndCommunity />
       <SpaceCommunitySection />
+      <WhatsAppButton />
+      <ScrollToTopButton />
       <Footer />
     </>
   )

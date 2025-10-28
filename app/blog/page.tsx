@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Eye, Heart, MessageCircle } from "lucide-react";
 import styles from "./blog.module.css";
 import Link from "next/link";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 const blogData = [
   {
@@ -89,6 +90,7 @@ export default function BlogPage() {
         ))}
       </section>
     </div>
+    <WhatsAppButton />
     <Footer/>
     </>
   );
