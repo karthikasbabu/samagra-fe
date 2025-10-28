@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import styles from "./service.module.css";
 import Link from "next/link";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 export default function ServicesPage() {
   const services = [
@@ -174,6 +175,7 @@ export default function ServicesPage() {
         </div>
       </section>
     </main>
+    <WhatsAppButton />
      <Footer />
         </>
   );

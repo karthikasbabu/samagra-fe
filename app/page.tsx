@@ -11,6 +11,8 @@ import YoutubeVideos from "./components/YoutubeVideos"
 import FaqAndCommunity from "./components/FaqAndCommunity"
 import SpaceCommunitySection from "./components/SpaceCommunitySection"
 import Footer from "./components/Footer"
+import WhatsAppButton from "./components/WhatsAppButton"
+import ScrollToTopButton from "./components/ScrollToTopButton"
 
 
 export default function Home() {
@@ -26,6 +28,8 @@ export default function Home() {
       <YoutubeVideos />
       <FaqAndCommunity />
       <SpaceCommunitySection />
+      <WhatsAppButton />
+      <ScrollToTopButton />
       <Footer />
     </>
   )

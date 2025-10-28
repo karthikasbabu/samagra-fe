@@ -5,6 +5,7 @@ import Footer from "../../app/components/Footer";
 import { motion } from "framer-motion";
 import styles from "./books.module.css";
 import Image from "next/image";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 interface Book {
   id: number;
@@ -117,7 +118,7 @@ export default function BooksPage() {
           ))}
         </div>
       </motion.div>
-
+      <WhatsAppButton />
       <Footer />
     </>
   );

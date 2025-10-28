@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import styles from "../../styles/Home.module.css";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -9,7 +10,16 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [active, setActive] = useState("services"); // default active
-
+  const pathname = usePathname(); // ✅ detect active route
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/contact", label: "Contact Us" },
+    { href: "/books", label: "Books" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/blog", label: "Blog" },
+  ];
   return (
      <header className="relative h-screen overflow-hidden">
 
@@ -28,98 +38,95 @@ export default function Hero() {
       {/* Navbar */}
      <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
 
-        {/* Logo */}
-        <div className={`${styles.logoContainer} flex-shrink-0`}>
-  <img
-    src="/images/white-logo.png"
-    alt="Samagra Logo"
-    className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
-  />
-</div>
+      {/* Logo */}
+      <div className={`${styles.logoContainer} flex-shrink-0`}>
+        <img
+          src="/images/white-logo.png"
+          alt="Samagra Logo"
+          className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
+        />
+      </div>
 
+      {/* Desktop Links (visible from 890px and above) */}
+      <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
+        {links.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className={`${pathname === item.href ? styles.activeLink : ""}`}
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
 
-        {/* Desktop Links (visible from 890px and above) */}
-        <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
-          <li><Link href="/">Home</Link></li>
-         <li>
-  <Link
-    href="/about">
-    About
-  </Link>
-</li>
-          <li><Link href="/services">Services</Link></li>
-          <li><Link href="/contact">Contact Us</Link></li>
-          <li><Link href="/books">Books</Link></li>
-          <li><Link href="/gallery">Gallery</Link></li>
-          <li><Link href="/blog">Blog</Link></li>
-        </ul>
+      {/* Desktop Buttons */}
+      <div className="hidden min-[889.9px]:flex items-center gap-4 lg:gap-3">
+        <Link href="/webinar" className={styles.bookButton}>
+          <span className={styles.buttonText}>Book Webinar</span>
+          <span className={styles.arrowCircle}>
+            <ArrowUpRight className={styles.arrowIcon} />
+          </span>
+        </Link>
+        <Link href="/login">
+          <button className={styles.loginButton}>Login</button>
+        </Link>
+      </div>
 
-        {/* Buttons (desktop only, hidden up to 820px) */}
-        <div className="hidden min-[889.9px]:flex items-center gap-4 lg:gap-3">
+      {/* Mobile Burger */}
+      <div className="max-[889.9px]:flex hidden items-center">
+        <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? (
+            <X color="white" size={28} />
+          ) : (
+            <Menu color="white" size={28} />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex hidden z-50 text-white">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${pathname === item.href ? styles.activeLink : ""}`}
+            >
+              {item.label}
+            </Link>
+          ))}
+
           <Link href="/webinar" className={styles.bookButton}>
-      <span className={styles.buttonText}>Book Webinar</span>
-      <span className={styles.arrowCircle}>
-        <ArrowUpRight className={styles.arrowIcon} />
-      </span>
-    </Link>
+            <span className={styles.buttonText}>Book Webinar</span>
+            <span className={styles.arrowCircle}>
+              <ArrowUpRight className={styles.arrowIcon} />
+            </span>
+          </Link>
+
           <Link href="/login">
-      <button className={styles.loginButton}>Login</button>
-    </Link>
+            <button className={styles.loginButton}>Login</button>
+          </Link>
         </div>
-
-        {/* Mobile Burger (visible up to and including 820px) */}
-        <div className="max-[889.9px]:flex hidden items-center">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? (
-              <X color="white" size={28} />
-            ) : (
-              <Menu color="white" size={28} />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Menu (visible up to and including 820px) */}
-        {isMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex hidden z-50 text-white">
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/contact">Contact Us</Link>
-            <Link href="/books">Books</Link>
-            <Link href="/gallery">Gallery</Link>
-            <Link href="/blog">Blog</Link>
-
-             <Link href="/webinar" className={styles.bookButton}>
-      <span className={styles.buttonText}>Book Webinar</span>
-      <span className={styles.arrowCircle}>
-        <ArrowUpRight className={styles.arrowIcon} />
-      </span>
-    </Link>
-
-            <Link href="/login">
-      <button className={styles.loginButton}>Login</button>
-    </Link>
-          </div>
-        )}
-      </nav>
-
+      )}
+    </nav>
+    
       {/* Hero Section */}
-      <div className="container mx-auto px-6 text-center py-24">
+      <div className="container mx-auto px-6 text-center py-24 relative z-10">
         <span className={styles.heroBadge}>
   <Image src="/images/herobadge-icon.svg" alt="Icon" width={20} height={20} />
-  Your #1 Platform for Business Development
+   Leading platform for Business Development
 </span>
 
-
-
        <h1 className={styles.heroHeading}>
-  Transform Your<br />
-   Business, Leadership & <br />
- Life with Samagra
+ Empowering and Transforming<br />
+   Your Small Businesses To<br />
+ Big Opportunities
 </h1>
         <p className={styles.heroSubtext}>
-          Expert-led webinars, programs, and coaching designed for <br />
-          entrepreneurs & leaders.
+          All-inclusive programs, classes, and coaching for successful
+entrepreneurship.
         </p>
 
     <div className="flex justify-center items-center mt-6 font-[Manrope]">

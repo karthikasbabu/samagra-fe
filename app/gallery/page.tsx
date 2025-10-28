@@ -5,6 +5,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./gallery.module.css";
 import { ImageIcon, VideoIcon } from "lucide-react";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 export default function GalleryPage() {
   const [selectedMedia, setSelectedMedia] = useState<string | null>(null);
@@ -113,6 +114,7 @@ export default function GalleryPage() {
           </div>
         )}
       </div>
+      <WhatsAppButton />
       <Footer />
     </>
   );
