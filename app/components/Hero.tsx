@@ -21,31 +21,36 @@ export default function Hero() {
     { href: "/blog", label: "Blog" },
   ];
   return (
-     <header className="relative h-screen overflow-hidden">
+     <header className="relative min-h-screen overflow-hidden">
 
       {/* 🎬 Background Video */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute top-0 left-0 w-full h-full object-cover z-0"
-      >
-        <source src="/videos/home-video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+     <video
+  autoPlay
+  loop
+  muted
+  playsInline
+  preload="auto"
+  className="absolute top-0 left-0 w-full h-full object-cover z-0"
+  onEnded={(e) => e.currentTarget.play()} // ✅ ensures restart
+  onLoadedData={(e) => e.currentTarget.play()} // ✅ makes sure it starts
+>
+  <source src="/videos/home-video.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
       
       {/* Navbar */}
      <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
 
       {/* Logo */}
-      <div className={`${styles.logoContainer} flex-shrink-0`}>
-        <img
-          src="/images/white-logo.png"
-          alt="Samagra Logo"
-          className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
-        />
-      </div>
+      <Link href="/" className={`${styles.logoContainer} flex-shrink-0`}>
+  <img
+    src="/images/white-logo.png"
+    alt="Samagra Logo"
+    className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
+  />
+</Link>
+
 
       {/* Desktop Links (visible from 890px and above) */}
       <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
@@ -129,37 +134,46 @@ export default function Hero() {
 entrepreneurship.
         </p>
 
-    <div className="flex justify-center items-center mt-6 font-[Manrope]">
-      <div className="relative w-max flex flex-col sm:block gap-3">
-        {/* Business Ideas */}
-        <Link href="/contact" onClick={() => setActive("business")}>
-          <div
-            className={`rounded-full px-6 py-3 flex justify-start items-center w-[230px] sm:w-[380px] h-[56px] z-0 transition-all duration-300 border ${
-              active === "business"
-                ? "bg-[#00B2FF] text-white border-[#00B2FF] shadow-md"
-                : "bg-white text-black border-gray-300"
-            }`}
-          >
-            <span className="font-semibold text-left text-[20px] ml-4">
-              Business ideas
-            </span>
-          </div>
-        </Link>
+    {/* Toggle Buttons Section */}
+{/* Toggle Buttons Section */}
+<div className="flex justify-center items-center mt-10 font-[Manrope]">
+  <div className="relative bg-white border border-gray-300 rounded-full flex items-center w-[380px] h-[56px] overflow-hidden shadow-md">
+    {/* Sliding background indicator */}
+    <div
+      className={`absolute top-0 left-0 h-full w-1/2 bg-[#00B2FF] rounded-full transition-transform duration-500 ease-in-out ${
+        active === "services" ? "translate-x-full" : "translate-x-0"
+      }`}
+    ></div>
 
-        {/* Explore Our Services */}
-        <Link href="/services" onClick={() => setActive("services")}>
-          <button
-            className={`w-[230px] sm:w-[250px] h-[56px] sm:absolute sm:top-0 sm:left-0 rounded-full font-semibold text-[18px] shadow-md flex justify-center items-center transition-all duration-300 transform sm:translate-x-3/4 ${
-              active === "services"
-                ? "bg-[#00B2FF] text-white hover:bg-[#009BE0]"
-                : "bg-white text-black border border-gray-300 hover:bg-gray-100"
-            }`}
-          >
-            Explore Our Services
-          </button>
-        </Link>
-      </div>
-    </div>
+    {/* Business Ideas */}
+    <Link href="/contact" className="flex-1 h-full">
+      <button
+        onClick={() => setActive("business")}
+        className={`relative w-full h-full rounded-full text-[18px] font-semibold transition-all duration-300 z-10 ${
+          active === "business"
+            ? "text-white"
+            : "text-black hover:text-[#00B2FF]"
+        }`}
+      >
+        Business ideas
+      </button>
+    </Link>
+
+    {/* Explore Our Services */}
+    <Link href="/services" className="flex-1 h-full">
+      <button
+        onClick={() => setActive("services")}
+        className={`relative w-full h-full rounded-full text-[18px] font-semibold transition-all duration-300 z-10 ${
+          active === "services"
+            ? "text-white"
+            : "text-black hover:text-[#00B2FF]"
+        }`}
+      >
+        Explore Our Services
+      </button>
+    </Link>
+  </div>
+</div>
 
       </div>
     </header>

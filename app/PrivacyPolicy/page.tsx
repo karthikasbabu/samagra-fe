@@ -2,7 +2,6 @@
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import React from "react";
-import { motion } from "framer-motion";
 import styles from "./privacy.module.css";
 
 export default function PrivacyPolicy() {
