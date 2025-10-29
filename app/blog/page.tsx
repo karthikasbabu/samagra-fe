@@ -44,7 +44,7 @@ export default function BlogPage() {
         const data = await res.json();
         if (data && data.data) {
           // Map data correctly (Strapi structure)
-          const formatted = data.data.map((item: any) => ({
+          const formatted: Blog[] = data.data.map((item: Blog) => ({
             id: item.id,
             title: item.title,
             slug: item.slug,

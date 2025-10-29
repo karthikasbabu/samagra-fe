@@ -112,7 +112,7 @@ Gain hands-on insights and strategies to strengthen the foundation of your busin
           <h2>3. Exclusive Learning through SAMAGRA App</h2>
           <ul>
             <li>On-Demand Access: Access recorded sessions anytime, anywhere to revisit key concepts and stay aligned with your goals.</li>
-            <li>Practical Insights: Review lessons at your convenience and ensure you're always on track for success.</li>
+            <li>Practical Insights: Review lessons at your convenience and ensure you&apos;re always on track for success.</li>
           </ul>
         </motion.section>
       </main>
