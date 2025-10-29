@@ -16,7 +16,7 @@ shadow-lg hover:scale-110 transition-transform duration-300"
 
     >
       <Image
-        src="/images/Whatsapp.svg" // 👉 Place this image inside your /public/images folder
+        src="/images/whatsapp.svg" // 👉 Place this image inside your /public/images folder
         alt="WhatsApp"
         width={30}
         height={30}
