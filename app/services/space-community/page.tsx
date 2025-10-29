@@ -76,14 +76,14 @@ SPACE is a growth-oriented, premium, collaborative learning global community of 
           viewport={{ once: true }}
         >
             <h3>
-"SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works"- Madhu Bhaskaran.</h3>
+&quot;SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works&quot;- Madhu Bhaskaran.</h3>
           <h2>Why SPACE? - 5 Reasons</h2>
          <ul>
             <li>To develop Growth Thinking</li>
             <li>To create Collaborative Learning</li>
             <li>To create Global Perspective in Business</li>
             <li>To learn continuously</li>
-            <li>To create an ethical and 'People First' organization</li>
+            <li>To create an ethical and &apos;People First&apos; organization</li>
          </ul>
         </motion.section>
 
