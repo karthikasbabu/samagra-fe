@@ -13,9 +13,14 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative`}>
       {/* Logo */}
-      <div className={`${styles.logoContainer} flex-shrink-0`}>
-        <img src="/images/white-logo.png" alt="Samagra Logo" className={styles.logo} />
-      </div>
+      <Link href="/" className={`${styles.logoContainer} flex-shrink-0`}>
+  <img
+    src="/images/white-logo.png"
+    alt="Samagra Logo"
+    className={styles.logo}
+  />
+</Link>
+
 
       {/* Desktop Links */}
       <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>

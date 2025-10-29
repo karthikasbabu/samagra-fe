@@ -1,6 +1,6 @@
-/* Navbar container with background */
+/* Navbar container */
 .navbar {
-  background-color: rgb(39,29,113); /* dark blue background */
+  background-color: rgb(39, 29, 113);
   color: white;
   width: 100%;
   z-index: 100;
@@ -9,12 +9,19 @@
 /* Logo */
 .logo {
   width: 202px;
-  height: 89px;
+  height: auto;
+  max-height: 120px;
+  transform: scale(2);     /* reduced from 2 to avoid pushing navbar height */
+  object-fit: contain;
+  margin-left: 10px;
+  margin-bottom: -4px;       /* ✅ pulls logo slightly upward to reduce white space */
+  margin-top: -6px;          /* ✅ balances spacing above */
 }
 
+/* Logo container */
 .logoContainer {
   display: flex;
-  align-items: center;
+  align-items: center;       /* ensures logo is vertically aligned */
   gap: 0.5rem;
 }
 
