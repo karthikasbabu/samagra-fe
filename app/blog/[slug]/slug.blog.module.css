@@ -1,0 +1,130 @@
+.blogContent * {
+  all: revert;
+  font-family: inherit;
+}
+
+.blogContent h1,
+.blogContent h2,
+.blogContent h3,
+.blogContent h4{
+  margin-top: 1.5rem !important;
+  margin-bottom: 1rem !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+}
+
+.blogContent p {
+  margin-bottom: 1rem !important;
+  line-height: 1.8 !important;
+  color: #444 !important;
+}
+
+.blogContent strong {
+  font-weight: 600 !important;
+  color: #000 !important;
+}
+
+.blogContent img {
+  width: 100%;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.blogContent a {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+
+.blogActions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #444;
+  cursor: pointer;
+}
+
+.actionItem:hover {
+  color: #002b6b;
+}
+
+.sharePopup {
+  position: absolute;
+  bottom: 60px;
+  right: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.sharePopup button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sharePopup button:hover {
+  color: #002b6b;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.toast {
+  position: fixed;
+  top: 30px;
+ align-items: center;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #002b6b, #4d88da);
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.3px;
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+/* subtle glow pulse animation */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 43, 107, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(1, 67, 160, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(0, 43, 107, 0.3);
+  }
+}
+
