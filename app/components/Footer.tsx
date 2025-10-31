@@ -20,9 +20,35 @@ export default function Footer() {
   <img src="/images/blue-logo.png" alt="Samagra Logo" className="logo" />
           </Link>
          <p><strong>Corporate Head Office:</strong> Kochi, Kerala, India.</p>
-<p><strong>Phone:</strong> +91 98765 43210</p>
-<p><strong>WhatsApp:</strong> +91 98765 43210</p>
-<p><strong>Email:</strong> hello@samagralearning.com</p>
+<p>
+  <strong>Phone:</strong>
+  <a href="tel:+919876543210">
+    +91 98765 43210
+  </a>
+</p>
+
+<p>
+  <strong>WhatsApp:</strong>
+  <a
+    href="https://wa.me/919876543210"
+    target="_blank"
+    rel="noopener noreferrer"
+   
+  >
+    +91 98765 43210
+  </a>
+</p>
+
+<p>
+  <strong>Email:</strong>
+  <a
+    href="mailto:hello@samagralearning.com"
+   
+  >
+    hello@samagralearning.com
+  </a>
+</p>
+
 
         </div>
 
