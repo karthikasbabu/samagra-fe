@@ -36,7 +36,7 @@ export default function SpaceCommunityPage() {
             },
           }}
         >
-          {["/images/flagship4.jpg", "/images/flagship5.jpg"].map((src, i) => (
+          {["/images/space-img1.jpg", "/images/space-img2.jpg"].map((src, i) => (
             <motion.div
               key={i}
               className={styles.galleryImage}

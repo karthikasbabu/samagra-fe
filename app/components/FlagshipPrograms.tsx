@@ -13,7 +13,7 @@ const FlagshipPrograms = () => {
       <div className={styles.programsContainer}>
          <div className={styles.programCard}>
     <h3 className={styles.programTitle}>SPACE Community</h3>
-    <Image src="/images/flagship6.jpg" className={styles.programImage} alt="SPACE Community" width={400} height={250} />
+    <Image src="/images/space-img.jpg" className={styles.programImage} alt="SPACE Community" width={400} height={250} />
     <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
     <Link href="/services/space-community">
       <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
@@ -24,7 +24,7 @@ const FlagshipPrograms = () => {
 
     <div className={styles.programCard}>
     <h3 className={styles.programTitle}>ELH (Entrepreneurial Leadership Hub)</h3>
-    <Image src="/images/flagship2.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
+    <Image src="/images/elh-img.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
     <p>The Ultimate Learning Community for All Entrepreneurs.</p>
     <Link href="/services/samagra-elh">
       <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>

@@ -19,7 +19,7 @@ export default function SpaceCommunityPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1>ELH (Entrepreneurial Leadership Hub)</h1>
+          <h1>ELH (Entrepreneurial Learning Hub)</h1>
           <h2 className={styles.subHeading}>Global Entrepreneurial Community</h2>
         </motion.section>
 
@@ -36,7 +36,7 @@ export default function SpaceCommunityPage() {
             },
           }}
         >
-          {["/images/flagship2.jpg", "/images/flagship3.jpg"].map((src, i) => (
+          {["/images/elh1-img.jpg", "/images/elh2-img.jpg"].map((src, i) => (
             <motion.div
               key={i}
               className={styles.galleryImage}

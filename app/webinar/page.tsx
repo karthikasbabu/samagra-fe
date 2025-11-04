@@ -3,10 +3,16 @@ import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CalendarDays, Mail, User, MapPin, Clock, X, ArrowRight } from "lucide-react";
+import { CalendarDays, Clock, Mic, X, ArrowRight } from "lucide-react";
 import styles from "./webinar.module.css";
 
-export default function WebinarBookingPage() {
+export default function WebinarListPage() {
+  const [webinars, setWebinars] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedWebinar, setSelectedWebinar] = useState<any>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [modalStep, setModalStep] = useState(1);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -19,31 +25,43 @@ export default function WebinarBookingPage() {
   });
 
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
-  const [showModal, setShowModal] = useState(false);
-  const [modalStep, setModalStep] = useState(1);
 
-  const webinarDate = new Date("2025-11-10T18:00:00");
-
+  // 🔹 Fetch webinars
   useEffect(() => {
+    async function fetchWebinars() {
+      try {
+        const res = await fetch("http://localhost:1337/api/webinars?populate=*");
+        const data = await res.json();
+        setWebinars(data.data || []);
+      } catch (err) {
+        console.error("Error fetching webinars:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchWebinars();
+  }, []);
+
+  // 🔹 Countdown
+  useEffect(() => {
+    if (!selectedWebinar?.scheduledAt) return;
+    const target = new Date(selectedWebinar.scheduledAt);
     const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = webinarDate.getTime() - now;
-      if (distance > 0) {
+      const diff = target.getTime() - Date.now();
+      if (diff > 0) {
         setTimeLeft({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance / (1000 * 60 * 60)) % 24),
-          mins: Math.floor((distance / (1000 * 60)) % 60),
-          secs: Math.floor((distance / 1000) % 60),
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+          mins: Math.floor((diff / (1000 * 60)) % 60),
+          secs: Math.floor((diff / 1000) % 60),
         });
       } else clearInterval(interval);
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [selectedWebinar]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,103 +70,165 @@ export default function WebinarBookingPage() {
     setModalStep(1);
   };
 
+  if (loading) return <p className="text-center py-20">Loading webinars...</p>;
+  if (!webinars.length)
+    return (
+      <div className={styles.webinarpage}>
+        <h2>No webinars found</h2>
+      </div>
+    );
+
   return (
     <>
       <Navbar />
-      <div className={styles.webinarpage}
+      <div className={styles.webinarpage}>
+        {/* Hero section */}
+        <section className={styles.hero}>
+          <h1>Join Our Upcoming Webinars</h1>
+          <p>Learn from experts, explore insights, and grow your skills — live and interactive.</p>
+        </section>
+
+        {/* Webinar grid */}
+        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4 py-10 justify-items-center">
+          {webinars.map((w, index) => {
+  const date = new Date(w.scheduledAt).toLocaleDateString("en-IN", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+  const time = new Date(w.scheduledAt).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const presenters: string[] =
+    Array.isArray(w.speakerName) && w.speakerName.length > 0
+      ? (w.speakerName as string[])
+      : typeof w.speakerName === "string"
+      ? (w.speakerName as string).split(",").map((n: string) => n.trim())
+      : [];
+
+  return (
+    <motion.div
+      key={w.id}
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+      whileHover={{
+        scale: 1.05,
+        rotateY: 5,
+        boxShadow: "0 0 25px rgba(255,255,255,0.25)",
+      }}
+      className={`${styles.presenterCard} relative text-center flex flex-col justify-between bg-gradient-to-br from-indigo-800/70 to-purple-700/40 rounded-2xl p-6 border border-white/10 backdrop-blur-md hover:border-white/30 transition-all duration-300`}
+    >
+      {/* Glow effect on hover */}
+      <motion.div
+        className="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 blur-lg"
+        transition={{ duration: 0.3 }}
+      />
+
+      <motion.div
+        className="relative z-10"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: {
+            transition: { staggerChildren: 0.15 },
+          },
+        }}
       >
-        {/* Background Shapes */}
-        <motion.div className={styles.shape1} />
-        <motion.div className={styles.shape2} />
-
-        {/* Hero Section */}
-        <motion.div
-          className={styles.hero}
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        {/* Title */}
+        <motion.h3
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+          className="text-2xl font-semibold mb-4 text-white drop-shadow-lg"
         >
-          <h1>Samagra - Your real learning partner</h1>
-          <p>
-            Samagra Progressive Learning Solutions Private Ltd is the brainchild of Madhu Bhaskaran, a renowned Business Strategist and HRD trainer. We aim to create a sense of total revamping in the lives of entrepreneurs by crafting world-class products and programs that help them elevate their life and business.
-          </p>
+          {w.title}
+        </motion.h3>
 
-          <section className={styles.eventInfo}>
-             <div className={styles.infoBox}>
-              <CalendarDays /> <span>Tuesday</span>
-            </div>
-            <div className={styles.infoBox}>
-              <CalendarDays /> <span>November 10, 2025</span>
-            </div>
-            <div className={styles.infoBox}>
-              <Clock /> <span>6:00 PM</span>
-            </div>
-          </section>
+        {/* Description */}
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+          className="text-gray-200 mb-6 text-base leading-relaxed"
+        >
+          {w.description}
+        </motion.p>
 
-          {/* Countdown Timer */}
-          <div className={styles.timerBox}>
-            <div><span>{timeLeft.days}</span><p>Days</p></div>
-            <div><span>{timeLeft.hours}</span><p>Hours</p></div>
-            <div><span>{timeLeft.mins}</span><p>Minutes</p></div>
-            <div><span>{timeLeft.secs}</span><p>Seconds</p></div>
+        {/* Date & Time */}
+        <motion.div
+          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+          className="flex flex-col items-center justify-center gap-2 mb-6"
+        >
+          <div className="flex items-center gap-3 text-white text-lg font-semibold">
+            <CalendarDays size={22} className="text-white" />
+            <span className="tracking-wide">{date}</span>
           </div>
-
-          <motion.button
-            onClick={() => setShowModal(true)}
-            className={styles.registerBtn}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Register Now
-          </motion.button>
+          <div className="flex items-center gap-3 text-white text-lg font-semibold">
+            <Clock size={22} className="text-white" />
+            <span>{time}</span>
+          </div>
         </motion.div>
 
-        {/* About Section */}
-        <section className={styles.about}>
-          <h2>About the Webinar</h2>
-          <p>
-            This interactive webinar brings together industry experts and creative thinkers 
-            to discuss the future of technology, user experience, and digital marketing. 
-            Gain practical insights and learn how to stay ahead in this fast-evolving landscape.
-          </p>
-        </section>
-
-        {/* Why Attend */}
-        <section className={styles.needSection}>
-          <h2>Why Attend?</h2>
-          <ul>
-            <li> Learn directly from experienced professionals.</li>
-            <li> Discover real-world case studies and trends.</li>
-            <li> Network with innovators and thought leaders.</li>
-            <li> Get tools and insights to future-proof your career.</li>
-          </ul>
-        </section>
-
-        {/* Presenters */}
-        <section className={styles.presenterSection}>
-          <h2>Meet the Speakers</h2>
-          <div className={styles.presenterGrid}>
-            <div className={styles.presenterCard}>
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Presenter 1" />
-              <h3>John Smith</h3>
-              <p>AI & Cloud Engineer, Microsoft</p>
+        {/* Presenter Section */}
+        {presenters.length > 0 && (
+          <motion.div
+            variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0 } }}
+            className="text-white mb-5"
+          >
+           <h4
+  className="font-bold text-lg mb-3 uppercase tracking-widest 
+  text-transparent bg-clip-text 
+  bg-gradient-to-r from-[#312af8] to-[#36cdff]"
+>
+  Webinar Presenters
+</h4>
+            <div className="flex flex-col items-center justify-center gap-2">
+              {presenters.map((p: string, idx: number) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="flex items-center justify-center gap-2 text-lg font-medium"
+                >
+                  <Mic size={18} className="text-white" />
+                  <span className="text-white">{p}</span>
+                </motion.div>
+              ))}
             </div>
-            <div className={styles.presenterCard}>
-              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Presenter 2" />
-              <h3>Emma Johnson</h3>
-              <p>Lead UX Designer, Figma</p>
-            </div>
-            <div className={styles.presenterCard}>
-              <img src="https://randomuser.me/api/portraits/men/18.jpg" alt="Presenter 3" />
-              <h3>Michael Lee</h3>
-              <p>Full Stack Developer, Google</p>
-            </div>
-          </div>
-        </section>
+          </motion.div>
+        )}
+      </motion.div>
 
-        {/* Modal Form */}
+      {/* Register Button */}
+      <motion.button
+  onClick={() => {
+    setSelectedWebinar(w);
+    setShowModal(true);
+    setModalStep(1);
+  }}
+  initial={{ color: "#04016C" }}
+  whileHover={{
+    scale: 1.08,
+    background:
+      "linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.8) 100%)",
+    color: "#1a1a1a",
+  }}
+  whileTap={{ scale: 0.95 }}
+  className="relative mt-6 font-semibold px-6 py-3 rounded-full bg-white text-[#04016C] border border-white/30 backdrop-blur-md hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] transition-all duration-300"
+>
+  Register Now
+</motion.button>
+
+    </motion.div>
+  );
+})}
+
+        </div>
+
+        {/* MODAL */}
         <AnimatePresence>
-          {showModal && (
+          {showModal && selectedWebinar && (
             <motion.div
               className={styles.modalBackdrop}
               initial={{ opacity: 0 }}
@@ -162,58 +242,112 @@ export default function WebinarBookingPage() {
                 exit={{ scale: 0.8, opacity: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <button className={styles.closeBtn} onClick={() => { setShowModal(false); setModalStep(1); }}>
+                <button
+                  className={styles.closeBtn}
+                  onClick={() => {
+                    setShowModal(false);
+                    setModalStep(1);
+                  }}
+                >
                   <X />
                 </button>
 
-                {/* Step 1: Select Date */}
-                {modalStep === 1 && (
-                  <>
-                    <h2>Register for the Webinar</h2>
-                    <form className={styles.modalForm} onSubmit={(e) => { e.preventDefault(); setModalStep(2); }}>
-                      <label>Select Date</label>
-                      <select name="date" required value={formData.date} onChange={handleChange}>
-                        <option value="">Select a date</option>
-                        <option value="Tuesday, October 21 2025, 11:30 AM">Tuesday, October 21 2025, 11:30 AM</option>
-                        <option value="Tuesday, October 21 2025, 8:30 PM">Tuesday, October 21 2025, 8:30 PM</option>
-                        <option value="Wednesday, October 22 2025, 10:30 AM">Wednesday, October 22 2025, 10:30 AM</option>
-                        <option value="Thursday, October 23 2025, 11:30 AM">Thursday, October 23 2025, 11:30 AM</option>
-                      </select>
+              {modalStep === 1 && (
+  <>
+    {/* Title */}
+    <h2 className="text-2xl sm:text-3xl font-bold text-[#04016C] mb-3 text-center">
+      {selectedWebinar.title}
+    </h2>
 
-                      <h2><strong>PRICE TO ATTEND ₹99</strong></h2>
+    {/* Description */}
+    <p className="text-base sm:text-lg text-gray-700 mb-6 leading-relaxed text-center px-4">
+      {selectedWebinar.description}
+    </p>
 
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        type="submit"
-                        className={styles.submitBtn}
-                      >
-                        Proceed to Checkout
-                        <ArrowRight className={styles.arrowIcon} />
-                      </motion.button>
-                    </form>
-                  </>
-                )}
+    {/* Date & Time */}
+    <div className="flex flex-col items-center justify-center mb-8">
+      <p className="text-sm flex items-center justify-center text-gray-700 mb-2">
+        <CalendarDays className="mr-2" />
+        {new Date(selectedWebinar.scheduledAt).toLocaleString("en-IN", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })}
+      </p>
+    </div>
 
-                {/* Step 2: User Details + Payment */}
+    {/* Form */}
+    <form
+      className={`${styles.modalForm} flex flex-col items-center`}
+      onSubmit={(e) => {
+        e.preventDefault();
+        setModalStep(2);
+      }}
+    >
+      <label className="font-semibold text-gray-800 mb-2">Select Date</label>
+      <select
+        name="date"
+        required
+        value={formData.date}
+        onChange={(e) => {
+          const selectedDate = e.target.value;
+          setFormData({ ...formData, date: selectedDate });
+
+          // Find the selected webinar matching this date
+          const chosenWebinar = webinars.find(
+            (wb) =>
+              new Date(wb.scheduledAt).toLocaleDateString() === selectedDate
+          );
+          if (chosenWebinar) setSelectedWebinar(chosenWebinar);
+        }}
+        className="border border-gray-300 rounded-lg px-4 py-2 w-60 text-center focus:ring-2 focus:ring-indigo-400 mb-5"
+      >
+        <option value="">Select a date</option>
+        {webinars.map((w) => (
+          <option
+            key={w.id}
+            value={new Date(w.scheduledAt).toLocaleDateString()}
+          >
+            {new Date(w.scheduledAt).toLocaleDateString()}
+          </option>
+        ))}
+      </select>
+
+      <h2 className="font-bold mt-2 text-lg text-[#04016C]">
+        PRICE TO ATTEND ₹99
+      </h2>
+
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        type="submit"
+        className={styles.submitBtn}
+      >
+        Proceed to Checkout
+        <ArrowRight className={styles.arrowIcon} />
+      </motion.button>
+    </form>
+  </>
+)}
+
+
                 {modalStep === 2 && (
                   <>
                     <h2>Enter Your Details</h2>
                     <form className={styles.modalForm} onSubmit={handleSubmit}>
                       <label>Full Name</label>
                       <input type="text" name="name" required value={formData.name} onChange={handleChange} />
-
                       <label>Email Address</label>
                       <input type="email" name="email" required value={formData.email} onChange={handleChange} />
-
                       <label>Phone</label>
-                      <input type="tel" name="phone" required value={formData.phone || ""} onChange={handleChange} />
-
+                      <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} />
                       <label>Designation</label>
-                      <input type="text" name="designation" value={formData.designation || ""} onChange={handleChange} />
-
+                      <input type="text" name="designation" value={formData.designation} onChange={handleChange} />
                       <label>Company Name</label>
-                      <input type="text" name="company" value={formData.company || ""} onChange={handleChange} />
+                      <input type="text" name="company" value={formData.company} onChange={handleChange} />
 
                       <motion.button
                         whileHover={{ scale: 1.05 }}
@@ -226,12 +360,10 @@ export default function WebinarBookingPage() {
                     </form>
                   </>
                 )}
-
               </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
-
       </div>
       <Footer />
     </>
