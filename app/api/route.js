@@ -1,0 +1,62 @@
+import { Resend } from "resend";
+import { NextResponse } from "next/server";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function POST(req) {
+  try {
+    const body = await req.json();
+    const { firstName, lastName, email, phone, message } = body;
+
+    if (!firstName || !lastName || !email || !message) {
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+
+    // 1️⃣ Send to admin
+    const { error: adminError } = await resend.emails.send({
+      from: "Samagra Contact Form <onboarding@resend.dev>",
+      to: ["info@samagralearning.com"], // admin email
+      subject: `New Contact Form Submission from ${firstName} ${lastName}`,
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message}</p>
+      `,
+    });
+
+    if (adminError) {
+      console.error("Admin email error:", adminError);
+      return NextResponse.json({ error: adminError }, { status: 500 });
+    }
+
+    // 2️⃣ Send confirmation to user
+    const { error: userError } = await resend.emails.send({
+      from: "Samagra Learning <onboarding@resend.dev>",
+      to: [email],
+      subject: "Thank you for contacting Samagra!",
+      html: `
+        <h2>Hi ${firstName} !,</h2>
+        <p>Thank you for reaching out to <strong>Samagra Progressive Learning Solutions Pvt. Ltd.</strong>.</p>
+        <p>We’ve received your message and our team will get back to you shortly.</p>
+        <p style="margin-top:16px;">Here’s a copy of your message:</p>
+        <blockquote style="border-left:4px solid #ccc; padding-left:12px; color:#555;">
+          ${message}
+        </blockquote>
+        <p style="margin-top:16px;">Best regards,<br/>The Samagra Team</p>
+      `,
+    });
+
+    if (userError) {
+      console.error("User confirmation email error:", userError);
+      return NextResponse.json({ error: userError }, { status: 500 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    console.error("Contact API error:", err);
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}

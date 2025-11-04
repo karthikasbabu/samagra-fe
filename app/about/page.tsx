@@ -44,7 +44,7 @@ export default function AboutPage() {
             viewport={{ once: true, amount: 0.3 }}
           >
             <Image
-              src="/images/about-team.jpg"
+              src="/images/flagship6.jpg"
               alt="Our Team"
               width={600}
               height={400}
