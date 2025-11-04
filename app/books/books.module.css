@@ -73,7 +73,9 @@
   font-size: 15px;
   color: #444;
   margin-bottom: 20px;
-  line-height: 1.5;
+ 
+  text-align: justify;       /* clean alignment on both sides */
+  line-height: 2;
 }
 
 .buttonGroup {

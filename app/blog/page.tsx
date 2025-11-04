@@ -23,7 +23,7 @@ export interface Blog {
   seoKeywords?: string;
   publishedAt?: string;
   publishAt?: string;
-  authors?: string;
+  author?: string;
   featuredImage?: {
     url?: string;
     formats?: {
@@ -36,24 +36,32 @@ export interface Blog {
   comments?: any[];
 }
 
-
 export default function BlogPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [liked, setLiked] = useState<{ [key: number]: boolean }>({});
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+  // ✅ Step 1: Load liked state from localStorage BEFORE fetching blogs
   useEffect(() => {
-     const storedLikes = localStorage.getItem("likedBlogs");
-  if (storedLikes) {
-    setLiked(JSON.parse(storedLikes));
-  }
+    const storedLikes = localStorage.getItem("likedBlogs");
+    if (storedLikes) {
+      try {
+        setLiked(JSON.parse(storedLikes));
+      } catch (e) {
+        console.error("Error parsing likedBlogs:", e);
+      }
+    }
+
+    // ✅ Step 2: Fetch blogs from Strapi
     const fetchBlogs = async () => {
       try {
-        const res = await fetch("http://localhost:1337/api/blogs?populate=*");
+        const res = await fetch(`${API_URL}/api/blogs?populate=*`);
+        if (!res.ok) throw new Error(`Failed with status ${res.status}`);
         const data = await res.json();
+
         if (data && data.data) {
-          // Map data correctly (Strapi structure)
-          const formatted: Blog[] = data.data.map((item: Blog) => ({
+          const formatted: Blog[] = data.data.map((item: any) => ({
             id: item.id,
             title: item.title,
             slug: item.slug,
@@ -68,17 +76,64 @@ export default function BlogPage() {
             seoKeywords: item.seoKeywords,
             publishedAt: item.publishedAt,
             publishAt: item.publishAt,
-            authors: item.authors || [],
+            author: item.author || "",
             featuredImage: item.featuredImage || null,
+            comments: item.comments || [],
           }));
+
           setBlogs(formatted);
         }
       } catch (error) {
         console.error("Error fetching blogs:", error);
       }
     };
+
     fetchBlogs();
   }, []);
+
+  // ✅ Step 3: Save liked blogs to localStorage on change
+  useEffect(() => {
+    if (Object.keys(liked).length > 0) {
+      localStorage.setItem("likedBlogs", JSON.stringify(liked));
+    }
+  }, [liked]);
+
+  // ✅ Step 4: Handle Like
+  const handleLike = async (postId: number) => {
+    const alreadyLiked = liked[postId];
+    if (alreadyLiked) return; // prevent multiple likes
+
+    const newLikedState = { ...liked, [postId]: true };
+    setLiked(newLikedState);
+
+    // Optimistic update for UI
+    setBlogs((prev) =>
+      prev.map((b) =>
+        b.id === postId ? { ...b, likes: (b.likes || 0) + 1 } : b
+      )
+    );
+
+    try {
+     await fetch(`${API_URL}/api/blogs/${postId}/like`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ liked: true }),
+      });
+    } catch (error) {
+      console.error("Error liking blog:", error);
+    }
+  };
+
+  // ✅ Step 5: Handle View Increment
+  const handleView = async (postId: number) => {
+    try {
+      await fetch(`${API_URL}/api/blogs/${postId}/view`, {
+        method: "POST",
+      });
+    } catch (error) {
+      console.error("Error incrementing view:", error);
+    }
+  };
 
   return (
     <>
@@ -96,7 +151,7 @@ export default function BlogPage() {
           />
         </section>
 
-        {/* Blog Cards */}
+        {/* Blog Grid */}
         <section className={styles.blogGrid}>
           {blogs.length > 0 ? (
             blogs.map((post, index) => {
@@ -118,7 +173,7 @@ export default function BlogPage() {
                   <div className={styles.blogImageWrapper}>
                     {imageUrl ? (
                       <img
-                        src={`http://localhost:1337${imageUrl}`}
+                        src={`${API_URL}${imageUrl}`}
                         alt={post.title}
                       />
                     ) : (
@@ -133,18 +188,7 @@ export default function BlogPage() {
                   {/* Blog Content */}
                   <div className={styles.blogContent}>
                     <h3 className={styles.blogTitle}>{post.title}</h3>
-                     <Link
-  href={`/blog/${post.slug}`}
-  onClick={async () => {
-    try {
-      await fetch(`http://localhost:1337/api/blogs/${post.id}/view`, {
-        method: "POST",
-      });
-    } catch (error) {
-      console.error("Error incrementing view:", error);
-    }
-  }}
->
+                    <Link href={`/blog/${post.slug}`} onClick={() => handleView(post.id)}>
                       <p className={styles.blogDescription}>
                         {post.excerpt || "No description available."}
                       </p>
@@ -153,76 +197,39 @@ export default function BlogPage() {
                     <div className={styles.blogStats}>
                       <div className={styles.blogStatsLeft}>
                         <Eye className="w-4 h-4" /> {post.views || 0}
-                        {/* ❤️ Like button with localStorage + animation */}
-    <motion.div
-      whileTap={{ scale: 1.3 }}
-      transition={{ type: "spring", stiffness: 300 }}
-      className="flex items-center gap-1"
-    >
-      <motion.button
-       onClick={async () => {
-  const alreadyLiked = liked[post.id];
 
-  // 🚫 Prevent multiple likes per user
-  if (alreadyLiked) return;
+                        {/* ❤️ Like button */}
+                        <motion.div
+                          whileTap={{ scale: 1.3 }}
+                          transition={{ type: "spring", stiffness: 300 }}
+                          className="flex items-center gap-1"
+                        >
+                          <motion.button onClick={() => handleLike(post.id)}>
+                            <motion.div
+                              animate={{
+                                scale: liked[post.id] ? [1, 1.4, 1] : [1],
+                              }}
+                              transition={{ duration: 0.3 }}
+                            >
+                              <Heart
+                                className={`w-5 h-5 cursor-pointer transition ${
+                                  liked[post.id]
+                                    ? "fill-red-500 text-red-500"
+                                    : "text-gray-500"
+                                }`}
+                              />
+                            </motion.div>
+                          </motion.button>
+                          <span className="text-sm">{post.likes || 0}</span>
+                        </motion.div>
 
-  const newLikedState = { ...liked, [post.id]: true };
-  setLiked(newLikedState);
-  localStorage.setItem("likedBlogs", JSON.stringify(newLikedState));
-
-  // Optimistic UI update
-  setBlogs((prev) =>
-    prev.map((b) =>
-      b.id === post.id ? { ...b, likes: (b.likes || 0) + 1 } : b
-    )
-  );
-
-  try {
-    await fetch(`http://localhost:1337/api/blogs/${post.id}/like`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ liked: true }),
-    });
-  } catch (error) {
-    console.error("Error liking blog:", error);
-  }
-}}
-
-      >
-        <motion.div
-          animate={{
-            scale: liked[post.id] ? [1, 1.4, 1] : [1],
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <Heart
-            className={`w-5 h-5 cursor-pointer transition ${
-              liked[post.id] ? "fill-red-500 text-red-500" : "text-gray-500"
-            }`}
-          />
-        </motion.div>
-      </motion.button>
-      <span className="text-sm">{post.likes || 0}</span>
-    </motion.div>
-
-                       <MessageCircle className="w-4 h-4" /> {post.comments?.length ?? 0}
+                        <MessageCircle className="w-4 h-4" />{" "}
+                        {post.comments?.length ?? 0}
                       </div>
 
-                      <Link
-  href={`/blog/${post.slug}`}
-  onClick={async () => {
-    try {
-      await fetch(`http://localhost:1337/api/blogs/${post.id}/view`, {
-        method: "POST",
-      });
-    } catch (error) {
-      console.error("Error incrementing view:", error);
-    }
-  }}
->
-  <button className={styles.readMoreBtn}>Read More</button>
-</Link>
-
+                      <Link href={`/blog/${post.slug}`} onClick={() => handleView(post.id)}>
+                        <button className={styles.readMoreBtn}>Read More</button>
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
