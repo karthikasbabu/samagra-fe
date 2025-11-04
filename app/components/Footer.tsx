@@ -30,12 +30,12 @@ export default function Footer() {
 <p>
   <strong>WhatsApp:</strong>
   <a
-    href="https://wa.me/919876543210"
+    href="https://wa.me/919288021552"
     target="_blank"
     rel="noopener noreferrer"
    
   >
-    +91 98765 43210
+   +91 9288021552
   </a>
 </p>
 
@@ -45,7 +45,7 @@ export default function Footer() {
     href="mailto:hello@samagralearning.com"
    
   >
-    hello@samagralearning.com
+    info@samagralearning.com
   </a>
 </p>
 
