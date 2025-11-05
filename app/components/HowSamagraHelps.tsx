@@ -1,6 +1,5 @@
 "use client"
 import Image from "next/image"
-import { Users } from "lucide-react"
 import styles from '../../styles/Home.module.css'
 
 export default function HowSamagraHelps() {

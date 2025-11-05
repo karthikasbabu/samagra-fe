@@ -36,19 +36,19 @@ export default function BlogDetailPage() {
   const [blog, setBlog] = useState<Blog | null>(null);
   const [likes, setLikes] = useState(0);
   const [liked, setLiked,] = useState(false);
-  const [particles, setParticles] = useState<number[]>([]);
+  const [particles] = useState<number[]>([]);
   const [recentPosts, setRecentPosts] = useState<BlogWithUI[]>([]);
   const [comment, setComment] = useState("");
   const [comments, setComments] = useState<string[]>([]);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
 // ✅ 1️⃣ Fetch blog data
 useEffect(() => {
   const fetchBlog = async () => {
     try {
       const res = await fetch(
-        `http://localhost:1337/api/blogs?filters[slug][$eq]=${slug}&populate=*`
+        `${API_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`
       );
       const data = await res.json();
 
@@ -78,36 +78,41 @@ useEffect(() => {
   };
 
   const fetchRecent = async () => {
-    try {
-      const res = await fetch(
-        `http://localhost:1337/api/blogs?sort=publishedAt:desc&pagination[limit]=3&populate=featuredImage`
-      );
-      const data = await res.json();
-      if (data?.data) {
-        const formatted = data.data.map((b: any) => {
-          const a = b.attributes || b;
-          return {
-            id: b.id,
-            title: a.title,
-            slug: a.slug,
-            excerpt: a.excerpt,
-            featuredImage: {
-              url:
-                a.featuredImage?.data?.attributes?.url ||
-                a.featuredImage?.url ||
-                null,
-            },
-            views: a.views || 0,
-            likes: a.likes || 0,
-            comments: [],
-          };
-        });
-        setRecentPosts(formatted);
-      }
-    } catch (err) {
-      console.error("Error fetching recent posts:", err);
-    }
-  };
+  try {
+    const res = await fetch(
+      `${API_URL}/api/blogs?sort=publishedAt:desc&pagination[limit]=3&populate=featuredImage`
+    );
+    const data = await res.json();
+    if (data?.data) {
+  const formatted = data.data.map((b: any) => {
+    // Handle both Strapi format (b.attributes) and flat format
+    const a = b.attributes || b || {};
+
+    return {
+      id: b.id || a.id || 0,
+      title: a.title || "",
+      slug: a.slug || "",
+      excerpt: a.excerpt || "",
+      featuredImage: {
+        url:
+          a.featuredImage?.data?.attributes?.url ||
+          a.featuredImage?.url ||
+          null,
+      },
+      views: a.views ?? 0,
+      likes: a.likes ?? 0,
+      comments: [],
+    };
+  });
+
+  setRecentPosts(formatted);
+}
+
+  } catch (err) {
+    console.error("Error fetching recent posts:", err);
+  }
+};
+
 
   fetchBlog();
   fetchRecent();
@@ -185,11 +190,6 @@ const handleLike = () => {
     console.error("Error updating likedBlogs:", error);
   }
 };
-
-  const calculateReadingTime = (content: string) => {
-    const words = content.split(/\s+/).length;
-    return Math.ceil(words / 200);
-  };
 
 const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 const [toast, setToast] = useState("");
@@ -548,7 +548,7 @@ const [toast, setToast] = useState("");
            href={`/blog/${post.slug}`}
   onClick={async () => {
     try {
-      await fetch(`http://localhost:1337/api/blogs/${post.id}/view`, {
+      await fetch(`${API_URL}/api/blogs/${post.id}/view`, {
         method: "POST",
       });
     } catch (error) {
@@ -566,7 +566,7 @@ const [toast, setToast] = useState("");
           {/* 🖼 Featured Image */}
           {post.featuredImage?.url ? (
             <img
-              src={`http://localhost:1337${post.featuredImage.url}`}
+              src={`${API_URL}${post.featuredImage.url}`}
               alt={post.title}
               style={{
                 width: "100%",

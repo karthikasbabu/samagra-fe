@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import '../../styles/footer.css';
 import Link from "next/link";

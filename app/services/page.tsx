@@ -14,55 +14,55 @@ export default function ServicesPage() {
       title: "SPACE",
       slug: "space-community",
       desc: "Interactive and scalable learning platforms designed to make education engaging and accessible for all.",
-      icon: "/images/service-elearning.svg",
+      icon: "/images/space-img.jpg",
     },
     {
-      title: "ELH (Entrepreneurial Leadership Hub)",
+      title: "ELH (Entrepreneurial Learning Hub)",
       slug: "samagra-elh",
       desc: "We partner with educators to design impactful, inclusive, and learner-centric curriculums aligned with your goals.",
-      icon: "/images/service-curriculum.svg",
+      icon: "/images/elh-img.jpg",
     },
     {
       title: "IPO Readiness",
-      slug: "space-community",
+      slug: "ipo-readiness",
       desc: "Track learner progress with real-time dashboards and data insights that empower better educational outcomes.",
-      icon: "/images/service-analytics.svg",
+      icon: "/images/flagship2.jpg",
     },
     {
       title: "Business 360",
       slug: "business-360",
       desc: "We provide continuous professional development and training programs to help educators thrive in digital learning environments.",
-      icon: "/images/service-training.svg",
+      icon: "/images/flagship4.jpg",
     },
     {
       title: "Coaching & Consulting",
-      slug: "space-community",
+      slug: "coaching-consulting",
       desc: "Our creative team crafts multimedia learning content, combining design, pedagogy, and technology.",
-      icon: "/images/service-content.svg",
+      icon: "/images/flagship5.jpg",
     },
     {
       title: "Employee Engagement",
-      slug: "space-community",
+      slug: "employee-engagement",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
+      icon: "/images/flagship7.jpg",
     },
     {
       title: "People Management Program",
-      slug: "space-community",
+      slug: "people-management-program",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
+      icon: "/images/flagship8.jpg",
     },
     {
       title: "Performance Review System Mastery",
-      slug: "space-community",
+      slug: "performance-review-system-mastery",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
+      icon: "/images/flagship9.jpg",
     },
     {
       title: "Sales Reengineering",
-      slug: "space-community",
+      slug: "sales-reengineering",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
-      icon: "/images/service-consulting.svg",
+      icon: "/images/flagship10.jpg",
     },
   ];
 
@@ -86,97 +86,102 @@ export default function ServicesPage() {
 
   return (
     <>
-          <Navbar />
-    <main className={styles.servicesPage}>
-      {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroContainer}>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className={styles.heroTitle}
-          >
-            Our Services
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className={styles.heroText}
-          >
-            We provide comprehensive solutions that empower educators, institutions, and learners
-            to achieve more through innovation and collaboration.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section className={styles.servicesSection}>
-        <h2 className={styles.sectionTitle}>What We Do</h2>
-        <p className={styles.sectionSubtitle}>
-          Explore our range of services crafted to enhance learning and teaching efficiency.
-        </p>
-
-        <div className={styles.servicesGrid}>
-  {services.map((service, i) => (
-    <motion.div
-      key={i}
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.1 }}
-      className={styles.serviceCard}
-    >
-      <Image
-        src={service.icon}
-        alt={service.title}
-        width={80}
-        height={80}
-        className={styles.serviceIcon}
-      />
-      <h3 className={styles.cardTitle}>{service.title}</h3>
-      <p className={styles.cardText}>{service.desc}</p>
-
-<Link href={`/services/${service.slug}`} className={styles.learnMoreBtn}>
-      <span>Learn More</span>
-      <span className={styles.iconCircle}>
-        <ArrowUpRight size={16} />
-      </span>
-    </Link>
-    </motion.div>
-  ))}
-</div>
-
-      </section>
-
-      {/* Why Choose Us */}
-      <section className={styles.featuresSection}>
-        <h2 className={styles.sectionTitle}>Why Choose Us</h2>
-        <div className={styles.featuresGrid}>
-          {features.map((feature, i) => (
-            <motion.div
-              key={i}
-               initial={{ opacity: 0, y: 30 }}
-               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className={styles.featureCard}
+      <Navbar />
+      <main className={styles.servicesPage}>
+        {/* Hero Section */}
+        <section className={styles.heroSection}>
+          <div className={styles.heroContainer}>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className={styles.heroTitle}
             >
-              <Image
-                src={feature.img}
-                alt={feature.title}
-                width={80}
-                height={80}
-                className={styles.featureIcon}
-              />
-              <h4 className={styles.featureTitle}>{feature.title}</h4>
-              <p className={styles.featureText}>{feature.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-    </main>
-    <WhatsAppButton />
-     <Footer />
-        </>
+              Our Services
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className={styles.heroText}
+            >
+              We provide comprehensive solutions that empower educators, institutions, and learners
+              to achieve more through innovation and collaboration.
+            </motion.p>
+          </div>
+        </section>
+
+        {/* Services Grid */}
+        <section className={styles.servicesSection}>
+          <h2 className={styles.sectionTitle}>What We Do</h2>
+          <p className={styles.sectionSubtitle}>
+            Explore our range of services crafted to enhance learning and teaching efficiency.
+          </p>
+
+          <div className={styles.servicesGrid}>
+            {services.map((service, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className={styles.serviceCard}
+              >
+                {/* Service Image (Full Image instead of small icon) */}
+                <div className={styles.serviceImageWrapper}>
+                  <Image
+                    src={service.icon}
+                    alt={service.title}
+                    width={400}
+                    height={250}
+                    className={styles.serviceImage}
+                  />
+                </div>
+
+                <div className={styles.serviceContent}>
+                  <h3 className={styles.cardTitle}>{service.title}</h3>
+                  <p className={styles.cardText}>{service.desc}</p>
+
+                  <Link href={`/services/${service.slug}`} className={styles.learnMoreBtn}>
+                    <span>Learn More</span>
+                    <span className={styles.iconCircle}>
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Why Choose Us */}
+        <section className={styles.featuresSection}>
+          <h2 className={styles.sectionTitle}>Why Choose Us</h2>
+          <div className={styles.featuresGrid}>
+            {features.map((feature, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className={styles.featureCard}
+              >
+                <Image
+                  src={feature.img}
+                  alt={feature.title}
+                  width={80}
+                  height={80}
+                  className={styles.featureIcon}
+                />
+                <h4 className={styles.featureTitle}>{feature.title}</h4>
+                <p className={styles.featureText}>{feature.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      </main>
+      <WhatsAppButton />
+      <Footer />
+    </>
   );
 }

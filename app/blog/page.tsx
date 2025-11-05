@@ -33,8 +33,16 @@ export interface Blog {
       large?: { url: string };
     };
   };
-  comments?: any[];
+  comments?: Comment[];
 }
+
+export interface Comment {
+  id: number;
+  author: string;
+  text: string;
+  createdAt?: string;
+}
+
 
 export default function BlogPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -61,7 +69,7 @@ export default function BlogPage() {
         const data = await res.json();
 
         if (data && data.data) {
-          const formatted: Blog[] = data.data.map((item: any) => ({
+          const formatted: Blog[] = data.data.map((item: Blog) => ({
             id: item.id,
             title: item.title,
             slug: item.slug,

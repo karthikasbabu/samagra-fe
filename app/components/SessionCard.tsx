@@ -2,7 +2,6 @@
 import React from "react"
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
-import styles from "../styles/Home.module.css"
 
 type SessionCardProps = {
   title: string
