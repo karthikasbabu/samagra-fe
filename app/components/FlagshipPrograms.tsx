@@ -23,7 +23,7 @@ const FlagshipPrograms = () => {
   </div>
 
     <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>ELH (Entrepreneurial Leadership Hub)</h3>
+    <h3 className={styles.programTitle}>ELH (Entrepreneurial Learning Hub)</h3>
     <Image src="/images/elh-img.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
     <p>The Ultimate Learning Community for All Entrepreneurs.</p>
     <Link href="/services/samagra-elh">

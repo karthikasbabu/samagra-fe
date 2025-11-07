@@ -26,7 +26,7 @@ interface Blog {
   views?: number;
   likes?: number;
   publishedAt?: string;
-  author?: { username: string }[]; // ✅ author array, not .data
+  author?: { username: string }[]; 
   readingTime: number;
 }
 
@@ -85,7 +85,7 @@ useEffect(() => {
     const data = await res.json();
     if (data?.data) {
   const formatted = data.data.map((b: any) => {
-    // Handle both Strapi format (b.attributes) and flat format
+    
     const a = b.attributes || b || {};
 
     return {
@@ -525,7 +525,7 @@ const [toast, setToast] = useState("");
       display: "grid",
       gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
       gap: "1.5rem",
-      alignItems: "stretch", // ensures equal card height
+      alignItems: "stretch", 
     }}
   >
     {recentPosts.map((post) => (
@@ -560,10 +560,10 @@ const [toast, setToast] = useState("");
             color: "inherit",
             display: "flex",
             flexDirection: "column",
-            height: "100%", // make the anchor fill card
+            height: "100%", 
           }}
         >
-          {/* 🖼 Featured Image */}
+        
           {post.featuredImage?.url ? (
             <img
               src={`${API_URL}${post.featuredImage.url}`}
