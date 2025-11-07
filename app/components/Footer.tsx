@@ -22,7 +22,7 @@ export default function Footer() {
 <p>
   <strong>Phone:</strong>
   <a href="tel:+919876543210">
-    +91 98765 43210
+    +91 9876543210
   </a>
 </p>
 
@@ -47,8 +47,6 @@ export default function Footer() {
     info@samagralearning.com
   </a>
 </p>
-
-
         </div>
 
         {/* Column 2: Quick Links */}

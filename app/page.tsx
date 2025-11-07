@@ -13,7 +13,7 @@ import SpaceCommunitySection from "./components/SpaceCommunitySection"
 import Footer from "./components/Footer"
 import WhatsAppButton from "./components/WhatsAppButton"
 import ScrollToTopButton from "./components/ScrollToTopButton"
-
+import ChatbotPage from "./chatbot/page"
 
 export default function Home() {
   return (
@@ -30,6 +30,7 @@ export default function Home() {
       <SpaceCommunitySection />
       <WhatsAppButton />
       <ScrollToTopButton />
+      <ChatbotPage />
       <Footer />
     </>
   )
