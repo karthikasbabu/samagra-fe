@@ -1,0 +1,304 @@
+/* Navbar container */
+.navbar {
+  background-color: rgb(39, 29, 113);
+  color: white;
+  width: 100%;
+  z-index: 100;
+}
+
+/* Logo */
+.logo {
+  width: 202px;
+  height: auto;
+  max-height: 120px;
+  transform: scale(2);     /* reduced from 2 to avoid pushing navbar height */
+  object-fit: contain;
+  margin-left: 10px;
+  margin-bottom: -4px;       /* ✅ pulls logo slightly upward to reduce white space */
+  margin-top: -6px;          /* ✅ balances spacing above */
+}
+
+/* Logo container */
+.logoContainer {
+  display: flex;
+  align-items: center;       /* ensures logo is vertically aligned */
+  gap: 0.5rem;
+}
+
+/* Desktop Nav Links */
+.homeNav {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  font-family: 'Saira', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: white;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.homeNav li:hover {
+  color: #00B0EE; /* optional hover highlight */
+}
+
+/* Book Webinar Button */
+.bookButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 180px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #fff;
+  border-radius: 100px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  background-color: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bookButton:hover {
+  background-color: #04016C;
+  color: #00B0EE;
+}
+
+.buttonText {
+  flex: 1;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.arrowCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+  margin-right: -12px;
+}
+
+.bookButton:hover .arrowCircle {
+  background-color: #fff;
+}
+
+.arrowIcon {
+  width: 16px;
+  height: 16px;
+  color: #083F9B;
+  transition: all 0.3s ease;
+}
+
+.bookButton:hover .arrowIcon {
+  color: #04016C;
+}
+
+/* Login Button */
+.loginButton {
+  border-radius: 10px;
+  background: linear-gradient(102deg, #273682 0%, #262C4C 93.39%);
+  width: 136px;
+  height: 48px;
+  flex-shrink: 0;
+  color: white;
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+  transform: skewX(-20deg);
+  transition: all 0.8s ease;
+}
+
+.loginButton:hover::before {
+  left: 200%;
+}
+
+.loginButton:hover {
+  transform: scale(1.05);
+  color: #00B0EE;
+}
+
+.activeLink {
+  color: #00B0EE !important;
+  position: relative;
+}
+
+
+@media (max-width: 500px) {
+  /* Logo */
+  .logo {
+    width: 140px;
+    height: auto;
+  }
+
+  /* Navbar */
+  .logoContainer {
+    justify-content: flex-start;
+  }
+
+  .homeNav {
+    display: none; /* hidden, mobile uses burger */
+  }
+
+  .bookButton,
+  .loginButton {
+    width: 180px; /* or whatever smaller width you prefer */
+    font-size: 14px; /* optional — makes text fit nicely */
+    padding: 6px 19px; /* optional — tighten spacing */
+  }
+
+  .buttonText {
+    font-size: 14px; /* optional: scale down text inside Book Webinar */
+  }
+
+  .arrowCircle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .arrowIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Hero Section */
+  .heroBadge {
+    font-size: 13px;
+    padding: 6px 16px;
+    margin-bottom: 1rem;
+  }
+ 
+  .mobileMenu a {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+}
+
+/* Medium screens (Tablet) */
+@media (min-width: 501px ) and (max-width: 889px) {
+ /* Logo */
+  .logo {
+    width: 160px;
+    height: auto;
+  }
+
+  /* Navbar */
+  .logoContainer {
+    justify-content: flex-start;
+  }
+
+  .homeNav {
+    display: none; /* hidden, mobile uses burger */
+  }
+
+  .bookButton,
+  .loginButton {
+    width: 180px; /* or whatever smaller width you prefer */
+    font-size: 14px; /* optional — makes text fit nicely */
+    text-align: center;
+    align-items: center;
+    padding: 10px 19px; /* optional — tighten spacing */
+
+  }
+
+  .buttonText {
+    font-size: 14px; /* optional: scale down text inside Book Webinar */
+  }
+
+  .arrowCircle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .arrowIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Hero Section */
+  .heroBadge {
+    font-size: 13px;
+    padding: 6px 16px;
+    margin-bottom: 1rem;
+  }
+  .mobileMenu a {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+/* Tablet View: 821px to 1025px */
+@media (min-width: 890px) and (max-width: 1290px) {
+  /* Logo */
+  .logoContainer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto;
+    margin-right: 12px;
+  }
+
+  .logo {
+    width: 130px !important;
+    height: auto !important;
+  }
+
+  /* Navbar links */
+  .homeNav {
+    display: flex !important;
+    gap: 16px !important;
+    flex-wrap: wrap;
+  }
+
+  .homeNav li a {
+    font-size: 15px !important;
+  }
+
+  /* Buttons */
+  .bookButton,
+  .loginButton {
+    width: auto !important;
+    font-size: 14px !important;
+    padding: 6px 19px !important;
+  }
+
+  .arrowCircle {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .arrowIcon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  /* General fixes */
+ :global(header) {
+  overflow-x: hidden !important;
+}
+}

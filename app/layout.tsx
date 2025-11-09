@@ -1,20 +1,29 @@
 // app/layout.tsx
-import React from "react"
-import "../app/globals.css"
+import React from "react";
+import "../app/globals.css";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata = {
+  title: {
+    default: "Samagra - Business Training and Coaching Kerala",
+    template: "%s | Samagra",
+  },
+  icons: {
+    icon: "/favicon.svg?v=3",
+  },
+  
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <head>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-</head>
-
-      <body className="bg-white text-gray-900">
-        {children}
-      </body>
+        
+      </head>
+      <body className="bg-white text-gray-900">{children}</body>
     </html>
-  )
+  );
 }

@@ -1,0 +1,255 @@
+.galleryPage {
+  font-family: "Manrope", sans-serif;
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+/* Hero / Pillar Section */
+.heroSection {
+  position: relative;
+  height: 75vh;
+  width: 100%;
+  overflow: hidden;
+  animation: fadeZoomIn 1.5s ease-out forwards;
+}
+
+@keyframes fadeZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.4);
+  animation: fadeInOverlay 1.2s ease-in-out forwards;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroTitle {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #ffff;
+  opacity: 0;
+  animation: slideInDown 1s ease-in-out 0.3s forwards;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: slideInUp 1s ease-in-out 0.6s forwards;
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.heroVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+/* Attractive Toggle Pillar */
+.togglePillar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  padding: 5px;
+  width: 280px;
+  margin-top: 2rem;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.toggleOption {
+  flex: 1;
+  display: flex; /* ✅ align icon and text */
+  align-items: center; /* ✅ vertical centering */
+  justify-content: center; /* ✅ horizontal centering */
+  gap: 8px; /* ✅ space between icon and text */
+  padding: 10px 0;
+  font-weight: 600;
+  color: black;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.toggleOption svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toggleOption:hover {
+  color: #00B0EE;
+}
+
+.toggleIndicator {
+  position: absolute;
+  top: 2px;
+  width: calc(50% - 4px);
+  height: calc(100% - 4px);
+  background: linear-gradient(102deg, #407690 0%, rgb(39, 29, 113) 100%);
+  border-radius: 50px;
+  z-index: 1;
+  box-shadow: 0 0 18px rgba(126, 200, 255, 0.7);
+  transition: all 0.3s ease-in-out;
+}
+
+
+.active {
+  color: #fff;
+}
+
+/* Gallery Grid */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.8rem;
+  padding: 3rem 2rem;
+  background-color: #f9fafb;
+}
+
+.galleryItem {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galleryItem:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+}
+
+.galleryItem:hover .media {
+  transform: scale(1.08);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.lightboxMedia {
+  max-width: 95%;
+  max-height: 85%;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    height: 60vh;
+  }
+  .heroTitle {
+    font-size: 36px;
+  }
+  .togglePillar {
+    width: 250px;
+  }
+  .galleryGrid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    height: 55vh;
+  }
+  .heroTitle {
+    font-size: 28px;
+  }
+  .togglePillar {
+    width: 230px;
+    padding: 4px;
+  }
+  .toggleOption {
+    font-size: 0.9rem;
+  }
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1rem;
+  }
+  .media {
+    aspect-ratio: 4 / 3;
+  }
+}

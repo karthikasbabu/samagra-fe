@@ -1,0 +1,269 @@
+.servicesPage {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Hero */
+.heroSection {
+  background: linear-gradient(
+  to bottom,
+  rgba(38, 54, 132, 0.8),
+  rgba(169, 175, 205, 0.3),
+  rgba(255, 255, 255, 0.8)
+);
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.heroContainer {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #002B6B;
+}
+
+.heroText {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+  color: black;
+  font-weight: 400;
+}
+
+/* Services Grid */
+.servicesSection {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+  color: #6b7280;
+  margin-bottom: 3rem;
+}
+
+/* === Services Grid === */
+.servicesGrid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  justify-items: center; /* centers cards */
+  padding: 0 1rem; /* add horizontal padding on small screens */
+}
+/* === Service Card === */
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* keeps button at bottom */
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  max-width: 360px
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* === Service Content === */
+.serviceIcon {
+  margin-bottom: 12px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #04016C;
+  margin-top: 10px;
+}
+
+.cardText {
+  font-size: 14px;
+  color: #555;
+  margin: 10px 0 20px;
+  flex-grow: 1; /* pushes button down if text is shorter */
+  line-height: 1.5;
+
+}
+
+/* === Learn More Button === */
+.learnMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 40px;
+  gap: 6px;
+  border: 1.5px solid #04016C;
+  border-radius: 9999px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #04016C;
+  background-color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  align-self: center; /* centers button horizontally */
+}
+
+.learnMoreBtn:hover {
+  background-color: #04016C;
+  box-shadow: 0 2px 6px rgba(0, 31, 79, 0.15);
+  color: #ffffff;
+}
+
+/* === Icon inside the button === */
+.iconCircle {
+  background-color: #04016C;
+  color: #1697EF;
+  font-size: 14px;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-right: -12px; /* pulls icon closer to right edge */
+}
+
+/* 👇 When hovering the button, change icon background */
+.learnMoreBtn:hover .iconCircle {
+  background-color: #ffffff;
+  color: #04016C;
+}
+
+
+@media (min-width: 640px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.serviceCard {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.serviceImageWrapper {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.serviceImageWrapper:hover .serviceImage {
+  transform: scale(1.05);
+}
+
+.serviceContent {
+  padding: 1rem 0;
+  text-align: center;
+}
+
+
+.cardTitle {
+  color: #002b6b;
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.cardText {
+  color: #4b5563;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* Why Choose Us */
+.featuresSection {
+  background-color: #f9fafb;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.featuresGrid {
+  display: grid;
+  gap: 2rem;
+  max-width: 1120px;
+  margin: 3rem auto 0;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .featuresGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featureCard {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.featureIcon {
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.featureTitle {
+  color: #002b6b;
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.featureText {
+  color: #4b5563;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}

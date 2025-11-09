@@ -1,0 +1,116 @@
+.booksContainer {
+  max-width: 1200px;
+  margin: 100px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+}
+
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: black;
+  font-size: 18px;
+  margin-bottom: 50px;
+}
+
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  justify-items: center;
+  align-items: stretch; /* ensures all cards have equal height */
+}
+
+.bookCard {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* distributes content evenly */
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.bookImage {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+.bookContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 20px;
+  text-align: left;
+}
+
+.bookTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 5px;
+}
+
+.bookAuthor {
+  font-size: 16px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.bookDescription {
+  flex-grow: 1; /* lets long text expand without shifting buttons */
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 20px;
+ 
+  text-align: justify;       /* clean alignment on both sides */
+  line-height: 2;
+}
+
+.buttonGroup {
+  margin-top: auto; /* pins button(s) to bottom */
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.button {
+  flex: 1;
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.buyBtn {
+  background-color: #00B0EE;
+  color: #fff;
+}
+
+.buyBtn:hover {
+  background-color: #003BB3;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 32px;
+  }
+
+  .bookDescription {
+    font-size: 14px;
+  }
+}
