@@ -106,8 +106,6 @@ Entrepreneurs</strong>.
   </div>
 </div>
 
-
-          {/* Step 4 */}
           {/* Step 4 */}
 <div className="flex items-center gap-6">
   {/* Box on the left */}
@@ -139,8 +137,6 @@ future-ready business.
   {/* Number outside, on the right */}
   <span className={styles.sectionNumber}>04</span>
 </div>
-
-
         </div>
 
         {/* Right Side Images */}

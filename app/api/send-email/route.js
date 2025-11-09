@@ -14,8 +14,8 @@ export async function POST(req) {
 
     // 1️⃣ Send to admin
     const { error: adminError } = await resend.emails.send({
-      from: "Samagra Contact Form <onboarding@resend.dev>",
-      to: ["info@samagralearning.com"], // admin email
+      from: "Samagra Contact Form <developer@nerdience.com>",
+      to: ["developer@nerdience.com"], // admin email
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
@@ -34,7 +34,7 @@ export async function POST(req) {
 
     // 2️⃣ Send confirmation to user
     const { error: userError } = await resend.emails.send({
-      from: "Samagra Learning <onboarding@resend.dev>",
+      from: "Samagra Learning <developer@nerdience.com>",
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `
