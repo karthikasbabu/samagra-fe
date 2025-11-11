@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import styles from "./service.module.css";
 import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChatbotPage from "../chatbot/page";
 
 export default function ServicesPage() {
   const services = [
@@ -181,6 +182,7 @@ export default function ServicesPage() {
         </section>
       </main>
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

@@ -18,35 +18,44 @@ export default function ChatbotPage() {
   }, [messages, loading]);
 
   const handleSend = async () => {
-    if (!input.trim()) return;
-    const userMessage = { sender: "user", text: input };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput("");
-    setLoading(true);
+  if (!input.trim()) return;
+  const userMessage = { sender: "user", text: input };
+  setMessages((prev) => [...prev, userMessage]);
+  setInput("");
+  setLoading(true);
+  
 
-    try {
-      const res = await fetch("https://your-n8n-instance.com/webhook/chatbot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
-      });
+  try {
+    const res = await fetch("https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: "crypto.randomUUID()", 
+        action: "sendMessage",
+        chatInput: input,
+      }),
+    });
 
-      const data = await res.json();
-      const botMessage = {
-        sender: "bot",
-        text: data.reply || "Sorry, I didn’t understand that.",
-      };
+    const data = await res.json();
+    console.log("Webhook raw response:", data);
 
-      setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        { sender: "bot", text: "⚠️ Connection error. Please try again." },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const botMessage = {
+      sender: "bot",
+      text: data.output || data.reply || data.message || "Sorry, I didn’t understand that.",
+    };
+
+    setMessages((prev) => [...prev, botMessage]);
+  } catch (error) {
+    console.error("Error:", error);
+    setMessages((prev) => [
+      ...prev,
+      { sender: "bot", text: "⚠️ Connection error. Please try again." },
+    ]);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const handleKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") handleSend();
@@ -68,8 +77,8 @@ export default function ChatbotPage() {
             {/* Header */}
             <div className="flex items-center justify-between bg-indigo-600 text-white px-4 py-3 rounded-t-2xl">
               <div className="flex items-center gap-2">
-                <Bot className="w-5 h-5" />
-                <span className="font-medium">AI Assistant</span>
+                <img src="/favicon.svg" alt="Bot" className="w-5 h-5" />
+                <span className="font-medium">samagaralearning.com</span>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
@@ -94,7 +103,7 @@ export default function ChatbotPage() {
                   >
                     {msg.sender === "bot" && (
                       <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center mr-2">
-                        <Bot className="text-white w-4 h-4" />
+                         <img src="/favicon.svg" alt="Bot" className="w-4 h-4" />
                       </div>
                     )}
                     <div
@@ -118,7 +127,7 @@ export default function ChatbotPage() {
               {loading && (
                 <div className="flex items-center text-gray-500 text-sm ml-2">
                   <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center mr-2">
-                    <Bot className="text-white w-4 h-4" />
+                    <img src="/favicon.svg" alt="Bot" className="w-4 h-4" />
                   </div>
                   <div className="animate-pulse">Bot is typing...</div>
                 </div>

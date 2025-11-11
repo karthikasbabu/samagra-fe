@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@n8n/chat": "^0.64.0",
+    "cashfree-dropjs": "^1.1.5",
+    "cashfree-pg-sdk-nodejs": "^2.0.2",
     "framer-motion": "^12.23.24",
     "liquid-fire": "^0.37.1",
     "lucide-react": "^0.544.0",

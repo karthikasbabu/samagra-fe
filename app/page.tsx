@@ -30,7 +30,7 @@ export default function Home() {
       <SpaceCommunitySection />
       <WhatsAppButton />
       <ScrollToTopButton />
-      <ChatbotPage />
+    <ChatbotPage/>
       <Footer />
     </>
   )
