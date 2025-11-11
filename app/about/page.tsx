@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./about.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChatbotPage from "../chatbot/page";
 
 export default function AboutPage() {
   return (
@@ -211,10 +212,11 @@ export default function AboutPage() {
 
           <div className={styles.teamGrid}>
             {[
-              { name: "Aarav Nair", role: "Founder & CEO", img: "/images/team1.jpg" },
-              { name: "Kavya Menon", role: "Head of Learning Design", img: "/images/team2.jpg" },
-              { name: "Rohit Sharma", role: "Tech Lead", img: "/images/team3.jpg" },
-              { name: "Anjali Rao", role: "Operations Manager", img: "/images/team4.jpg" },
+              { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya.jpg" },
+              { name: "Judy Babychan", role: "Assistant Manager (Finance)", img: "/images/judy.jpg" },
+              { name: "Krishnendu", role: "Assistant Manager (Content & Research)", img: "/images/krishnendu.jpg" },
+              { name: "Sonali Prince", role: "Assistant Manager (Sales & Strategy)", img: "/images/sonali.jpg" },
+              { name: "Vishnu", role: "Data Analyst", img: "/images/vishnu.jpg" },
             ].map((member, i) => (
               <motion.div
                 key={i}
@@ -238,6 +240,7 @@ export default function AboutPage() {
         </section>
       </main>
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

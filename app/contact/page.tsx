@@ -6,6 +6,7 @@ import { useState, ChangeEvent, FormEvent } from "react";
 import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChatbotPage from "../chatbot/page";
 
 interface FormData {
   firstName: string;
@@ -250,6 +251,7 @@ export default function ContactPage() {
         ></iframe>
       </motion.div>
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

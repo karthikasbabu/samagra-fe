@@ -3,6 +3,8 @@ import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import React from "react";
 import styles from "./privacy.module.css";
+import ChatbotPage from "../chatbot/page";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 export default function PrivacyPolicy() {
   return (
@@ -85,6 +87,8 @@ export default function PrivacyPolicy() {
         </section>
       </div>
     </div>
+    <WhatsAppButton />
+    <ChatbotPage />
     <Footer />
     </>
   );

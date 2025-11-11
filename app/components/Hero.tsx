@@ -34,7 +34,7 @@ export default function Hero() {
   onEnded={(e) => e.currentTarget.play()} // ✅ ensures restart
   onLoadedData={(e) => e.currentTarget.play()} // ✅ makes sure it starts
 >
-  <source src="/videos/home-video.mp4" type="video/mp4" />
+  <source src="/videos/home-video1.mp4" type="video/mp4" />
   Your browser does not support the video tag.
 </video>
 

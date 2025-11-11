@@ -4,6 +4,8 @@ import Footer from "../../app/components/Footer";
 import React from "react";
 import { motion } from "framer-motion";
 import styles from "./terms.module.css";
+import ChatbotPage from "../chatbot/page";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 const TermsAndConditions = () => {
   return (
@@ -94,6 +96,8 @@ const TermsAndConditions = () => {
         </section>
       </div>
     </div>
+    <WhatsAppButton />
+    <ChatbotPage />
     <Footer />
     </>
   );
