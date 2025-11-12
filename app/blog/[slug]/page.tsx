@@ -30,6 +30,26 @@ interface Blog {
   readingTime: number;
 }
 
+interface BlogApiResponseItem {
+  id: number;
+  attributes: {
+    title?: string;
+    slug?: string;
+    excerpt?: string;
+    featuredImage?: {
+      data?: {
+        attributes?: { url?: string };
+      };
+      url?: string;
+    };
+    views?: number;
+    likes?: number;
+    readingTime?: number;
+  };
+}
+
+
+
 export default function BlogDetailPage() {
   type BlogWithUI = Blog & { liked?: boolean, comments?: string[] };
   const { slug } = useParams();
@@ -84,15 +104,15 @@ useEffect(() => {
     );
     const data = await res.json();
     if (data?.data) {
-  const formatted = data.data.map((b: any) => {
+  const formatted = data.data.map((b: BlogApiResponseItem) => {
     
     const a = b.attributes || b || {};
 
     return {
-      id: b.id || a.id || 0,
+      id: b.id,
       title: a.title || "",
-      slug: a.slug || "",
-      excerpt: a.excerpt || "",
+        slug: a.slug || "",
+        excerpt: a.excerpt || "",
       featuredImage: {
         url:
           a.featuredImage?.data?.attributes?.url ||
