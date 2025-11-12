@@ -11,8 +11,12 @@ import Script from "next/script";
 
 declare global {
   interface Window {
-    Cashfree: any;
+    Cashfree: new (options: { mode: "sandbox" | "production" }) => CashfreeInstance;
   }
+}
+
+interface CashfreeInstance {
+  checkout(options: { paymentSessionId: string; redirectTarget?: "_self" | "_blank" }): Promise<unknown>;
 }
 
 interface Webinar {
@@ -31,7 +35,7 @@ export default function WebinarListPage() {
   const [showModal, setShowModal] = useState(false);
   const [modalStep, setModalStep] = useState(1);
   const [paying, setPaying] = useState(false);
-  const [cashfree, setCashfree] = useState<any>(null);
+  const [cashfree, setCashfree] = useState<CashfreeInstance | null>(null);
   
 
   const [formData, setFormData] = useState({
@@ -51,9 +55,12 @@ export default function WebinarListPage() {
     script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
     script.async = true;
     script.onload = () => {
-      const cf = new (window as any).Cashfree({ mode: "sandbox" });
-      setCashfree(cf);
-    };
+  if (typeof window !== "undefined" && "Cashfree" in window) {
+    const cf = new window.Cashfree({ mode: "sandbox" });
+    setCashfree(cf);
+  }
+};
+
     document.body.appendChild(script);
   }, []);
 
