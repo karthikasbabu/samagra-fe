@@ -37,6 +37,7 @@ export default function WebinarListPage() {
   const [paying, setPaying] = useState(false);
   const [cashfree, setCashfree] = useState<CashfreeInstance | null>(null);
   
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
   const [formData, setFormData] = useState({
     name: "",
@@ -68,7 +69,7 @@ export default function WebinarListPage() {
   useEffect(() => {
     async function fetchWebinars() {
       try {
-        const res = await fetch("http://localhost:1337/api/webinars?populate=*");
+        const res = await fetch(`${API_URL}/api/webinars?populate=*`);
         const data = await res.json();
         setWebinars(data.data || []);
       } catch (err) {
