@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="footer-columns">
         <div className="footer-logo-contact">
           <Link href="/" aria-label="Go to Home">
-  <img src="/images/blue-logo.png" alt="Samagra Logo" className="logo" />
+  <img src="/images/white-logo.png" alt="Samagra Logo" className="logo" />
           </Link>
          <p><strong>Corporate Head Office:</strong> Kochi, Kerala, India.</p>
 <p>

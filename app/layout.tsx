@@ -2,6 +2,7 @@
 import React from "react";
 import "../app/globals.css";
 import Script from "next/script";
+import ChatbotPage from "./chatbot/page";
 
 export const metadata = {
   title: {
@@ -29,7 +30,7 @@ export default function RootLayout({
         
       </head>
       <body className="bg-white text-gray-900">{children}
-     
+     <ChatbotPage />
       </body>
     </html>
   );
