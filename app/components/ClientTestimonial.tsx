@@ -1,7 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
-import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+
+import { ArrowLeft, ArrowRight, X  } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "../../styles/Home.module.css";
 
@@ -71,87 +71,278 @@ const testimonials = [
   },
 ];
 
+const videos = [
+  { id: 1, url: "/videos/BTTNL feedback video.1.mp4" },
+  { id: 2, url: "/videos/E-Self Mastery- feedback video.mp4" },
+  { id: 3, url: "/videos/EEP tamil - feedback video Social media.mp4" },
+  { id: 4, url: "/videos/Feedback video.2.mp4" },
+  { id: 5, url: "/videos/PDTSD-feadback.mp4" },
+  { id: 6, url: "/videos/Sales Feedback Reels 1.mp4" },
+  { id: 7, url: "/videos/Sales Feedback Reels 2.mp4" },
+  { id: 8, url: "/videos/SALES Feedback VIDEO.mp4" },
+  { id: 9, url: "/videos/Sales Re-engineering Coimbatore 2025 - feedback video. 2.mp4" },
+  { id: 10, url: "/videos/BTTNL feedback video.2.mp4" },
+];
+
 export default function ClientTestimonial() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [modalVideo, setModalVideo] = useState<string | null>(null);
 
+  // refs for scrolling
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const autoPausedRef = useRef(false); // temporary pause (e.g., after arrow click)
+  const lastTimestamp = useRef<number | null>(null);
+
+  // testimonial nav
   const next = () => setIndex((prev) => (prev + 1) % testimonials.length);
   const prev = () =>
     setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
-  // Auto-rotate every 7 seconds (pause on hover)
+  // auto rotate testimonials
   useEffect(() => {
     if (paused) return;
-    const timer = setInterval(next, 7000);
-    return () => clearInterval(timer);
+    const t = setInterval(next, 7000);
+    return () => clearInterval(t);
   }, [paused]);
 
-  const { name, title, quote, image } = testimonials[index];
+  // continuous auto scroll implementation (seamless loop)
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    // duplicate children are already rendered (we render videos twice below)
+    const speedPixelsPerSecond = 45; // adjust scroll speed here
+    let singleLoopWidth = container.scrollWidth / 2; // because we duplicate
+
+    // in case layout/width changes (responsive), recalc on resize
+    const recompute = () => {
+      singleLoopWidth = container.scrollWidth / 2;
+    };
+    window.addEventListener("resize", recompute);
+
+    const step = (timestamp: number) => {
+      if (paused || autoPausedRef.current) {
+        lastTimestamp.current = timestamp;
+        rafRef.current = requestAnimationFrame(step);
+        return;
+      }
+
+      if (lastTimestamp.current == null) lastTimestamp.current = timestamp;
+      const dt = (timestamp - lastTimestamp.current) / 1000; // seconds
+      lastTimestamp.current = timestamp;
+
+      // move scroll
+      container.scrollLeft += speedPixelsPerSecond * dt;
+
+      // wrap-around seamless loop
+      if (container.scrollLeft >= singleLoopWidth) {
+        container.scrollLeft -= singleLoopWidth;
+      }
+
+      rafRef.current = requestAnimationFrame(step);
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      window.removeEventListener("resize", recompute);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused]);
+
+  // helper to perform manual scroll by pixels and temporarily pause auto-scroll
+  const manualScrollBy = (delta: number) => {
+    const container = scrollRef.current;
+    if (!container) return;
+    // temporarily pause auto-scroll for 1.2s
+    autoPausedRef.current = true;
+    if (rafRef.current) {
+      // keep RAF running but it checks autoPausedRef to skip movement
+      lastTimestamp.current = null;
+    }
+    container.scrollBy({ left: delta, behavior: "smooth" });
+
+    // unpause after short delay
+    window.setTimeout(() => {
+      autoPausedRef.current = false;
+    }, 1200);
+  };
+
+  const onArrowLeft = () => {
+    // scroll left by one card width (use computed width of one child)
+    const container = scrollRef.current;
+    if (!container) return;
+    const firstChild = container.querySelector<HTMLElement>("div[data-card]");
+    const cardWidth = firstChild ? firstChild.offsetWidth + parseInt(getComputedStyle(firstChild).marginRight || "16") : 420;
+    manualScrollBy(-cardWidth);
+  };
+
+  const onArrowRight = () => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const firstChild = container.querySelector<HTMLElement>("div[data-card]");
+    const cardWidth = firstChild ? firstChild.offsetWidth + parseInt(getComputedStyle(firstChild).marginRight || "16") : 420;
+    manualScrollBy(cardWidth);
+  };
+
+  // render testimonials
+  const { name, title, quote } = testimonials[index];
 
   return (
     <section
-      className={styles.testimonialSection}
+      className="py-20 bg-gradient-to-b from-blue-50 to-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className={styles.container}>
-        {/* Title */}
-        <h2 className={styles.title}>What our clients say</h2>
-        <h3 className={styles.subtitle}>These Growth Stories Inspire Us Every Day</h3>
+      {/* Testimonials (full width) */}
+      <div className="container mx-auto px-6 text-center max-w-5xl">
+        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-gray-800">
+          What Our Clients Say
+        </h2>
+        <h3 className="text-lg text-gray-600 mb-10">
+          These Growth Stories Inspire Us Every Day
+        </h3>
 
-        {/* Testimonial Layout */}
-        <div className={styles.gridLayout}>
-          {/* Left: Testimonial Card */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={index}
-              className={styles.card}
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -60 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={styles.cardContent}>
-                <p className={styles.clientInfo}>
-                  <span className={styles.clientName}>{name} • </span>
-                  <span className={styles.clientTitle}>{title}</span>
-                </p>
-                <blockquote className={styles.quote}>“{quote}”</blockquote>
-              </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.6 }}
+            className="px-4"
+          >
+            <blockquote className="text-xl md:text-2xl italic text-gray-700 leading-relaxed mb-6">
+              “{quote}”
+            </blockquote>
+            <p className="text-gray-800 font-semibold">
+              {name} • <span className="text-gray-500">{title}</span>
+            </p>
+          </motion.div>
+        </AnimatePresence>
 
-              {/* Arrows */}
-              <div className={styles.arrows}>
-                <button className={styles.arrowButtonLight} onClick={prev}>
-                  <ArrowLeft className={styles.arrowIconBlue} />
-                </button>
-                <button className={styles.arrowButtonBlue} onClick={next}>
-                  <ArrowRight className={styles.arrowIconWhite} />
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+        <div className="flex justify-center gap-6 mt-10">
+          <button
+            className="p-3 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+            onClick={() => setIndex((i) => (i - 1 + testimonials.length) % testimonials.length)}
+            aria-label="Previous testimonial"
+          >
+            <ArrowLeft className="text-white" />
+          </button>
 
-          {/* Right: Client Image */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={image}
-              className={styles.imageContainer}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <Image
-                src={image}
-                alt={name}
-                fill
-                priority
-                className={styles.image}
-              />
-            </motion.div>
-          </AnimatePresence>
+          <button
+            className="p-3 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+            onClick={() => setIndex((i) => (i + 1) % testimonials.length)}
+            aria-label="Next testimonial"
+          >
+            <ArrowRight className="text-white" />
+          </button>
         </div>
       </div>
+
+      {/* Video carousel */}
+      <div className="mt-24 px-6 max-w-7xl mx-auto relative">
+        <h2 className="text-2xl md:text-3xl font-semibold text-center mb-10 text-gray-800">
+          Watch Our Video Testimonials
+        </h2>
+
+        <div className="relative">
+          {/* Left Arrow */}
+          <button
+            onClick={onArrowLeft}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-blue-600 p-3 rounded-full text-white hover:bg-blue-700"
+            aria-label="Scroll left"
+          >
+            <ArrowLeft />
+          </button>
+
+          {/* Right Arrow */}
+          <button
+            onClick={onArrowRight}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-blue-600 p-3 rounded-full text-white hover:bg-blue-700"
+            aria-label="Scroll right"
+          >
+            <ArrowRight />
+          </button>
+
+          {/* Scroll area (we render the videos array twice for seamless loop) */}
+          <div
+            ref={scrollRef}
+            className="flex gap-6 overflow-x-auto no-scrollbar py-4"
+            // prevent accidental text selection while dragging
+            onMouseDown={(e) => e.preventDefault()}
+          >
+            {[...videos, ...videos].map((video, idx) => (
+              <motion.div
+                data-card
+                key={idx}
+                className="min-w-[360px] md:min-w-[460px] h-[420px] md:h-[620px] rounded-2xl overflow-hidden shadow-lg cursor-pointer"
+                whileHover={{ scale: 1.03 }}
+                onClick={() => setModalVideo(video.url)}
+              >
+                <video
+                  src={video.url}
+                  className="w-full h-full object-cover"
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* modal */}
+      <AnimatePresence>
+        {modalVideo && (
+          <motion.div
+            className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalVideo(null)}
+          >
+            <motion.div
+              className="relative w-full max-w-5xl rounded-2xl overflow-hidden"
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setModalVideo(null)}
+                className="absolute top-4 right-4 z-30 bg-white rounded-full p-2"
+                aria-label="Close video"
+              >
+                <X />
+              </button>
+
+              <video
+                src={modalVideo}
+                controls
+                autoPlay
+                className="w-full h-[70vh] md:h-[80vh] object-contain bg-black"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* inline styles to hide scrollbar cross-browser */}
+      <style jsx>{`
+        .no-scrollbar {
+          scrollbar-width: none; /* Firefox */
+          -ms-overflow-style: none; /* IE 10+ */
+        }
+        .no-scrollbar::-webkit-scrollbar {
+          display: none; /* Chrome/Safari/Webkit */
+        }
+      `}</style>
     </section>
   );
 }

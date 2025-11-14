@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, User, MessageCircle } from "lucide-react";
+import { Send, User, MessageCircle, X } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter, Youtube, Globe } from "lucide-react";
 
 export default function ChatbotPage() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +15,43 @@ export default function ChatbotPage() {
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const chatEndRef = useRef<HTMLDivElement>(null);
 
+  
+  // === Load data from localStorage on mount ===
+  useEffect(() => {
+    const savedMessages = localStorage.getItem("samagra_chat_messages");
+    const savedUser = localStorage.getItem("samagra_chat_user");
+    const savedStage = localStorage.getItem("samagra_chat_stage");
+
+    if (savedMessages) setMessages(JSON.parse(savedMessages));
+    if (savedUser) setUser(JSON.parse(savedUser));
+    if (savedStage) setChatStage(savedStage as "welcome" | "form" | "chat");
+  }, []);
+
+  // === Save messages, user, and stage persistently ===
+  useEffect(() => {
+    localStorage.setItem("samagra_chat_messages", JSON.stringify(messages));
+  }, [messages]);
+
+  useEffect(() => {
+    localStorage.setItem("samagra_chat_user", JSON.stringify(user));
+  }, [user]);
+
+  useEffect(() => {
+    localStorage.setItem("samagra_chat_stage", chatStage);
+  }, [chatStage]);
+  // Load open state
+useEffect(() => {
+  const savedOpen = localStorage.getItem("samagra_chat_open");
+  if (savedOpen) setIsOpen(savedOpen === "true");
+}, []);
+
+// Save open state
+useEffect(() => {
+  localStorage.setItem("samagra_chat_open", String(isOpen));
+}, [isOpen]);
+
+
+  // Scroll to bottom on new message
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
@@ -42,11 +80,8 @@ export default function ChatbotPage() {
         text: data.output || data.reply || data.message || "Sorry, I didn’t understand that.",
       };
       setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        { sender: "bot", text: "⚠️ Connection error. Please try again." },
-      ]);
+    } catch {
+      setMessages((prev) => [...prev, { sender: "bot", text: "⚠️ Connection error. Please try again." }]);
     } finally {
       setLoading(false);
     }
@@ -55,8 +90,6 @@ export default function ChatbotPage() {
   const handleKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") handleSend();
   };
-
-  const startChat = () => setChatStage("form");
 
   const validateForm = () => {
     const newErrors: { name?: string; email?: string } = {};
@@ -70,9 +103,147 @@ export default function ChatbotPage() {
 
   const handleFormSubmit = () => {
     if (!validateForm()) return;
-    setMessages([{ sender: "bot", text: ` Hi ${user.name}! How can I help you today?` }]);
+    setMessages([{ sender: "bot", text: `Hi ${user.name}! How can I help you today?` }]);
     setChatStage("chat");
   };
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
+  const renderMessageText = (text: string) => {
+  // Social media link patterns
+  const socialPatterns = {
+    facebook: /(?:https?:\/\/)?(?:www\.)?facebook\.com\/[^\s]+/i,
+    instagram: /(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i,
+    linkedin: /(?:https?:\/\/)?(?:www\.)?linkedin\.com\/[^\s]+/i,
+    twitter: /(?:https?:\/\/)?(?:www\.)?twitter\.com\/[^\s]+/i,
+    youtube: /(?:https?:\/\/)?(?:www\.)?youtube\.com\/[^\s]+/i,
+  };
+
+  const paragraphs = text.split(/\n+/).filter(Boolean);
+
+  return paragraphs.map((para, i) => {
+    // --- Social Media Icons ---
+    if (socialPatterns.facebook.test(para))
+      return (
+        <a
+          key={i}
+          href={para.match(socialPatterns.facebook)?.[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 mr-2"
+        >
+          <Facebook className="w-4 h-4" /> Facebook
+        </a>
+      );
+
+    if (socialPatterns.instagram.test(para))
+      return (
+        <a
+          key={i}
+          href={para.match(socialPatterns.instagram)?.[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-pink-600 hover:text-pink-700 mr-2"
+        >
+          <Instagram className="w-4 h-4" /> Instagram
+        </a>
+      );
+
+    if (socialPatterns.linkedin.test(para))
+      return (
+        <a
+          key={i}
+          href={para.match(socialPatterns.linkedin)?.[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-800 mr-2"
+        >
+          <Linkedin className="w-4 h-4" /> LinkedIn
+        </a>
+      );
+
+    if (socialPatterns.twitter.test(para))
+      return (
+        <a
+          key={i}
+          href={para.match(socialPatterns.twitter)?.[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-sky-500 hover:text-sky-600 mr-2"
+        >
+          <Twitter className="w-4 h-4" /> Twitter
+        </a>
+      );
+
+    if (socialPatterns.youtube.test(para))
+      return (
+        <a
+          key={i}
+          href={para.match(socialPatterns.youtube)?.[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-red-500 hover:text-red-600 mr-2"
+        >
+          <Youtube className="w-4 h-4" /> YouTube
+        </a>
+      );
+
+    // --- Bullet list detection (supports multiple lines) ---
+    if (/^(\d+\.|-|•)\s+/.test(para.trim())) {
+      const items = para
+        .split(/\n+/) // split by new lines
+        .map(line => line.trim())
+        .filter(line => /^(\d+\.|-|•)\s+/.test(line))
+        .map((item, idx) => (
+          <li key={idx} className="mb-1 text-gray-700 text-[13.5px] leading-snug">
+            {item.replace(/^(\d+\.|-|•)\s*/, "").trim()}
+          </li>
+        ));
+
+      return (
+        <ul key={i} className="list-disc ml-5 mb-2">
+          {items}
+        </ul>
+      );
+    }
+
+    // --- "Click here" button for internal/external links ---
+    if (/(https?:\/\/[^\s]+|\/[^\s]+)/.test(para)) {
+      const match = para.match(/(https?:\/\/[^\s]+|\/[^\s]+)/);
+      if (match) {
+        const url = match[0];
+        const isInternal =
+          url.startsWith("/") || url.includes("https://beta-samagra.nerdience.com/");
+
+        const cleanedText = para.replace(url, "").trim();
+
+        return (
+          <div key={i} className="my-2 space-y-1 leading-relaxed">
+            {cleanedText && <p>{cleanedText}</p>}
+            <a
+              href={url}
+              target={isInternal ? "_self" : "_blank"}
+              rel="noopener noreferrer"
+              className="inline-block bg-indigo-600 text-white text-[13px] px-4 py-1.5 rounded-md shadow-sm hover:bg-indigo-700 transition"
+            >
+              Click here
+            </a>
+          </div>
+        );
+      }
+    }
+
+    // --- Fallback: normal paragraph ---
+    return (
+      <p key={i} className="mb-1 text-[13.5px] text-white-800 leading-relaxed">
+        {para}
+      </p>
+    );
+  });
+};
+
 
   return (
     <div className="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3">
@@ -84,92 +255,107 @@ export default function ChatbotPage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="w-[350px] h-[500px] bg-white/90 backdrop-blur-md shadow-2xl rounded-2xl flex flex-col border border-gray-200"
+            className="w-[350px] h-[500px] bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl flex flex-col border border-gray-200 overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-4 py-3 rounded-t-2xl">
+            <motion.div
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              className="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-cyan-700  text-white px-4 py-3 rounded-t-2xl"
+            >
               <div className="flex items-center gap-2">
                 <img src="/favicon.svg" alt="Bot" className="w-5 h-5" />
-                <span className="font-semibold">SAMAGRA LEARNING</span>
+                <span className="font-semibold tracking-wide">SAMAGRA LEARNING</span>
               </div>
               <button
-                onClick={() => {
-                  setIsOpen(false);
-                  setChatStage("welcome");
-                  setUser({ name: "", email: "" });
-                  setErrors({});
-                }}
-                className="text-sm hover:text-gray-200 transition"
+                onClick={handleClose}
+                className="hover:bg-white/20 p-1.5 rounded-full transition"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
-            </div>
+            </motion.div>
 
             {/* Stage 1 – Welcome */}
             {chatStage === "welcome" && (
-              <div className="flex flex-col items-center justify-center flex-1 text-center px-6">
-                <p className="text-gray-800 text-lg font-semibold mb-2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-col items-center justify-center flex-1 text-center px-6"
+              >
+                <p className="text-gray-800 text-lg font-semibold mb-3">
                   Get instant answers to your questions!
                 </p>
-                <button
-  onClick={() => setChatStage("form")}
-  className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition"
->
-  <MessageCircle className="w-5 h-5" />
-  Start Chatting
-</button>
-
-                <p className="text-gray-500 text-sm mt-3">
-                  Click the button below to start chatting
-                </p>
-              </div>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setChatStage("form")}
+                  className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-md"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  Start Chat
+                </motion.button>
+                <p className="text-gray-500 text-sm mt-3">Click below to start chat</p>
+              </motion.div>
             )}
 
             {/* Stage 2 – Form */}
             {chatStage === "form" && (
-              <div className="flex flex-col justify-center flex-1 px-6 text-center">
-                <h2 className="text-lg font-semibold mb-4">
-                  Please enter your details to start chatting
-                </h2>
+  <motion.div
+    initial={{ opacity: 0, y: 15 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="flex flex-col justify-center flex-1 px-6 text-center"
+  >
+    <h1 className="text-lg font-bold mb-4">Welcome to Samagra Progressive Learning Solutions</h1>
+    <p className="text-sm text-gray-500 mb-4">We empower entrepreneurs and their teams through structured learning, mentoring & result-driven programs.</p>
+    <h2 className="text-lg font-semibold text-blue-900 mb-4">Please enter your details</h2>
 
-                <div className="mb-3 text-left">
-                  <input
-                    type="text"
-                    placeholder="Your Name"
-                    value={user.name}
-                    onChange={(e) => setUser({ ...user, name: e.target.value })}
-                    className={`border rounded-md px-3 py-2 w-full ${
-                      errors.name ? "border-red-500" : "border-gray-300"
-                    }`}
-                  />
-                  {errors.name && (
-                    <p className="text-red-500 text-xs mt-1">{errors.name}</p>
-                  )}
-                </div>
+    {/* Name Field */}
+    <div className="mb-3 text-left">
+      <div
+        className={`p-[1.5px] rounded-md transition-all bg-gradient-to-r from-cyan-400 to-indigo-500 ${
+          errors.name ? "bg-red-500" : "bg-gray-300"
+        } focus-within:from-cyan-400 focus-within:to-indigo-500`}
+      >
+        <input
+          type="text"
+          placeholder="Your Name"
+          value={user.name}
+          onChange={(e) => setUser({ ...user, name: e.target.value })}
+          className="w-full rounded-md px-3 py-2 outline-none bg-white border-none"
+        />
+      </div>
+      {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+    </div>
 
-                <div className="mb-4 text-left">
-                  <input
-                    type="email"
-                    placeholder="Your Email"
-                    value={user.email}
-                    onChange={(e) => setUser({ ...user, email: e.target.value })}
-                    className={`border rounded-md px-3 py-2 w-full ${
-                      errors.email ? "border-red-500" : "border-gray-300"
-                    }`}
-                  />
-                  {errors.email && (
-                    <p className="text-red-500 text-xs mt-1">{errors.email}</p>
-                  )}
-                </div>
+    {/* Email Field */}
+    <div className="mb-4 text-left">
+      <div
+        className={`p-[1.5px] rounded-md transition-all bg-gradient-to-r from-cyan-400 to-indigo-500 ${
+          errors.email ? "bg-red-500" : "bg-gray-300"
+        } focus-within:from-cyan-400 focus-within:to-indigo-500`}
+      >
+        <input
+          type="email"
+          placeholder="Your Email"
+          value={user.email}
+          onChange={(e) => setUser({ ...user, email: e.target.value })}
+          className="w-full rounded-md px-3 py-2 outline-none bg-white border-none"
+        />
+      </div>
+      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+    </div>
 
-                <button
-                  onClick={handleFormSubmit}
-                  className="bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-5 py-2 rounded-lg shadow-md hover:opacity-90 transition"
-                >
-                  Continue to chat →
-                </button>
-              </div>
-            )}
+    <motion.button
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      onClick={handleFormSubmit}
+      className="bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-5 py-2 rounded-lg shadow-md hover:opacity-90 transition"
+    >
+      Continue to chat →
+    </motion.button>
+  </motion.div>
+)}
+
 
             {/* Stage 3 – Chat */}
             {chatStage === "chat" && (
@@ -192,14 +378,14 @@ export default function ChatbotPage() {
                           </div>
                         )}
                         <div
-                          className={`px-4 py-2 rounded-2xl shadow-sm text-sm max-w-[75%] ${
-                            msg.sender === "user"
-                              ? "bg-indigo-600 text-white rounded-br-none"
-                              : "bg-gray-200 text-gray-800 rounded-bl-none"
-                          }`}
-                        >
-                          {msg.text}
-                        </div>
+  className={`px-4 py-3 rounded-2xl shadow-sm text-[15px] leading-relaxed whitespace-pre-line max-w-[75%] ${
+    msg.sender === "user"
+      ? "bg-indigo-600 text-white rounded-br-none"
+      : "bg-gray-200 text-gray-800 rounded-bl-none"
+  }`}
+>
+  {renderMessageText(msg.text)}
+</div>
                         {msg.sender === "user" && (
                           <div className="w-8 h-8 rounded-full bg-gray-400 flex items-center justify-center ml-2">
                             <User className="text-white w-4 h-4" />
@@ -244,7 +430,7 @@ export default function ChatbotPage() {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button */}
+      {/* Floating Button */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
