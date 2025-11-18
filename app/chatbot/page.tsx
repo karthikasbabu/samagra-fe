@@ -11,16 +11,20 @@ export default function ChatbotPage() {
   const [messages, setMessages] = useState<any[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [user, setUser] = useState({ name: "", email: "" });
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  const [user, setUser] = useState({ name: "", email: "", phone: "", company: "" });
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string;}>({});
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const [sessionId, setSessionId] = useState("");
 
+  
   
   // === Load data from localStorage on mount ===
   useEffect(() => {
     const savedMessages = localStorage.getItem("samagra_chat_messages");
     const savedUser = localStorage.getItem("samagra_chat_user");
     const savedStage = localStorage.getItem("samagra_chat_stage");
+    const savedSession = localStorage.getItem("samagra_chat_session");
+    if (savedSession) setSessionId(savedSession);
 
     if (savedMessages) setMessages(JSON.parse(savedMessages));
     if (savedUser) setUser(JSON.parse(savedUser));
@@ -58,54 +62,144 @@ useEffect(() => {
 
   const handleSend = async () => {
     if (!input.trim()) return;
+
     const userMessage = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setLoading(true);
 
-    try {
-      const res = await fetch("https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sessionId: crypto.randomUUID(),
-          action: "sendMessage",
-          chatInput: input,
-        }),
-      });
+    const payload = {
+      action: "sendMessage",
+      sessionId,
+      chatInput: input,
+      metadata: {
+        userId: user.email,
+        userName: user.name,
+        userPhone: user.phone,
+        userCompany: user.company
+      }
+    };
 
-      const data = await res.json();
+    try {
+      const res = await fetch(
+        "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+
+      const text = await res.text();
+
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = { output: text };
+      }
+
       const botMessage = {
         sender: "bot",
-        text: data.output || data.reply || data.message || "Sorry, I didn’t understand that.",
+        text:
+          data.output ||
+          data.reply ||
+          data.message ||
+          "Sorry, I didn’t understand that.",
       };
+
       setMessages((prev) => [...prev, botMessage]);
-    } catch {
-      setMessages((prev) => [...prev, { sender: "bot", text: "⚠️ Connection error. Please try again." }]);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        { sender: "bot", text: "⚠️ Connection error. Please try again." },
+      ]);
     } finally {
       setLoading(false);
     }
   };
 
+
   const handleKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") handleSend();
   };
 
-  const validateForm = () => {
-    const newErrors: { name?: string; email?: string } = {};
-    if (!user.name.trim()) newErrors.name = "Please enter your name";
-    if (!user.email.trim()) newErrors.email = "Please enter your email";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email))
-      newErrors.email = "Please enter a valid email address";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+// form validation
+const validateForm = () => {
+  const newErrors: { name?: string; email?: string; phone?: string } = {};
 
-  const handleFormSubmit = () => {
+  // Name
+  if (!user.name.trim()) {
+    newErrors.name = "Please enter your name";
+  }
+
+  // Email
+  if (!user.email.trim()) {
+    newErrors.email = "Please enter your email";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) {
+    newErrors.email = "Please enter a valid email";
+  }
+
+  // Phone
+  if (!user.phone.trim()) {
+    newErrors.phone = "Please enter your phone number";
+  } else if (!/^\d{10}$/.test(user.phone)) {
+    newErrors.phone = "Phone number must be 10 digits";
+  }
+
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
+
+
+  // -----------------------------------------------------
+  // ✅ SEND USER INFO TO N8N (Correct Working Format)
+  // -----------------------------------------------------
+  const handleFormSubmit = async () => {
     if (!validateForm()) return;
-    setMessages([{ sender: "bot", text: `Hi ${user.name}! How can I help you today?` }]);
+
+    const newSession = crypto.randomUUID();
+    setSessionId(newSession);
+    localStorage.setItem("samagra_chat_session", newSession);
+
+    const userInfoMessage = `Name: ${user.name}\nEmail: ${user.email}\nPhone: ${user.phone}\nCompany: ${user.company}`;
+
+    const payload = {
+      action: "sendMessage",
+      sessionId: newSession,
+      chatInput: userInfoMessage,
+      metadata: {
+        userId: user.email,
+        userName: user.name,
+        userPhone: user.phone,
+        userCompany: user.company,
+        isUserInfo: true,
+      },
+    };
+
+    console.log("Sending user info payload:", payload);
+
+    await fetch(
+      "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    setMessages([
+      {
+        sender: "bot",
+        text: `Hi ${user.name}! How can I help you today?`,
+      },
+    ]);
+
     setChatStage("chat");
   };
+
+
+
 
   const handleClose = () => {
     setIsOpen(false);
@@ -299,63 +393,128 @@ useEffect(() => {
             )}
 
             {/* Stage 2 – Form */}
-            {chatStage === "form" && (
+           {chatStage === "form" && (
   <motion.div
     initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }}
-    className="flex flex-col justify-center flex-1 px-6 text-center"
+    className="flex flex-col items-center justify-center flex-1 px-5 py-4 text-center overflow-y-auto"
   >
-    <h1 className="text-lg font-bold mb-4">Welcome to Samagra Progressive Learning Solutions</h1>
-    <p className="text-sm text-gray-500 mb-4">We empower entrepreneurs and their teams through structured learning, mentoring & result-driven programs.</p>
-    <h2 className="text-lg font-semibold text-blue-900 mb-4">Please enter your details</h2>
+    <div className="w-full max-w-xs">
 
-    {/* Name Field */}
-    <div className="mb-3 text-left">
-      <div
-        className={`p-[1.5px] rounded-md transition-all bg-gradient-to-r from-cyan-400 to-indigo-500 ${
-          errors.name ? "bg-red-500" : "bg-gray-300"
-        } focus-within:from-cyan-400 focus-within:to-indigo-500`}
-      >
-        <input
-          type="text"
-          placeholder="Your Name"
-          value={user.name}
-          onChange={(e) => setUser({ ...user, name: e.target.value })}
-          className="w-full rounded-md px-3 py-2 outline-none bg-white border-none"
-        />
+      <h1 className="text-md font-semibold mb-2 leading-tight">
+        Welcome to Samagra Progressive Learning Solutions
+      </h1>
+
+      <p className="text-xs text-gray-500 mb-3 leading-snug">
+        We empower entrepreneurs and their teams through structured learning,
+        mentoring & result-driven programs.
+      </p>
+
+      <h2 className="text-sm font-semibold text-blue-900 mb-3">
+        Please enter your details
+      </h2>
+
+      {/* Name Field */}
+      <div className="mb-2 text-left">
+        <div
+          className={`p-[1px] rounded-md transition-all ${
+            errors.name ? "bg-red-500" : "bg-gray-300"
+          } focus-within:bg-gradient-to-r focus-within:from-cyan-400 focus-within:to-indigo-500`}
+        >
+          <input
+            type="text"
+            placeholder="Your Name"
+            value={user.name}
+            onChange={(e) => setUser({ ...user, name: e.target.value })}
+            className="w-full rounded-md px-2 py-1 text-sm outline-none bg-white border-none"
+          />
+        </div>
+        {errors.name && (
+          <p className="text-red-500 text-[10px] mt-1">{errors.name}</p>
+        )}
       </div>
-      {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-    </div>
 
-    {/* Email Field */}
-    <div className="mb-4 text-left">
-      <div
-        className={`p-[1.5px] rounded-md transition-all bg-gradient-to-r from-cyan-400 to-indigo-500 ${
-          errors.email ? "bg-red-500" : "bg-gray-300"
-        } focus-within:from-cyan-400 focus-within:to-indigo-500`}
-      >
-        <input
-          type="email"
-          placeholder="Your Email"
-          value={user.email}
-          onChange={(e) => setUser({ ...user, email: e.target.value })}
-          className="w-full rounded-md px-3 py-2 outline-none bg-white border-none"
-        />
+      {/* Email Field */}
+      <div className="mb-2 text-left">
+        <div
+          className={`p-[1px] rounded-md transition-all ${
+            errors.email ? "bg-red-500" : "bg-gray-300"
+          } focus-within:bg-gradient-to-r focus-within:from-cyan-400 focus-within:to-indigo-500`}
+        >
+          <input
+            type="email"
+            placeholder="Your Email"
+            value={user.email}
+            onChange={(e) => setUser({ ...user, email: e.target.value })}
+            className="w-full rounded-md px-2 py-1 text-sm outline-none bg-white border-none"
+          />
+        </div>
+        {errors.email && (
+          <p className="text-red-500 text-[10px] mt-1">{errors.email}</p>
+        )}
       </div>
-      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-    </div>
 
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      onClick={handleFormSubmit}
-      className="bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-5 py-2 rounded-lg shadow-md hover:opacity-90 transition"
-    >
-      Continue to chat →
-    </motion.button>
+      {/* Phone Number Field */}
+      <div className="mb-2 text-left">
+        <div
+          className={`p-[1px] rounded-md transition-all ${
+            errors.phone ? "bg-red-500" : "bg-gray-300"
+          } focus-within:bg-gradient-to-r focus-within:from-cyan-400 focus-within:to-indigo-500`}
+        >
+          <input
+  type="text"
+  placeholder="Phone Number"
+  value={user.phone}
+  onChange={(e) => {
+    const value = e.target.value;
+    // Allow only digits
+    if (/^\d*$/.test(value)) {
+      setUser({ ...user, phone: value });
+    }
+  }}
+  className="w-full rounded-md px-2 py-1 text-sm outline-none bg-white border-none"
+/>
+
+        </div>
+        {errors.phone && (
+          <p className="text-red-500 text-[10px] mt-1">{errors.phone}</p>
+        )}
+      </div>
+
+      {/* Company Name Field (Optional) */}
+      <div className="mb-3 text-left">
+        <div
+          className="
+            p-[1px] rounded-md transition-all
+            bg-gray-300
+            focus-within:bg-gradient-to-r 
+            focus-within:from-cyan-400 
+            focus-within:to-indigo-500
+          "
+        >
+          <input
+            type="text"
+            placeholder="Company Name (Optional)"
+            value={user.company}
+            onChange={(e) => setUser({ ...user, company: e.target.value })}
+            className="w-full rounded-md px-2 py-1 text-sm outline-none bg-white border-none"
+          />
+        </div>
+      </div>
+
+      {/* Continue Button */}
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={handleFormSubmit}
+        className="w-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-4 py-2 rounded-md text-sm shadow-md hover:opacity-90 transition"
+      >
+        Continue to chat →
+      </motion.button>
+
+    </div>
   </motion.div>
 )}
-
 
             {/* Stage 3 – Chat */}
             {chatStage === "chat" && (
