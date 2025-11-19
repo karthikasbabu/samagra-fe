@@ -32,7 +32,7 @@ export async function POST(req) {
 
         // 🔥 Pass webinar details to success page
         order_meta: {
-          return_url: `${process.env.API_URL}/webinar-success?order_id={order_id}&name=${encodeURIComponent(
+          return_url: `${process.env.BASE_URL}/webinar-success?order_id={order_id}&name=${encodeURIComponent(
             name
           )}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(
             phone
