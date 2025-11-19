@@ -2,9 +2,16 @@ import { NextResponse } from "next/server";
 
 export async function POST(req) {
   try {
-    const { name, email, amount, phone} = await req.json();
+    const body = await req.json();
 
-    // Call Cashfree API from backend
+    const { name, email, phone, amount, webinarId, scheduleId } = body;
+
+    // Sanitize customer_id (Cashfree requirement)
+    const safeCustomerId = email.replace(/[^a-zA-Z0-9_-]/g, "_");
+
+    console.log("📦 Creating Cashfree Order For:", body);
+
+    // Create Cashfree Order
     const response = await fetch("https://sandbox.cashfree.com/pg/orders", {
       method: "POST",
       headers: {
@@ -17,28 +24,39 @@ export async function POST(req) {
         order_amount: amount,
         order_currency: "INR",
         customer_details: {
-  customer_name: name,
-  customer_id: email.replace(/[^a-zA-Z0-9_-]/g, "_"), // ✅ make it alphanumeric
-  customer_email: email,
-  customer_phone: phone,
-},
- order_meta: {
-    return_url: `http://localhost:3000/webinar-success?order_id={order_id}`,
-  },
+          customer_name: name,
+          customer_id: safeCustomerId,
+          customer_email: email,
+          customer_phone: phone,
+        },
+
+        // 🔥 Pass webinar details to success page
+        order_meta: {
+          return_url: `${process.env.API_URL}/webinar-success?order_id={order_id}&name=${encodeURIComponent(
+            name
+          )}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(
+            phone
+          )}&webinarId=${webinarId}&scheduleId=${scheduleId}`,
+        },
       }),
     });
 
-     const data = await response.json();
-    console.log("🔹 Cashfree response:", data);
+    const data = await response.json();
+    console.log("🔹 Cashfree Response:", data);
 
     if (!response.ok) {
-      console.error("Cashfree API Error:", data);
-      return NextResponse.json({ error: data }, { status: 400 });
+      return NextResponse.json(
+        { error: data },
+        { status: response.status || 400 }
+      );
     }
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Payment API Error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("❌ Payment API Error:", error);
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    );
   }
 }
