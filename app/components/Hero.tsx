@@ -127,9 +127,7 @@ export default function Hero() {
                 <ArrowUpRight className={styles.arrowIcon} />
               </span>
             </Link>
-            <Link href="/login">
-              <button className={styles.loginButton}>Login</button>
-            </Link>
+            
           </div>
 
           {/* Mobile Burger */}
@@ -159,9 +157,7 @@ export default function Hero() {
                 </span>
               </Link>
 
-              <Link href="/login">
-                <button className={styles.loginButton}>Login</button>
-              </Link>
+             
             </div>
           )}
         </nav>
@@ -186,40 +182,7 @@ export default function Hero() {
           </p>
 
           {/* Toggle Buttons Section */}
-          <div className="flex justify-center items-center mt-10 font-[Manrope]">
-            <div className="relative bg-white border border-gray-300 rounded-full flex items-center w-[380px] h-[56px] overflow-hidden shadow-md">
-              {/* Sliding background indicator */}
-              <div
-                className={`absolute top-0 left-0 h-full w-1/2 bg-[#00B2FF] rounded-full transition-transform duration-500 ease-in-out ${
-                  active === "services" ? "translate-x-full" : "translate-x-0"
-                }`}
-              ></div>
-
-              {/* Business Ideas */}
-              <Link href="/contact" className="flex-1 h-full">
-                <button
-                  onClick={() => setActive("business")}
-                  className={`relative w-full h-full rounded-full text-[18px] font-semibold transition-all duration-300 z-10 ${
-                    active === "business" ? "text-white" : "text-black hover:text-[#00B2FF]"
-                  }`}
-                >
-                  Business ideas
-                </button>
-              </Link>
-
-              {/* Explore Our Services */}
-              <Link href="/services" className="flex-1 h-full">
-                <button
-                  onClick={() => setActive("services")}
-                  className={`relative w-full h-full rounded-full text-[18px] font-semibold transition-all duration-300 z-10 ${
-                    active === "services" ? "text-white" : "text-black hover:text-[#00B2FF]"
-                  }`}
-                >
-                Explore Our Services
-                </button>
-              </Link>
-            </div>
-          </div>
+          
         </div>
       </header>
     </>

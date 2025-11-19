@@ -286,9 +286,9 @@ function getNextDateFromSchedule(text: string) {
         hour12: true,
       });
       return (
-        <p key={index} className="text-gray-200 items-left text-left justify-left text-sm ml-1">
-          • {formatted} — {session.comment}
-        </p>
+        <p key={index} className="text-gray-300 text-sm">
+            • {formatted}
+          </p>
       );
     })}
   </div>
