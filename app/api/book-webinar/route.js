@@ -30,6 +30,7 @@ export async function POST(req) {
           customer_phone: phone,
         },
 
+        
         // 🔥 Pass webinar details to success page
         order_meta: {
           return_url: `${process.env.BASE_URL}/webinar-success?order_id={order_id}&name=${encodeURIComponent(

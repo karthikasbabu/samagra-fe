@@ -9,10 +9,8 @@ function WebinarSuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Payment Info
+  // Query Params
   const order_id = searchParams.get("order_id");
-
-  // Webinar registration details (passed from Cashfree)
   const name = searchParams.get("name");
   const email = searchParams.get("email");
   const phone = searchParams.get("phone");
@@ -23,7 +21,10 @@ function WebinarSuccessContent() {
     useState<"loading" | "success" | "failed" | "registering">("loading");
 
   useEffect(() => {
-    if (!order_id) return;
+    if (!order_id) {
+      setStatus("failed");
+      return;
+    }
 
     async function verifyAndRegister() {
       try {
@@ -35,50 +36,58 @@ function WebinarSuccessContent() {
         });
 
         const verifyData = await verifyRes.json();
-        const paymentStatus = verifyData?.data?.order_status;
 
         console.log("🔍 Payment Verification Response:", verifyData);
 
+        // FIXED: Cashfree returns { order_status: "PAID" }
+        const paymentStatus =
+          verifyData?.order_status ||
+          verifyData?.data?.order_status ||
+          verifyData?.orderStatus;
+
         if (paymentStatus !== "PAID") {
+          console.warn("❌ Payment not confirmed. Status:", paymentStatus);
           setStatus("failed");
           setTimeout(() => router.push("/"), 5000);
           return;
         }
 
-        // Set intermediate state
+        // Continue only if registration data is present
+        if (!name || !email || !phone || !webinarId || !scheduleId) {
+          console.error("❌ Missing registration info in URL");
+          setStatus("failed");
+          setTimeout(() => router.push("/"), 5000);
+          return;
+        }
+
         setStatus("registering");
 
         // 2️⃣ REGISTER USER IN EVERWEBINAR
-        if (name && email && phone && webinarId && scheduleId) {
-          const regRes = await fetch("/api/everwebinar/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              name,
-              email,
-              phone,
-              webinarId: Number(webinarId),
-              scheduleId: Number(scheduleId),
-            }),
-          });
+        const regRes = await fetch("/api/everwebinar/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            webinarId: Number(webinarId),
+            scheduleId: Number(scheduleId),
+          }),
+        });
 
-          const regData = await regRes.json();
-          console.log("📩 EverWebinar Final Registration:", regData);
+        const regData = await regRes.json();
+        console.log("📩 EverWebinar Final Registration:", regData);
 
-          if (regData.status === "success") {
-            setStatus("success");
-          } else {
-            setStatus("failed");
-          }
+        if (regData?.status === "success") {
+          setStatus("success");
         } else {
-          console.error("❌ Missing registration info in URL.");
+          console.error("❌ Webinar Registration Failed:", regData);
           setStatus("failed");
         }
 
-        // Redirect after 5 sec
         setTimeout(() => router.push("/"), 5000);
       } catch (err) {
-        console.error("❌ Error in verify + register:", err);
+        console.error("❌ Error in verification/registration:", err);
         setStatus("failed");
         setTimeout(() => router.push("/"), 5000);
       }
@@ -89,7 +98,6 @@ function WebinarSuccessContent() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
-
       {status === "loading" && (
         <p className="text-lg text-gray-700 animate-pulse">
           Verifying your payment...
@@ -141,7 +149,6 @@ export default function WebinarSuccess() {
   return (
     <>
       <Navbar />
-      {/* Client-only component inside Suspense */}
       <Suspense fallback={<p className="text-center py-10">Loading...</p>}>
         <WebinarSuccessContent />
       </Suspense>
