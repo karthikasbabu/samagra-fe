@@ -10,8 +10,6 @@ Dockerfile
 npm-debug.log
 yarn-error.log
 *.md
-.env
-.env.*
 coverage
 .vscode
 .idea
