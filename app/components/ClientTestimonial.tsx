@@ -72,15 +72,15 @@ const testimonials = [
 ];
 
 const videos = [
-  { id: 1, url: "/videos/BTTNL feedback video.1.mp4" },
-  { id: 2, url: "/videos/E-Self Mastery- feedback video.mp4" },
-  { id: 3, url: "/videos/EEP tamil - feedback video Social media.mp4" },
-  { id: 4, url: "/videos/Feedback video.2.mp4" },
-  { id: 5, url: "/videos/PDTSD-feadback.mp4" },
-  { id: 6, url: "/videos/Sales Feedback Reels 1.mp4" },
-  { id: 7, url: "/videos/Sales Feedback Reels 2.mp4" },
-  { id: 8, url: "/videos/SALES Feedback VIDEO.mp4" },
-  { id: 9, url: "/videos/Sales Re-engineering Coimbatore 2025 - feedback video. 2.mp4" },
+  { id: 1, url: "/videos/Sales Feedback Reels 1.mp4" },
+  { id: 2, url: "/videos/Sales Re-engineering Coimbatore 2025 - feedback video. 2.mp4" },
+  { id: 3, url: "/videos/Sales Feedback Reels 2.mp4" },
+  { id: 4, url: "/videos/BTTNL feedback video.1.mp4" },
+  { id: 5, url: "/videos/E-Self Mastery- feedback video.mp4" },
+  { id: 6, url: "/videos/EEP tamil - feedback video Social media.mp4" },
+  { id: 7, url: "/videos/Feedback video.2.mp4" },
+  { id: 8, url: "/videos/PDTSD-feadback.mp4" },
+  { id: 9, url: "/videos/SALES Feedback VIDEO.mp4" },
   { id: 10, url: "/videos/BTTNL feedback video.2.mp4" },
 ];
 
