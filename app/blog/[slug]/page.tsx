@@ -26,7 +26,13 @@ interface Blog {
   views?: number;
   likes?: number;
   publishedAt?: string;
-  author?: { username: string }[]; 
+   author?: {
+    data?: {
+      attributes?: {
+        username?: string;
+      };
+    };
+  };
   readingTime: number;
 }
 
@@ -86,7 +92,7 @@ useEffect(() => {
           views: attributes.views,
           likes: attributes.likes,
           publishedAt: attributes.publishedAt,
-          author: attributes.author || [],
+          author: attributes.author || null,
           readingTime: attributes.readingTime,
         });
 
@@ -261,11 +267,10 @@ const [toast, setToast] = useState("");
             ? new Date(blog.publishedAt).toLocaleDateString()
             : "—"}{" "}
           | By{" "}
-          <strong>
-            {blog.author?.length
-              ? blog.author.map((a) => a.username).join(", ")
-              : "Unknown"}
-          </strong>{" "}
+        <strong>
+  {blog.author?.data?.attributes?.username ?? "Unknown"}
+</strong>
+{" "}
           • {readingTime} min read
         </p>
       </motion.div>
