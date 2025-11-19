@@ -8,59 +8,111 @@ import Footer from "../components/Footer";
 function WebinarSuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+
+  // Payment Info
   const order_id = searchParams.get("order_id");
-  const [status, setStatus] = useState<"loading" | "success" | "failed">("loading");
+
+  // Webinar registration details (passed from Cashfree)
+  const name = searchParams.get("name");
+  const email = searchParams.get("email");
+  const phone = searchParams.get("phone");
+  const webinarId = searchParams.get("webinarId");
+  const scheduleId = searchParams.get("scheduleId");
+
+  const [status, setStatus] =
+    useState<"loading" | "success" | "failed" | "registering">("loading");
 
   useEffect(() => {
     if (!order_id) return;
 
-    async function verifyPayment() {
+    async function verifyAndRegister() {
       try {
-        const res = await fetch("/api/verify-payment", {
+        // 1️⃣ VERIFY PAYMENT
+        const verifyRes = await fetch("/api/verify-payment", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ order_id }),
         });
-        const data = await res.json();
 
-        if (data?.data?.order_status === "PAID") {
-          setStatus("success");
-          setTimeout(() => router.push("/"), 5000);
-        } else {
+        const verifyData = await verifyRes.json();
+        const paymentStatus = verifyData?.data?.order_status;
+
+        console.log("🔍 Payment Verification Response:", verifyData);
+
+        if (paymentStatus !== "PAID") {
           setStatus("failed");
           setTimeout(() => router.push("/"), 5000);
+          return;
         }
+
+        // Set intermediate state
+        setStatus("registering");
+
+        // 2️⃣ REGISTER USER IN EVERWEBINAR
+        if (name && email && phone && webinarId && scheduleId) {
+          const regRes = await fetch("/api/everwebinar/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              phone,
+              webinarId: Number(webinarId),
+              scheduleId: Number(scheduleId),
+            }),
+          });
+
+          const regData = await regRes.json();
+          console.log("📩 EverWebinar Final Registration:", regData);
+
+          if (regData.status === "success") {
+            setStatus("success");
+          } else {
+            setStatus("failed");
+          }
+        } else {
+          console.error("❌ Missing registration info in URL.");
+          setStatus("failed");
+        }
+
+        // Redirect after 5 sec
+        setTimeout(() => router.push("/"), 5000);
       } catch (err) {
-        console.error(err);
+        console.error("❌ Error in verify + register:", err);
         setStatus("failed");
         setTimeout(() => router.push("/"), 5000);
       }
     }
 
-    verifyPayment();
-  }, [order_id, router]);
+    verifyAndRegister();
+  }, [order_id, name, email, phone, webinarId, scheduleId, router]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
+
       {status === "loading" && (
         <p className="text-lg text-gray-700 animate-pulse">
           Verifying your payment...
         </p>
       )}
 
+      {status === "registering" && (
+        <p className="text-lg text-blue-600 animate-pulse">
+          Payment successful! Registering you for the webinar...
+        </p>
+      )}
+
       {status === "success" && (
         <div>
           <h1 className="text-3xl font-bold mb-3" style={{ color: "#2a0c7b" }}>
-            ✅ Payment Successful!
+            🎉 You're Successfully Registered!
           </h1>
+          <p className="text-lg text-gray-800">Your payment is confirmed.</p>
           <p className="text-lg text-gray-800">
-            Thank you for registering for the webinar!
-          </p>
-          <p className="text-lg text-gray-800">
-            Webinar link will be sent to your registered email.
+            Webinar access link has been sent to <b>{email}</b>.
           </p>
           <p className="mt-2 text-sm font-medium" style={{ color: "#3270e3" }}>
-            Register ID: {order_id}
+            Order ID: {order_id}
           </p>
           <p className="mt-3 text-gray-500 text-sm">
             Redirecting you to the home page...
@@ -70,11 +122,11 @@ function WebinarSuccessContent() {
 
       {status === "failed" && (
         <div>
-          <h1 className="text-3xl font-bold mb-3" style={{ color: "#2a0c7b" }}>
-            ❌ Payment Failed
+          <h1 className="text-3xl font-bold mb-3" style={{ color: "#c0392b" }}>
+            ❌ Payment or Registration Failed
           </h1>
           <p className="text-lg text-gray-800">
-            Your payment could not be verified.
+            Something went wrong. If money was deducted, please contact support.
           </p>
           <p className="mt-3 text-gray-500 text-sm">
             Redirecting you to the home page...
@@ -89,7 +141,7 @@ export default function WebinarSuccess() {
   return (
     <>
       <Navbar />
-      {/* ✅ Wrap client-only part in Suspense */}
+      {/* Client-only component inside Suspense */}
       <Suspense fallback={<p className="text-center py-10">Loading...</p>}>
         <WebinarSuccessContent />
       </Suspense>
