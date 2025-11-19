@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const API_KEY = process.env.EVERWEBINAR_API_KEY;
 
 export async function GET() {
+  
   try {
     const res = await fetch(
       "https://api.webinarjam.com/everwebinar/webinars",
@@ -29,5 +30,6 @@ export async function GET() {
       },
       { status: 500 }
     );
+    
   }
 }

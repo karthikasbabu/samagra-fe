@@ -245,7 +245,7 @@ export default function BlogPage() {
               );
             })
           ) : (
-            <p className={styles.noBlogs}>No blogs found.</p>
+            <p className={styles.noBlogs}></p>
           )}
         </section>
       </div>

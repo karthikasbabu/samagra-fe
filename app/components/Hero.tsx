@@ -26,29 +26,54 @@ export default function Hero() {
     <>
       {/* 🔵 Full-Screen Loader */}
       {loading && (
-        <>
-          <div className="fixed inset-0 flex items-center justify-center bg-[#212178] z-[9999]">
-            <div className="loader"></div>
-          </div>
+  <>
+    <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#212178] z-[9999]">
+      <div className="samagra-loader">
+        <span>S</span>
+        <span>A</span>
+        <span>M</span>
+        <span>A</span>
+        <span>G</span>
+        <span>R</span>
+        <span>A</span>
+      </div>
+    </div>
 
-          {/* Loader animation */}
-          <style jsx>{`
-            .loader {
-              width: 50px;
-              height: 50px;
-              border: 4px solid #00B0EE;
-              border-top-color: #ffffff;
-              border-radius: 50%;
-              animation: spin 0.8s linear infinite;
-            }
-            @keyframes spin {
-              to {
-                transform: rotate(360deg);
-              }
-            }
-          `}</style>
-        </>
-      )}
+    <style jsx>{`
+      .samagra-loader {
+        display: flex;
+        gap: 8px;
+      }
+
+      .samagra-loader span {
+        font-size: 36px;
+        font-weight: 800;
+        color: #00B0EE;
+        animation: bounce 1.2s infinite ease-in-out;
+      }
+
+      .samagra-loader span:nth-child(1) { animation-delay: 0s; }
+      .samagra-loader span:nth-child(2) { animation-delay: 0.1s; }
+      .samagra-loader span:nth-child(3) { animation-delay: 0.2s; }
+      .samagra-loader span:nth-child(4) { animation-delay: 0.3s; }
+      .samagra-loader span:nth-child(5) { animation-delay: 0.4s; }
+      .samagra-loader span:nth-child(6) { animation-delay: 0.5s; }
+      .samagra-loader span:nth-child(7) { animation-delay: 0.6s; }
+
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-12px);
+          opacity: 1;
+        }
+      }
+    `}</style>
+  </>
+)}
+
 
       <header
         className={`relative min-h-screen overflow-hidden transition-opacity duration-700 ${
