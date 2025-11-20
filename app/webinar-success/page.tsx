@@ -39,7 +39,6 @@ function WebinarSuccessContent() {
 
         console.log("🔍 Payment Verification Response:", verifyData);
 
-        // FIXED: Cashfree returns { order_status: "PAID" }
         const paymentStatus =
           verifyData?.order_status ||
           verifyData?.data?.order_status ||
@@ -52,7 +51,7 @@ function WebinarSuccessContent() {
           return;
         }
 
-        // Continue only if registration data is present
+        // Ensure user details exist
         if (!name || !email || !phone || !webinarId || !scheduleId) {
           console.error("❌ Missing registration info in URL");
           setStatus("failed");
@@ -60,34 +59,15 @@ function WebinarSuccessContent() {
           return;
         }
 
-        setStatus("registering");
+        // 2️⃣ STATIC WEBINAR MODE — SKIP EVERWEBINAR
+        console.log("✔ Payment Verified — Skipping EverWebinar registration (static webinars).");
 
-        // 2️⃣ REGISTER USER IN EVERWEBINAR
-        const regRes = await fetch("/api/everwebinar/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name,
-            email,
-            phone,
-            webinarId: Number(webinarId),
-            scheduleId: Number(scheduleId),
-          }),
-        });
+        setStatus("success");
 
-        const regData = await regRes.json();
-        console.log("📩 EverWebinar Final Registration:", regData);
-
-        if (regData?.status === "success") {
-          setStatus("success");
-        } else {
-          console.error("❌ Webinar Registration Failed:", regData);
-          setStatus("failed");
-        }
-
+        // Redirect after success
         setTimeout(() => router.push("/"), 5000);
       } catch (err) {
-        console.error("❌ Error in verification/registration:", err);
+        console.error("❌ Error in verification:", err);
         setStatus("failed");
         setTimeout(() => router.push("/"), 5000);
       }
@@ -117,7 +97,7 @@ function WebinarSuccessContent() {
           </h1>
           <p className="text-lg text-gray-800">Your payment is confirmed.</p>
           <p className="text-lg text-gray-800">
-            Webinar access link has been sent to <b>{email}</b>.
+            A confirmation has been sent to <b>{email}</b>.
           </p>
           <p className="mt-2 text-sm font-medium" style={{ color: "#3270e3" }}>
             Order ID: {order_id}

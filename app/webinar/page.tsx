@@ -4,7 +4,7 @@ import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight,CalendarDays  } from "lucide-react";
+import { X, ArrowRight, CalendarDays } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -67,74 +67,92 @@ export default function WebinarListPage() {
     document.body.appendChild(script);
   }, []);
 
-  // Load webinars
+  // ----------------------------
+  // STATIC WEBINARS (REPLACES API)
+  // ----------------------------
   useEffect(() => {
-    async function loadWebinars() {
-  try {
-    const res = await fetch("/api/everwebinar/list");
-    const data = await res.json();
+    const staticWebinars: Webinar[] = [
+      {
+        webinar_id: 101,
+        webinar_hash: "abc123",
+        title: "Mastering AI for Business Growth",
+        description: "Learn how AI tools can automate workflows, boost sales, and transform your business.",
+        registration_fee: 199,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-25 08:00 PM",
+            comment: "Evening Batch",
+          },
+          {
+            schedule: 2,
+            date: "2025-11-28 11:00 AM",
+            comment: "Morning Batch",
+          },
+        ],
+      },
+      {
+        webinar_id: 102,
+        webinar_hash: "xyz998",
+        title: "Digital Marketing Blueprint 2025",
+        description: "A complete step-by-step guide to building powerful digital marketing funnels.",
+        registration_fee: 149,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-26 07:00 PM",
+            comment: "Live Session",
+          },
+          {
+            schedule: 2,
+            date: "2025-11-29 05:00 PM",
+            comment: "Weekend Batch",
+          },
+        ],
+      },
+      {
+        webinar_id: 103,
+        webinar_hash: "lmn555",
+        title: "Build & Monetize Your Personal Brand",
+        description: "Learn how to grow your personal brand using social media and content strategy.",
+        registration_fee: 99,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-27 06:30 PM",
+            comment: "Evening Class",
+          },
+        ],
+      },
+    ];
 
-    const webinarsWithSessions = await Promise.all(
-      (data.webinars || []).map(async (webinar: any) => {
-        try {
-          const sRes = await fetch(`/api/everwebinar/sessions?webinar_id=${webinar.webinar_id}`);
-          const sData = await sRes.json();
-
-          const sessions = (sData.webinar?.schedules || []).map((s: any) => ({
-            schedule: Number(s.schedule),
-            date: s.date,
-            comment: s.comment,
-          }));
-
-          return { ...webinar, sessions };
-        } catch {
-          return { ...webinar, sessions: [] };
-        }
-      })
-    );
-
-    setWebinars(webinarsWithSessions);
-  } catch (err) {
-    console.log(err);
-  }
-
-  setLoading(false);
-}
-    loadWebinars();
+    setWebinars(staticWebinars);
+    setLoading(false);
   }, []);
 
-  // Load sessions
-  const loadWebinarSessions = async (webinar: Webinar) => {
+  // ----------------------------
+  // STATIC SESSION LOADER (REPLACES API)
+  // ----------------------------
+  const loadWebinarSessions = (webinar: Webinar) => {
     setSessionsLoading(true);
 
-    try {
-      const res = await fetch(`/api/everwebinar/sessions?webinar_id=${webinar.webinar_id}`);
-      const data = await res.json();
+    setSelectedWebinar({
+      ...webinar,
+      registration_fee: webinar.registration_fee ?? 0,
+      registration_currency: webinar.registration_currency ?? "INR",
+      sessions: webinar.sessions ?? [],
+    });
 
-      const fee = data?.webinar?.registration_fee ?? 0;
-      const currency = data?.webinar?.registration_currency ?? "INR";
+    setFormData((prev) => ({
+      ...prev,
+      price: String(webinar.registration_fee ?? 0),
+      date: "",
+    }));
 
-      const sessions = Array.isArray(data?.webinar?.schedules)
-        ? data.webinar.schedules.map((s: any) => ({
-            schedule: Number(s.schedule),
-            date: s.date,
-            comment: s.comment,
-          }))
-        : [];
-
-      setSelectedWebinar({
-        ...webinar,
-        sessions,
-        registration_fee: fee,
-        registration_currency: currency,
-      });
-
-      setFormData((prev) => ({ ...prev, price: String(fee), date: "" }));
-    } catch (err) {
-      console.log(err);
-    }
-
-    setSessionsLoading(false);
+    setTimeout(() => setSessionsLoading(false), 300);
   };
 
   // Input
@@ -183,62 +201,6 @@ export default function WebinarListPage() {
   };
 
   if (loading) return <p className="text-center py-20 animate-pulse">Loading...</p>;
-  // Convert "Every Monday, 8:30 PM" into an actual upcoming date
-function getNextDateFromSchedule(text: string) {
-  const parts = text.split(",");
-  if (parts.length < 2) return text;
-
-  const dayPart = parts[0].replace("Every ", "").trim();  // Monday
-  const timePart = parts[1].trim();                      // 8:30 PM
-
-  const weekdays: any = {
-    Sunday: 0,
-    Monday: 1,
-    Tuesday: 2,
-    Wednesday: 3,
-    Thursday: 4,
-    Friday: 5,
-    Saturday: 6,
-  };
-
-  const targetDay = weekdays[dayPart];
-  if (targetDay === undefined) return text;
-
-  const now = new Date();
-  const next = new Date();
-
-  next.setHours(0, 0, 0, 0);
-
-  // Find next weekday
-  const currentDay = now.getDay();
-  let addDays = targetDay - currentDay;
-  if (addDays <= 0) addDays += 7; // next week
-
-  next.setDate(now.getDate() + addDays);
-
-  // Apply time
-  const timeMatch = timePart.match(/(\d+):(\d+)\s?(AM|PM)/i);
-  if (timeMatch) {
-    let hour = parseInt(timeMatch[1], 10);
-    const minute = parseInt(timeMatch[2], 10);
-    const ampm = timeMatch[3].toUpperCase();
-
-    if (ampm === "PM" && hour !== 12) hour += 12;
-    if (ampm === "AM" && hour === 12) hour = 0;
-
-    next.setHours(hour, minute);
-  }
-
-  return next.toLocaleString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-}
-
 
   return (
     <>
@@ -253,65 +215,60 @@ function getNextDateFromSchedule(text: string) {
 
         {/* CARDS */}
         <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4 py-10">
-  {webinars.map((w, idx) => (
-    <motion.div
-      key={w.webinar_id}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: idx * 0.18 }}
-      whileHover={{ scale: 1.03 }}
-      className={`${styles.presenterCard} p-6 rounded-xl shadow-lg transition-all`}
-    >
-      <h3 className="text-2xl text-white font-semibold mb-3">{w.title}</h3>
-      <p className="text-gray-200 mb-6">{w.description}</p>
+          {webinars.map((w, idx) => (
+            <motion.div
+              key={w.webinar_id}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.18 }}
+              whileHover={{ scale: 1.03 }}
+              className={`${styles.presenterCard} p-6 rounded-xl shadow-lg transition-all`}
+            >
+              <h3 className="text-2xl text-white font-semibold mb-3">{w.title}</h3>
+              <p className="text-gray-200 mb-6">{w.description}</p>
 
-      {/* Show next sessions - beautifully formatted */}
-    
-{/* Show next actual session dates */}
-{/* Show REAL dated sessions */}
-{Array.isArray(w.sessions) && w.sessions.length > 0 && (
-  <div className="mb-5">
-    <p className="text-gray-300 font-semibold mb-4 flex items-center gap-2 text-center justify-center">
-  <CalendarDays size={20} /> Upcoming Sessions:
-</p>
+              {/* Upcoming Sessions */}
+              {Array.isArray(w.sessions) && w.sessions.length > 0 && (
+                <div className="mb-5">
+                  <p className="text-gray-300 font-semibold mb-4 flex items-center gap-2 text-center justify-center">
+                    <CalendarDays size={20} /> Upcoming Sessions:
+                  </p>
 
+                  {w.sessions.slice(0, 4).map((session, index) => {
+                    const formatted = new Date(session.date).toLocaleString("en-IN", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    });
+                    return (
+                      <p key={index} className="text-gray-300 text-sm">
+                        • {formatted}
+                      </p>
+                    );
+                  })}
+                </div>
+              )}
 
-    {w.sessions.slice(0, 4).map((session, index) => {
-      const formatted = new Date(session.date).toLocaleString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      });
-      return (
-        <p key={index} className="text-gray-300 text-sm">
-            • {formatted}
-          </p>
-      );
-    })}
-  </div>
-)}
-
-      <motion.button
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => {
-          setModalStep(1);
-          setSelectedWebinar(null);
-          setFormData((p) => ({ ...p, date: "" }));
-          loadWebinarSessions(w);
-          setShowModal(true);
-        }}
-        className="mt-4 px-6 py-3 rounded-full bg-white text-[#04016C] font-semibold shadow"
-      >
-        Register Now
-      </motion.button>
-    </motion.div>
-  ))}
-</div>
-
+              <motion.button
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setModalStep(1);
+                  setSelectedWebinar(null);
+                  setFormData((p) => ({ ...p, date: "" }));
+                  loadWebinarSessions(w);
+                  setShowModal(true);
+                }}
+                className="mt-4 px-6 py-3 rounded-full bg-white text-[#04016C] font-semibold shadow"
+              >
+                Register Now
+              </motion.button>
+            </motion.div>
+          ))}
+        </div>
 
         {/* MODAL */}
         <AnimatePresence>
@@ -369,7 +326,6 @@ function getNextDateFromSchedule(text: string) {
                           ))}
                         </select>
 
-                        {/* EXTRA SPACE */}
                         <div className="mt-7" />
 
                         <motion.button
