@@ -66,7 +66,6 @@ export default function Hero() {
   muted
   playsInline
   preload="metadata"
-  poster="https://res.cloudinary.com/dzxhdbv9y/image/upload/f_auto,q_auto/home-video1_hytdvk.jpg"
   onLoadedMetadata={() => setLoading(false)}
   className="absolute top-0 left-0 w-full h-full object-cover z-0"
 >
