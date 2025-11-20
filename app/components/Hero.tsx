@@ -27,52 +27,31 @@ export default function Hero() {
       {/* 🔵 Full-Screen Loader */}
       {loading && (
   <>
-    <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#212178] z-[9999]">
-      <div className="samagra-loader">
-        <span>S</span>
-        <span>A</span>
-        <span>M</span>
-        <span>A</span>
-        <span>G</span>
-        <span>R</span>
-        <span>A</span>
-      </div>
+    <div className="fixed inset-0 flex items-center justify-center bg-[#212178] z-[9999]">
+      <div className="progress-loader"></div>
     </div>
 
     <style jsx>{`
-      .samagra-loader {
-        display: flex;
-        gap: 8px;
+      .progress-loader {
+        width: 120px;
+        height: 20px;
+        -webkit-mask: radial-gradient(circle closest-side, #000 94%, #0000) left/20% 100%;
+        background: linear-gradient(#00b0ee 0 0) left/0% 100% no-repeat #ddd;
+        animation: l17 2s infinite steps(6);
+        border-radius: 6px;
       }
 
-      .samagra-loader span {
-        font-size: 36px;
-        font-weight: 800;
-        color: #00B0EE;
-        animation: bounce 1.2s infinite ease-in-out;
-      }
-
-      .samagra-loader span:nth-child(1) { animation-delay: 0s; }
-      .samagra-loader span:nth-child(2) { animation-delay: 0.1s; }
-      .samagra-loader span:nth-child(3) { animation-delay: 0.2s; }
-      .samagra-loader span:nth-child(4) { animation-delay: 0.3s; }
-      .samagra-loader span:nth-child(5) { animation-delay: 0.4s; }
-      .samagra-loader span:nth-child(6) { animation-delay: 0.5s; }
-      .samagra-loader span:nth-child(7) { animation-delay: 0.6s; }
-
-      @keyframes bounce {
-        0%, 100% {
-          transform: translateY(0);
-          opacity: 0.6;
-        }
-        50% {
-          transform: translateY(-12px);
-          opacity: 1;
+      @keyframes l17 {
+        100% {
+          background-size: 120% 100%;
         }
       }
     `}</style>
   </>
 )}
+
+
+
 
 
       <header
@@ -86,8 +65,8 @@ export default function Hero() {
           loop
           muted
           playsInline
-          preload="auto"
-          onLoadedData={() => setLoading(false)}
+          preload="metadata"
+         onLoadedMetadata={() => setLoading(false)}
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
           <source src="/videos/home-video1.mp4" type="video/mp4" />
