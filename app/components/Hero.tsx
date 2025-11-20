@@ -25,7 +25,10 @@ export default function Hero() {
   return (
     <>
       {/* 🔵 Full-Screen Loader */}
-      {loading && (
+     
+
+
+ {loading && (
   <>
     <div className="fixed inset-0 flex items-center justify-center bg-[#212178] z-[9999]">
       <div className="progress-loader"></div>
@@ -51,9 +54,6 @@ export default function Hero() {
 )}
 
 
-
-
-
       <header
         className={`relative min-h-screen overflow-hidden transition-opacity duration-700 ${
           loading ? "opacity-0" : "opacity-100"
@@ -66,14 +66,19 @@ export default function Hero() {
   muted
   playsInline
   preload="metadata"
-  onLoadedMetadata={() => setLoading(false)}
+  onLoadedData={() => setLoading(false)}
+  onError={() => {
+    console.error("Video failed to load"); 
+    setLoading(false); 
+  }}
   className="absolute top-0 left-0 w-full h-full object-cover z-0"
 >
   <source
-    src="https://res.cloudinary.com/dzxhdbv9y/video/upload/f_auto,q_auto:eco,vc_auto/v1763616519/home-video1_hytdvk.mp4"
+    src="/videos/home-video1.mp4"
     type="video/mp4"
   />
 </video>
+
 
         {/* Navbar */}
         <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
