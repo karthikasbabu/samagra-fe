@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import styles from "./books.module.css";
 import Image from "next/image";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChatbotPage from "../chatbot/page";
 
 interface Book {
   id: number;
@@ -24,7 +25,7 @@ const books: Book[] = [
     author: "Madhu Bhaskaran",
     description:
       "(From Setbacks to Success) - a Malayalam book written by Madhu Bhaskaran, published by Malayala Manorama, a leading media group in Kerala. These books explain the Principles Of Success in and of human life. It is the milestone of motivational writings in Malayalam. He uses very simple language making it highly comprehensive and readable. Day to day incidents incorporated and interpreted with great success principles. The self-made and very successful trainer Madhu Bhaskaran gives concrete examples for the success principles from his own life experiences. If you start reading, it is difficult to stop without finishing the books. The book is available in Malayala Manorama offices and Manorama book stalls.",
-    image: "/images/book1.jpg",
+    image: "/images/veezhchakalil ninn.png",
     buyLink: "https://amzn.in/d/iUuSYJH",
   },
   {
@@ -33,7 +34,7 @@ const books: Book[] = [
     author: "Madhu Bhaskaran",
     description:
       "(Decision Making)- a Malayalam book written by Madhu Bhaskaran, published by Malayalam Manorama, a leading media group in Kerala This book explains the decision-making process and cognitive errors (thinking errors) in decision making. This book deals with the practical solutions to overcome the thinking errors. This is the first book in Malayalam on the subject of cognitive errors. The book is available in Malayala Manorama offices and Manorama book stalls.",
-    image: "/images/book2.jpg",
+    image: "/images/Lakshyam.png",
     buyLink: "https://amzn.in/d/5oz3kAg",
   },
   {
@@ -42,7 +43,7 @@ const books: Book[] = [
     author: "Madhu Bhaskaran",
     description:
       "(Benefits Of Failure) a Malayalam book written by Madhu Bhaskaran, published by Malayala Manorama a leading media group in Kerala. This book deals with the benefits of failure. Unfortunately in our society, failing is considered as worst event in life. Madhu Bhaskaran strongly opposes this approach. He proves the great advantages of failures in life with beautiful examples. He explains the great motivational thoughts in simple language. It is one of the best sellers in motivational books. The English translated edition is coming soon The book is available in Malayala Manorama offices and Manorama book stalls.",
-    image: "/images/book3.jpg",
+    image: "/images/Thottavarkkum Jaikkaam.png",
     buyLink: "https://amzn.in/d/b9EvV0R",
   },
 ];
@@ -119,6 +120,7 @@ export default function BooksPage() {
         </div>
       </motion.div>
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

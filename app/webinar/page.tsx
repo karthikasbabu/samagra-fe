@@ -1,26 +1,50 @@
 "use client";
+
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CalendarDays, Clock, Mic, X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, CalendarDays } from "lucide-react";
 import styles from "./webinar.module.css";
+import ChatbotPage from "../chatbot/page";
+import WhatsAppButton from "../components/WhatsAppButton";
 
-// Define a minimal Webinar type instead of `any`
-interface Webinar {
-  id: number;
+declare global {
+  interface Window {
+    Cashfree: new (options: { mode: "sandbox" | "production" }) => CashfreeInstance;
+  }
+}
+
+interface CashfreeInstance {
+  checkout(options: { paymentSessionId: string; redirectTarget?: "_self" | "_blank" }): Promise<unknown>;
+}
+
+type Session = {
+  schedule: number;
+  date: string;
+  comment: string;
+};
+
+type Webinar = {
+  webinar_id: number;
+  webinar_hash: string;
   title: string;
   description: string;
-  scheduledAt: string;
-  speakerName?: string[] | string;
-}
+  schedules?: string[];
+  sessions: Session[];
+  registration_fee?: number;
+  registration_currency?: string;
+};
 
 export default function WebinarListPage() {
   const [webinars, setWebinars] = useState<Webinar[]>([]);
-  const [loading, setLoading] = useState(true);
   const [selectedWebinar, setSelectedWebinar] = useState<Webinar | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [modalStep, setModalStep] = useState(1);
+  const [cashfree, setCashfree] = useState<CashfreeInstance | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -29,202 +53,221 @@ export default function WebinarListPage() {
     designation: "",
     company: "",
     date: "",
-    location: "Online (Zoom Webinar)",
-    price: "₹99",
+    price: "",
   });
 
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
-
-  // 🔹 Fetch webinars
+  // Cashfree
   useEffect(() => {
-    async function fetchWebinars() {
-      try {
-        const res = await fetch("http://localhost:1337/api/webinars?populate=*");
-        const data = await res.json();
-        setWebinars(data.data || []);
-      } catch (err) {
-        console.error("Error fetching webinars:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchWebinars();
+    const script = document.createElement("script");
+    script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+    script.async = true;
+    script.onload = () => {
+      if ("Cashfree" in window) setCashfree(new window.Cashfree({ mode: "sandbox" }));
+    };
+    document.body.appendChild(script);
   }, []);
 
-  // 🔹 Countdown
+  // ----------------------------
+  // STATIC WEBINARS (REPLACES API)
+  // ----------------------------
   useEffect(() => {
-    if (!selectedWebinar?.scheduledAt) return;
-    const target = new Date(selectedWebinar.scheduledAt);
-    const interval = setInterval(() => {
-      const diff = target.getTime() - Date.now();
-      if (diff > 0) {
-        setTimeLeft({
-          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-          mins: Math.floor((diff / (1000 * 60)) % 60),
-          secs: Math.floor((diff / 1000) % 60),
-        });
-      } else clearInterval(interval);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [selectedWebinar]);
+    const staticWebinars: Webinar[] = [
+      {
+        webinar_id: 101,
+        webinar_hash: "abc123",
+        title: "Mastering AI for Business Growth",
+        description: "Learn how AI tools can automate workflows, boost sales, and transform your business.",
+        registration_fee: 199,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-25 08:00 PM",
+            comment: "Evening Batch",
+          },
+          {
+            schedule: 2,
+            date: "2025-11-28 11:00 AM",
+            comment: "Morning Batch",
+          },
+        ],
+      },
+      {
+        webinar_id: 102,
+        webinar_hash: "xyz998",
+        title: "Digital Marketing Blueprint 2025",
+        description: "A complete step-by-step guide to building powerful digital marketing funnels.",
+        registration_fee: 149,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-26 07:00 PM",
+            comment: "Live Session",
+          },
+          {
+            schedule: 2,
+            date: "2025-11-29 05:00 PM",
+            comment: "Weekend Batch",
+          },
+        ],
+      },
+      {
+        webinar_id: 103,
+        webinar_hash: "lmn555",
+        title: "Build & Monetize Your Personal Brand",
+        description: "Learn how to grow your personal brand using social media and content strategy.",
+        registration_fee: 99,
+        registration_currency: "INR",
+        sessions: [
+          {
+            schedule: 1,
+            date: "2025-11-27 06:30 PM",
+            comment: "Evening Class",
+          },
+        ],
+      },
+    ];
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setWebinars(staticWebinars);
+    setLoading(false);
+  }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert(`🎉 Webinar booked successfully for ${formData.name}!`);
-    setShowModal(false);
-    setModalStep(1);
+  // ----------------------------
+  // STATIC SESSION LOADER (REPLACES API)
+  // ----------------------------
+  const loadWebinarSessions = (webinar: Webinar) => {
+    setSessionsLoading(true);
+
+    setSelectedWebinar({
+      ...webinar,
+      registration_fee: webinar.registration_fee ?? 0,
+      registration_currency: webinar.registration_currency ?? "INR",
+      sessions: webinar.sessions ?? [],
+    });
+
+    setFormData((prev) => ({
+      ...prev,
+      price: String(webinar.registration_fee ?? 0),
+      date: "",
+    }));
+
+    setTimeout(() => setSessionsLoading(false), 300);
   };
 
-  if (loading) return <p className="text-center py-20">Loading webinars...</p>;
-  if (!webinars.length)
-    return (
-      <div className={styles.webinarpage}>
-        <h2>No webinars found</h2>
-      </div>
-    );
+  // Input
+  const handleChange = (e: any) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // Payment
+  const handlePayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPaying(true);
+
+    try {
+      const payRes = await fetch("/api/book-webinar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          amount: Number(formData.price),
+          webinarId: selectedWebinar?.webinar_id,
+          scheduleId: parseInt(formData.date, 10),
+        }),
+      });
+
+      const payData = await payRes.json();
+      const sessionId = payData?.payment_session_id;
+
+      if (!sessionId) {
+        alert("Payment session missing");
+        setPaying(false);
+        return;
+      }
+
+      await cashfree?.checkout({
+        paymentSessionId: sessionId,
+        redirectTarget: "_self",
+      });
+    } catch (err) {
+      alert("Payment error");
+      console.error(err);
+    }
+
+    setPaying(false);
+  };
+
+  if (loading) return <p className="text-center py-20 animate-pulse">Loading...</p>;
 
   return (
     <>
       <Navbar />
+
+      {/* HERO */}
       <div className={styles.webinarpage}>
-        {/* Hero section */}
         <section className={styles.hero}>
-          <h1>Join Our Upcoming Webinars</h1>
-          <p>Learn from experts, explore insights, and grow your skills — live and interactive.</p>
+          <h1 className="text-4xl font-semibold animate-fadein">Join Our Upcoming Webinars</h1>
+          <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
-        {/* Webinar grid */}
-        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4 py-10 justify-items-center">
-          {webinars.map((w, index) => {
-            const date = new Date(w.scheduledAt).toLocaleDateString("en-IN", {
-              weekday: "short",
-              month: "short",
-              day: "numeric",
-            });
-            const time = new Date(w.scheduledAt).toLocaleTimeString("en-IN", {
-              hour: "2-digit",
-              minute: "2-digit",
-            });
+        {/* CARDS */}
+        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4 py-10">
+          {webinars.map((w, idx) => (
+            <motion.div
+              key={w.webinar_id}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.18 }}
+              whileHover={{ scale: 1.03 }}
+              className={`${styles.presenterCard} p-6 rounded-xl shadow-lg transition-all`}
+            >
+              <h3 className="text-2xl text-white font-semibold mb-3">{w.title}</h3>
+              <p className="text-gray-200 mb-6">{w.description}</p>
 
-            const presenters: string[] =
-              Array.isArray(w.speakerName) && w.speakerName.length > 0
-                ? w.speakerName
-                : typeof w.speakerName === "string"
-                ? w.speakerName.split(",").map((n) => n.trim())
-                : [];
+              {/* Upcoming Sessions */}
+              {Array.isArray(w.sessions) && w.sessions.length > 0 && (
+                <div className="mb-5">
+                  <p className="text-gray-300 font-semibold mb-4 flex items-center gap-2 text-center justify-center">
+                    <CalendarDays size={20} /> Upcoming Sessions:
+                  </p>
 
-            return (
-              <motion.div
-                key={w.id}
-                initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
-                whileHover={{
-                  scale: 1.05,
-                  rotateY: 5,
-                  boxShadow: "0 0 25px rgba(255,255,255,0.25)",
+                  {w.sessions.slice(0, 4).map((session, index) => {
+                    const formatted = new Date(session.date).toLocaleString("en-IN", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    });
+                    return (
+                      <p key={index} className="text-gray-300 text-sm">
+                        • {formatted}
+                      </p>
+                    );
+                  })}
+                </div>
+              )}
+
+              <motion.button
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setModalStep(1);
+                  setSelectedWebinar(null);
+                  setFormData((p) => ({ ...p, date: "" }));
+                  loadWebinarSessions(w);
+                  setShowModal(true);
                 }}
-                className={`${styles.presenterCard} relative text-center flex flex-col justify-between bg-gradient-to-br from-indigo-800/70 to-purple-700/40 rounded-2xl p-6 border border-white/10 backdrop-blur-md hover:border-white/30 transition-all duration-300`}
+                className="mt-4 px-6 py-3 rounded-full bg-white text-[#04016C] font-semibold shadow"
               >
-                <motion.div
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 blur-lg"
-                  transition={{ duration: 0.3 }}
-                />
-
-                <motion.div
-                  className="relative z-10"
-                  initial="hidden"
-                  animate="visible"
-                  variants={{
-                    hidden: {},
-                    visible: {
-                      transition: { staggerChildren: 0.15 },
-                    },
-                  }}
-                >
-                  <motion.h3
-                    variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-                    className="text-2xl font-semibold mb-4 text-white drop-shadow-lg"
-                  >
-                    {w.title}
-                  </motion.h3>
-
-                  <motion.p
-                    variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-                    className="text-gray-200 mb-6 text-base leading-relaxed"
-                  >
-                    {w.description}
-                  </motion.p>
-
-                  <motion.div
-                    variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
-                    className="flex flex-col items-center justify-center gap-2 mb-6"
-                  >
-                    <div className="flex items-center gap-3 text-white text-lg font-semibold">
-                      <CalendarDays size={22} className="text-white" />
-                      <span className="tracking-wide">{date}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-white text-lg font-semibold">
-                      <Clock size={22} className="text-white" />
-                      <span>{time}</span>
-                    </div>
-                  </motion.div>
-
-                  {presenters.length > 0 && (
-                    <motion.div
-                      variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0 } }}
-                      className="text-white mb-5"
-                    >
-                      <h4
-                        className="font-bold text-lg mb-3 uppercase tracking-widest 
-  text-transparent bg-clip-text 
-  bg-gradient-to-r from-[#312af8] to-[#36cdff]"
-                      >
-                        Webinar Presenters
-                      </h4>
-                      <div className="flex flex-col items-center justify-center gap-2">
-                        {presenters.map((p, idx) => (
-                          <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="flex items-center justify-center gap-2 text-lg font-medium"
-                          >
-                            <Mic size={18} className="text-white" />
-                            <span className="text-white">{p}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </motion.div>
-
-                <motion.button
-                  onClick={() => {
-                    setSelectedWebinar(w);
-                    setShowModal(true);
-                    setModalStep(1);
-                  }}
-                  initial={{ color: "#04016C" }}
-                  whileHover={{
-                    scale: 1.08,
-                    background:
-                      "linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.8) 100%)",
-                    color: "#1a1a1a",
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative mt-6 font-semibold px-6 py-3 rounded-full bg-white text-[#04016C] border border-white/30 backdrop-blur-md hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] transition-all duration-300"
-                >
-                  Register Now
-                </motion.button>
-              </motion.div>
-            );
-          })}
+                Register Now
+              </motion.button>
+            </motion.div>
+          ))}
         </div>
 
         {/* MODAL */}
@@ -238,147 +281,92 @@ export default function WebinarListPage() {
             >
               <motion.div
                 className={styles.modalContent}
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                initial={{ scale: 0.85, opacity: 0, y: 40 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.85, opacity: 0 }}
+                transition={{ duration: 0.25 }}
               >
-                <button
-                  className={styles.closeBtn}
-                  onClick={() => {
-                    setShowModal(false);
-                    setModalStep(1);
-                  }}
-                >
+                <button className={styles.closeBtn} onClick={() => setShowModal(false)}>
                   <X />
                 </button>
 
+                {/* STEP 1 */}
                 {modalStep === 1 && (
                   <>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#04016C] mb-3 text-center">
-                      {selectedWebinar.title}
-                    </h2>
+                    <h2 className="text-2xl font-bold text-[#04016C]">{selectedWebinar.title}</h2>
 
-                    <p className="text-base sm:text-lg text-gray-700 mb-6 leading-relaxed text-center px-4">
+                    <p className="text-center text-gray-700 mt-2 mb-4 px-4 leading-relaxed">
                       {selectedWebinar.description}
                     </p>
 
-                    <div className="flex flex-col items-center justify-center mb-8">
-                      <p className="text-sm flex items-center justify-center text-gray-700 mb-2">
-                        <CalendarDays className="mr-2" />
-                        {new Date(selectedWebinar.scheduledAt).toLocaleString("en-IN", {
-                          weekday: "long",
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </p>
-                    </div>
-
-                    <form
-                      className={`${styles.modalForm} flex flex-col items-center`}
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        setModalStep(2);
-                      }}
-                    >
-                      <label className="font-semibold text-gray-800 mb-2">Select Date</label>
-                      <select
-                        name="date"
-                        required
-                        value={formData.date}
-                        onChange={(e) => {
-                          const selectedDate = e.target.value;
-                          setFormData({ ...formData, date: selectedDate });
-
-                          const chosenWebinar = webinars.find(
-                            (wb) =>
-                              new Date(wb.scheduledAt).toLocaleDateString() === selectedDate
-                          );
-                          if (chosenWebinar) setSelectedWebinar(chosenWebinar);
+                    {sessionsLoading ? (
+                      <p className="py-6">Loading sessions...</p>
+                    ) : (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          setModalStep(2);
                         }}
-                        className="border border-gray-300 rounded-lg px-4 py-2 w-60 text-center focus:ring-2 focus:ring-indigo-400 mb-5"
+                        className="flex flex-col items-center w-full"
                       >
-                        <option value="">Select a date</option>
-                        {webinars.map((w) => (
-                          <option
-                            key={w.id}
-                            value={new Date(w.scheduledAt).toLocaleDateString()}
-                          >
-                            {new Date(w.scheduledAt).toLocaleDateString()}
-                          </option>
-                        ))}
-                      </select>
+                        <label className="font-semibold mt-1 mb-2">Select Session</label>
 
-                      <h2 className="font-bold mt-2 text-lg text-[#04016C]">
-                        PRICE TO ATTEND ₹99
-                      </h2>
+                        <select
+                          value={formData.date}
+                          name="date"
+                          required
+                          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                          className="border rounded-lg px-4 py-3 w-full shadow-sm"
+                        >
+                          <option value="">Select a session</option>
+                          {selectedWebinar.sessions.map((s, idx) => (
+                            <option key={idx} value={String(s.schedule)}>
+                              {s.date} {s.comment && `— ${s.comment}`}
+                            </option>
+                          ))}
+                        </select>
 
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        type="submit"
-                        className={styles.submitBtn}
-                      >
-                        Proceed to Checkout
-                        <ArrowRight className={styles.arrowIcon} />
-                      </motion.button>
-                    </form>
+                        <div className="mt-7" />
+
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold flex items-center gap-2"
+                        >
+                          Proceed to Checkout <ArrowRight />
+                        </motion.button>
+                      </form>
+                    )}
                   </>
                 )}
 
+                {/* STEP 2 */}
                 {modalStep === 2 && (
                   <>
-                    <h2>Enter Your Details</h2>
-                    <form className={styles.modalForm} onSubmit={handleSubmit}>
+                    <h2 className="text-2xl font-bold text-[#04016C]">Enter Your Details</h2>
+
+                    <form className={styles.modalForm} onSubmit={handlePayment}>
                       <label>Full Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                      />
-                      <label>Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                      />
+                      <input name="name" required value={formData.name} onChange={handleChange} />
+
+                      <label>Email</label>
+                      <input name="email" type="email" required value={formData.email} onChange={handleChange} />
+
                       <label>Phone</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        required
-                        value={formData.phone}
-                        onChange={handleChange}
-                      />
+                      <input name="phone" required value={formData.phone} onChange={handleChange} />
+
                       <label>Designation</label>
-                      <input
-                        type="text"
-                        name="designation"
-                        value={formData.designation}
-                        onChange={handleChange}
-                      />
-                      <label>Company Name</label>
-                      <input
-                        type="text"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                      />
+                      <input name="designation" value={formData.designation} onChange={handleChange} />
+
+                      <label>Company</label>
+                      <input name="company" value={formData.company} onChange={handleChange} />
 
                       <motion.button
                         whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        className="px-8 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold mt-5"
+                        disabled={paying}
                         type="submit"
-                        className={styles.submitBtn}
                       >
-                        Pay Securely ₹116.82 (incl. GST)
+                        {paying ? "Processing..." : `Pay Securely ₹${formData.price}`}
                       </motion.button>
                     </form>
                   </>
@@ -388,6 +376,9 @@ export default function WebinarListPage() {
           )}
         </AnimatePresence>
       </div>
+
+      <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

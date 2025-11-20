@@ -130,30 +130,44 @@
   gap: 2rem;
   grid-template-columns: 1fr;
   margin-top: 2.5rem;
+  justify-items: center; /* center cards horizontally */
 }
-
 @media (min-width: 640px) {
   .teamGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .teamGrid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+  }
+
+  /* ✅ Center only the last row (4th and 5th members) */
+  .teamGrid > :nth-child(4),
+  .teamGrid > :nth-child(5) {
+    grid-column: span 1;
+    justify-self: center;
   }
 }
-
 .teamCard {
   background: white;
   border-radius: 1.5rem;
   padding: 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  width: 100%;
+  max-width: 320px; /* ensures equal card width */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .teamCard:hover {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
 }
 
 .teamImageRound {

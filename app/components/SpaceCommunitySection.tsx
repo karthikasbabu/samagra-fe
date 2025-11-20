@@ -2,6 +2,7 @@
 import React from "react";
 import styles from '../../styles/Home.module.css'
 
+
 export default function SpaceCommunitySection() {
   return (
     <section className={styles.spaceSection}>
@@ -22,8 +23,11 @@ through shared learning and collective growth.
 
        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
   {/* Join Us Button */}
- <button
-  type="submit"
+
+  <a
+  href="https://chat.whatsapp.com/BvKq3O6aQNrJvojbGQYs8G"
+  target="_blank"
+  rel="noopener noreferrer"
   className="
     rounded-full 
     bg-[#00B0EE] 
@@ -44,11 +48,11 @@ through shared learning and collective growth.
     break-words 
     whitespace-normal 
     leading-snug
+    inline-block
   "
 >
   Join Our Free WhatsApp Community
-</button>
-
+</a>
 
 </div>
       </div>

@@ -26,9 +26,35 @@ interface Blog {
   views?: number;
   likes?: number;
   publishedAt?: string;
-  author?: { username: string }[]; 
+   author?: {
+    data?: {
+      attributes?: {
+        username?: string;
+      };
+    };
+  };
   readingTime: number;
 }
+
+interface BlogApiResponseItem {
+  id: number;
+  attributes: {
+    title?: string;
+    slug?: string;
+    excerpt?: string;
+    featuredImage?: {
+      data?: {
+        attributes?: { url?: string };
+      };
+      url?: string;
+    };
+    views?: number;
+    likes?: number;
+    readingTime?: number;
+  };
+}
+
+
 
 export default function BlogDetailPage() {
   type BlogWithUI = Blog & { liked?: boolean, comments?: string[] };
@@ -66,7 +92,7 @@ useEffect(() => {
           views: attributes.views,
           likes: attributes.likes,
           publishedAt: attributes.publishedAt,
-          author: attributes.author || [],
+          author: attributes.author || null,
           readingTime: attributes.readingTime,
         });
 
@@ -84,15 +110,15 @@ useEffect(() => {
     );
     const data = await res.json();
     if (data?.data) {
-  const formatted = data.data.map((b: any) => {
+  const formatted = data.data.map((b: BlogApiResponseItem) => {
     
     const a = b.attributes || b || {};
 
     return {
-      id: b.id || a.id || 0,
+      id: b.id,
       title: a.title || "",
-      slug: a.slug || "",
-      excerpt: a.excerpt || "",
+        slug: a.slug || "",
+        excerpt: a.excerpt || "",
       featuredImage: {
         url:
           a.featuredImage?.data?.attributes?.url ||
@@ -241,11 +267,10 @@ const [toast, setToast] = useState("");
             ? new Date(blog.publishedAt).toLocaleDateString()
             : "—"}{" "}
           | By{" "}
-          <strong>
-            {blog.author?.length
-              ? blog.author.map((a) => a.username).join(", ")
-              : "Unknown"}
-          </strong>{" "}
+        <strong>
+  {blog.author?.data?.attributes?.username ?? "Unknown"}
+</strong>
+{" "}
           • {readingTime} min read
         </p>
       </motion.div>

@@ -7,6 +7,7 @@ import styles from "./blog.module.css";
 import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { useEffect, useState } from "react";
+import ChatbotPage from "../chatbot/page";
 
 export interface Blog {
   id: number;
@@ -244,12 +245,13 @@ export default function BlogPage() {
               );
             })
           ) : (
-            <p className={styles.noBlogs}>No blogs found.</p>
+            <p className={styles.noBlogs}></p>
           )}
         </section>
       </div>
 
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

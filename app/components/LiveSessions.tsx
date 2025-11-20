@@ -1,4 +1,3 @@
-// app/components/LiveSessions.tsx
 import SessionCard from "./SessionCard"
 import styles from '../../styles/Home.module.css'
 export default function LiveSessions() {

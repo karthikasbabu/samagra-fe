@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "../serviceDetail.module.css";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
+import ChatbotPage from "@/app/chatbot/page";
 
 export default function SpaceCommunityPage() {
   return (
@@ -114,6 +115,7 @@ What You Will Get in 1 Year for SPACE 5.0 Members
         </motion.section>
       </main>
       <WhatsAppButton />
+      <ChatbotPage />
       <Footer />
     </>
   );

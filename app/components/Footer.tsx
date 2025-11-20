@@ -16,13 +16,13 @@ export default function Footer() {
         <div className="footer-columns">
         <div className="footer-logo-contact">
           <Link href="/" aria-label="Go to Home">
-  <img src="/images/blue-logo.png" alt="Samagra Logo" className="logo" />
+  <img src="/images/white-logo.png" alt="Samagra Logo" className="logo" />
           </Link>
          <p><strong>Corporate Head Office:</strong> Kochi, Kerala, India.</p>
 <p>
   <strong>Phone:</strong>
-  <a href="tel:+919876543210">
-    +91 9876543210
+  <a href="tel:+919288021551">
+    +91 9288021551
   </a>
 </p>
 

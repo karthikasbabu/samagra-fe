@@ -8,6 +8,8 @@ RUN npm install
 
 COPY . .
 
+RUN ls -la
+
 RUN npm run build -- --no-lint
 
 # Stage: production image

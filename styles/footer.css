@@ -57,20 +57,16 @@
   list-style: none; /* optional: remove bullets */
 }
 
-.footer-logo-contact .logo {
-  content: url('/images/blue-logo.png'); /* Light mode logo */
-  width: 180px;
-  height: auto;
-}
 
 /* Column 1 (Logo & Contact) */
-.footer-logo-contact {
-  margin-top: -3rem;
-  margin-bottom: 10px;
+.footer-logo-contact .logo{
+  margin-top: -8rem;
+  margin-bottom: -5rem;
+  margin-left: -3rem;
 }
 
 .footer-logo-contact img {
-  margin-bottom: -1rem;
+   margin: 0 auto;
 }
 
 .footer-logo-contact p {
@@ -193,16 +189,33 @@
   }
 
   .footer-logo-contact {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    text-align: center;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0.25rem 0; /* slight vertical breathing room only */
+}
 
-  .footer-logo-contact img {
-    width: 140px;
-    height: auto;
-    margin-bottom: 0.5rem;
-  }
+.footer-logo-contact .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0; /* remove extra top/bottom margin */
+  margin-top: -5rem;
+  margin-bottom: -5rem;
+}
+
+.footer-logo-contact img {
+  display: block;
+  width: 200px;  /* optimal size for mobile */
+  height: auto;
+  margin: 0; /* removes extra spacing */
+  padding: 0; /* ensure no padding adds vertical space */
+}
+
 
   .footer-logo-contact p {
     font-size: 14px;
@@ -266,12 +279,32 @@
   }
 
   .footer-logo-contact {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* centers horizontally */
-    text-align: center;  /* centers text inside the div */
-    margin: 0 auto;      /* optional, ensures proper centering */
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0.25rem 0; /* slight vertical breathing room only */
+}
+
+.footer-logo-contact .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0; /* remove extra top/bottom margin */
+  margin-top: -5rem;
+  margin-bottom: -5rem;
+}
+
+.footer-logo-contact img {
+  display: block;
+  width: 200px;  /* optimal size for mobile */
+  height: auto;
+  margin: 0; /* removes extra spacing */
+  padding: 0; /* ensure no padding adds vertical space */
+}
 
   .footer-logo-contact p {
     text-align: center; /* ensure the <p> text is centered */
@@ -294,6 +327,13 @@
 }
 
 @media (min-width: 641px) and (max-width: 1024px) {
+  .footer {
+  background: radial-gradient(circle at top, rgba(0, 43, 107, 0.3) 0%, #ffffff 70%);
+}
+
+.footer-bg {
+  background: radial-gradient(circle at top, rgba(0, 43, 107, 0.3) 0%, #ffffff 70%);
+}
   /* Footer Grid Layout */
   .footer-grid {
     display: grid;
@@ -439,7 +479,7 @@
 
 /* Column 1 (Logo & Contact) */
 .footer-logo-contact {
-  margin-top: -3rem;
+  margin-top: 0rem;
   margin-bottom: 10px;
 }
 
@@ -532,12 +572,3 @@
 }
 
 
-
- /* Dark mode override */
-@media (prefers-color-scheme: dark) {
-  .footer-logo-contact .logo {
-    content: url('/images/white-logo.png'); /* Dark mode logo */
-    margin-bottom: 1rem;
-    margin-top: 2.5rem;
-  }
-}

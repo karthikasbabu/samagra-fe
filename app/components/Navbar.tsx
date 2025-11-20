@@ -52,9 +52,7 @@ export default function Navbar() {
             <ArrowUpRight className={styles.arrowIcon} />
           </span>
         </Link>
-        <Link href="/login">
-          <button className={styles.loginButton}>Login</button>
-        </Link>
+       
       </div>
 
       {/* Mobile Burger */}
@@ -92,9 +90,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <Link href="/login">
-            <button className={styles.loginButton}>Login</button>
-          </Link>
+          
         </div>
       )}
     </nav>
