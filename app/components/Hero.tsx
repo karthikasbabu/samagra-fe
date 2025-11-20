@@ -12,6 +12,19 @@ export default function Hero() {
   const [loading, setLoading] = useState(true); // Loader state
   const pathname = usePathname();
 
+ useEffect(() => {
+  const alreadyLoaded = sessionStorage.getItem("heroLoaded");
+
+  if (alreadyLoaded) {
+    // Skip showing loader
+    setLoading(false);
+  } else {
+    // First time page load → show loader until video loads
+    sessionStorage.setItem("heroLoaded", "true");
+  }
+}, []);
+
+
   const links = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
@@ -60,25 +73,22 @@ export default function Hero() {
         }`}
       >
         {/* 🎬 Background Video */}
-        <video
+       <video
   autoPlay
   loop
   muted
   playsInline
   preload="metadata"
-  onLoadedData={() => setLoading(false)}
-  onError={() => {
-    console.error("Video failed to load"); 
-    setLoading(false); 
-  }}
+  onCanPlayThrough={() => {
+  const alreadyLoaded = sessionStorage.getItem("heroLoaded");
+  if (!alreadyLoaded) {
+    setLoading(false);
+  }
+}}
   className="absolute top-0 left-0 w-full h-full object-cover z-0"
+  src="/videos/home-video1.mp4"
 >
-  <source
-    src="/videos/home-video1.mp4"
-    type="video/mp4"
-  />
 </video>
-
 
         {/* Navbar */}
         <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">

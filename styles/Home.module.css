@@ -26,6 +26,10 @@
 .nav li {
   list-style: none;
 }
+.nav li a:hover {
+  color: #ff6f61;
+  transition: color 0.3s;
+}
 
 .homeNav {
   display: flex;        /* makes links horizontal */
@@ -1583,33 +1587,11 @@ line-height: 150%; /* 24px */
 }
 
 .logoRow img {
-  width: 90px;
-  height: 120px;
+  width: 150px;
+  height: 190px;
   object-fit: contain;
 }
 
-/* Floating animation for subtle movement */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.logoRow img:nth-child(odd) {
-  animation: float 4s ease-in-out infinite;
-}
-.logoRow img:nth-child(even) {
-  animation: float 4s ease-in-out infinite;
-  animation-delay: 2s;
-}
-
-.nav li a:hover {
-  color: #ff6f61;
-  transition: color 0.3s;
-}
 
 /* Flex container for logo */
 .logoContainer {
@@ -1681,6 +1663,39 @@ line-height: 150%; /* 24px */
   .logoRow img {
     width: 50px;      /* slightly larger logos */
     height: 50px;
+    margin-bottom: 10px; /* spacing between wrapped rows */
+  }
+}
+@media (min-width: 821px) and (max-width: 1340px) {
+  .clientLogos {
+    padding: 40px 15px; /* medium padding */
+  }
+
+  .clientLogos h3 {
+    font-size: 56px;   /* medium heading */
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .clientLogos p {
+    font-size: 25px;   /* medium paragraph */
+    line-height: 1.5;
+  }
+
+  .logosContainer {
+    gap: 18px; /* medium spacing between rows */
+    margin-top: 30px;
+  }
+
+  .logoRow {
+    gap: 15px;        /* spacing between logos */
+    flex-wrap: wrap;  /* allow wrapping */
+    justify-content: center;
+  }
+
+  .logoRow img {
+    width: 110px;      /* slightly larger logos */
+    height: 150px;
     margin-bottom: 10px; /* spacing between wrapped rows */
   }
 }

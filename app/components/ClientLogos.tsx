@@ -161,6 +161,7 @@ const ClientLogos = () => {
   loading="lazy"
 />
   </div>
+  
 </div>
 
     </section>
