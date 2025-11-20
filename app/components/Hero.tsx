@@ -61,16 +61,19 @@ export default function Hero() {
       >
         {/* 🎬 Background Video */}
         <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-         onLoadedMetadata={() => setLoading(false)}
-          className="absolute top-0 left-0 w-full h-full object-cover z-0"
-        >
-          <source src="/videos/home-video1.mp4" type="video/mp4" />
-        </video>
+  autoPlay
+  loop
+  muted
+  playsInline
+  preload="metadata"
+  onLoadedMetadata={() => setLoading(false)}
+  className="absolute top-0 left-0 w-full h-full object-cover z-0"
+>
+  <source
+    src="https://res.cloudinary.com/dzxhdbv9y/video/upload/f_auto,q_auto:eco,vc_auto/v1763616519/home-video1_hytdvk.mp4"
+    type="video/mp4"
+  />
+</video>
 
         {/* Navbar */}
         <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
