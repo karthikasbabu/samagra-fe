@@ -82,6 +82,7 @@ export default function BooksPage() {
                 width={250}
                 height={340}
                 className={styles.bookImage}
+                unoptimized      
               />
               <div className={styles.bookContent}>
                 <h3 className={styles.bookTitle}>{book.title}</h3>
