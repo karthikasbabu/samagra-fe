@@ -25,7 +25,7 @@ export default function BusinessGrowthSection() {
             <h4 className={styles.featureTitle}>Trusted Experts</h4>
             <p className={styles.featureText}>32+ years of Expertise</p>
             <Link href="/contact">
-            <button className={styles.featureButton}>Talk to us</button>
+            <button className={styles.featureButton} aria-label="Talk to us">Talk to us</button>
             </Link>
           </div>
 
@@ -81,7 +81,7 @@ export default function BusinessGrowthSection() {
             </div>
             <h4 className={styles.featureTitle}>Proven Results</h4>
             <p className={styles.featureText}>Leaders in Business Transformation </p>
-            <Link href="/services">
+            <Link href="/services" aria-label="View Services">
             <button className={styles.featureButton}>View Services</button>
             </Link>
           </div>

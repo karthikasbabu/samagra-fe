@@ -197,7 +197,7 @@ export default function BlogPage() {
                   {/* Blog Content */}
                   <div className={styles.blogContent}>
                     <h3 className={styles.blogTitle}>{post.title}</h3>
-                    <Link href={`/blog/${post.slug}`} onClick={() => handleView(post.id)}>
+                    <Link href={`/blog/${post.slug}`}  onClick={() => handleView(post.id)}>
                       <p className={styles.blogDescription}>
                         {post.excerpt || "No description available."}
                       </p>
@@ -237,7 +237,7 @@ export default function BlogPage() {
                       </div>
 
                       <Link href={`/blog/${post.slug}`} onClick={() => handleView(post.id)}>
-                        <button className={styles.readMoreBtn}>Read More</button>
+                        <button  className={styles.readMoreBtn}  >Read More</button>
                       </Link>
                     </div>
                   </div>
