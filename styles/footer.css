@@ -59,7 +59,7 @@
 
 
 /* Column 1 (Logo & Contact) */
-.footer-logo-contact .logo{
+.footer-logo-contact .footer-logo{
   margin-top: -8rem;
   margin-bottom: -5rem;
   margin-left: -3rem;
@@ -288,14 +288,15 @@
   padding: 0.25rem 0; /* slight vertical breathing room only */
 }
 
-.footer-logo-contact .logo {
+.footer-logo-contact .footer-logo {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   margin: 0; /* remove extra top/bottom margin */
-  margin-top: -5rem;
-  margin-bottom: -5rem;
+  margin-top: -6rem;
+  margin-bottom: -6rem;
+   padding: 0;
 }
 
 .footer-logo-contact img {
