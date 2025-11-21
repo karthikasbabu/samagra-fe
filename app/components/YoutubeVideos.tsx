@@ -61,10 +61,10 @@ export default function YoutubeVideos() {
           <h2 className={styles.youtubeTitle}>Our Latest YouTube Videos</h2>
 
           <div className="flex gap-3">
-            <button className={styles.arrowButton} onClick={scrollLeft}>
+            <button className={styles.arrowButton} aria-label="Previous slide" onClick={scrollLeft}>
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <button className={styles.arrowButton} onClick={scrollRight}>
+            <button className={styles.arrowButton} aria-label="Next slide" onClick={scrollRight}>
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>

@@ -76,13 +76,13 @@ export default function SessionCard({ title, description, subdescription, date }
           }}
         >
           <span className="flex-1 text-left transition-colors duration-300 group-hover:text-white">
-            <Link href="/webinar" className="block w-full h-full">
+            <Link href="/webinar" aria-label="Open Webinar Page" className="block w-full h-full">
               Enquiry
             </Link>
           </span>
 
           {/* Circle around arrow */}
-          <Link href="/webinar">
+          <Link href="/webinar" aria-label="Open Webinar Page">
             <div
               className="ml-3 w-8 h-8 rounded-full flex items-center justify-center 
                          bg-[#04016C] transition-colors duration-300 group-hover:bg-white -mr-3"

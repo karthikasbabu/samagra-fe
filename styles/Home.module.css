@@ -1098,13 +1098,16 @@ font-weight: 500;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
-    padding: 0 6px;
+  }
+
+  .businessGrowthSection{
+    padding: 3rem 18px;
   }
 
   /* Left and Right Features */
   .leftFeatureCard,
   .rightFeatureCard {
+    margin: 0;
     position: static;
     width: 100%;
     max-width: 100%; /* <-- allow full width on small screens */
@@ -1165,6 +1168,9 @@ padding-right: 10px;
     align-items: center;
     gap: 2rem;           /* slightly more spacing than mobile */
     padding: 0 24px;     /* padding from screen edges */
+  }
+  .businessGrowthSection{
+    padding: 3rem 18px;
   }
 
   /* Stack left and right features vertically */
