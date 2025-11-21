@@ -94,12 +94,16 @@ export default function Hero() {
         <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
           {/* Logo */}
           <Link href="/" className={`${styles.logoContainer} flex-shrink-0`}>
-            <img
-              src="/images/white-logo.png"
-              alt="Samagra Logo"
-              className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
-              loading="lazy"
-            />
+            <Image
+  src="/images/white-logo.png"
+  alt="Samagra Logo"
+  width={800}
+  height={260}
+  priority
+  className={`${styles.logo}`}
+/>
+
+
           </Link>
 
           {/* Desktop Links */}
