@@ -37,7 +37,7 @@ export default function Hero() {
 
   return (
     <>
-      {/* 🔵 Full-Screen Loader */}
+      {/* 🔵 Full-Screen Loader 
      
 
 
@@ -64,7 +64,7 @@ export default function Hero() {
       }
     `}</style>
   </>
-)}
+)} */}
 
 
       <header
