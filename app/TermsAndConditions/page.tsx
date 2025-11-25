@@ -91,7 +91,7 @@ const TermsAndConditions = () => {
           <h2>7. Contact Us</h2>
           <p>
             If you have any questions about these Terms, please contact us at{" "}
-            <a href="mailto:support@example.com">support@example.com</a>.
+            <a href="mailto:support@example.com" aria-label="Send email to support@example.com">support@example.com</a>.
           </p>
         </section>
       </div>

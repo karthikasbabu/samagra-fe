@@ -12,6 +12,19 @@ export default function Hero() {
   const [loading, setLoading] = useState(true); // Loader state
   const pathname = usePathname();
 
+ useEffect(() => {
+  const alreadyLoaded = sessionStorage.getItem("heroLoaded");
+
+  if (alreadyLoaded) {
+    // Skip showing loader
+    setLoading(false);
+  } else {
+    // First time page load → show loader until video loads
+    sessionStorage.setItem("heroLoaded", "true");
+  }
+}, []);
+
+
   const links = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
@@ -24,7 +37,7 @@ export default function Hero() {
 
   return (
     <>
-      {/* 🔵 Full-Screen Loader */}
+      {/* 🔵 Full-Screen Loader 
      
 
 
@@ -51,7 +64,7 @@ export default function Hero() {
       }
     `}</style>
   </>
-)}
+)} */}
 
 
       <header
@@ -60,36 +73,37 @@ export default function Hero() {
         }`}
       >
         {/* 🎬 Background Video */}
-        <video
+       <video
   autoPlay
   loop
   muted
   playsInline
   preload="metadata"
-  onLoadedData={() => setLoading(false)}
-  onError={() => {
-    console.error("Video failed to load"); 
-    setLoading(false); 
-  }}
+  onCanPlayThrough={() => {
+  const alreadyLoaded = sessionStorage.getItem("heroLoaded");
+  if (!alreadyLoaded) {
+    setLoading(false);
+  }
+}}
   className="absolute top-0 left-0 w-full h-full object-cover z-0"
+  src="/videos/home-video1.mp4"
 >
-  <source
-    src="/videos/home-video1.mp4"
-    type="video/mp4"
-  />
 </video>
-
 
         {/* Navbar */}
         <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative">
           {/* Logo */}
-          <Link href="/" className={`${styles.logoContainer} flex-shrink-0`}>
-            <img
-              src="/images/white-logo.png"
-              alt="Samagra Logo"
-              className={`${styles.logo} block w-[140px] md:w-[160px] lg:w-[180px]`}
-              loading="lazy"
-            />
+          <Link href="/" className={`${styles.logoContainer} flex-shrink-0`} aria-label="Go to Home">
+            <Image
+  src="/images/white-logo.png"
+  alt="Samagra Logo"
+  width={800}
+  height={260}
+  priority
+  className={`${styles.logo}`}
+/>
+
+
           </Link>
 
           {/* Desktop Links */}
@@ -108,7 +122,7 @@ export default function Hero() {
 
           {/* Desktop Buttons */}
           <div className="hidden min-[889.9px]:flex items-center gap-4 lg:gap-3">
-            <Link href="/webinar" className={styles.bookButton}>
+            <Link href="/webinar" aria-label="Open Webinar Page" className={styles.bookButton}>
               <span className={styles.buttonText}>Book Webinar</span>
               <span className={styles.arrowCircle}>
                 <ArrowUpRight className={styles.arrowIcon} />
@@ -137,7 +151,7 @@ export default function Hero() {
                 </Link>
               ))}
 
-              <Link href="/webinar" className={styles.bookButton}>
+              <Link href="/webinar" aria-label="Open Webinar Page" className={styles.bookButton}>
                 <span className={styles.buttonText}>Book Webinar</span>
                 <span className={styles.arrowCircle}>
                   <ArrowUpRight className={styles.arrowIcon} />

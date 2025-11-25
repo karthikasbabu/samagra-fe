@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative`}>
       {/* Logo */}
-      <Link href="/" className={`${styles.logoContainer} flex-shrink-0`}>
+      <Link href="/" aria-label="Go to Home" className={`${styles.logoContainer} flex-shrink-0`}>
   <img
     src="/images/white-logo.png"
     alt="Samagra Logo"
@@ -46,7 +46,7 @@ export default function Navbar() {
 
       {/* Desktop Buttons */}
       <div className="hidden min-[890px]:flex items-center gap-4 lg:gap-3">
-        <Link href="/webinar" className={styles.bookButton}>
+        <Link href="/webinar" aria-label="Open Webinar Page" className={styles.bookButton}>
           <span className={styles.buttonText}>Book Webinar</span>
           <span className={styles.arrowCircle}>
             <ArrowUpRight className={styles.arrowIcon} />
@@ -83,7 +83,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link href="/webinar" className={styles.bookButton}>
+          <Link href="/webinar"  aria-label="Open Webinar Page" className={styles.bookButton}>
             <span className={styles.buttonText}>Book Webinar</span>
             <span className={styles.arrowCircle}>
               <ArrowUpRight className={styles.arrowIcon} />
