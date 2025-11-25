@@ -1,255 +1,404 @@
-.galleryPage {
-  font-family: "Manrope", sans-serif;
-  background-color: #f9fafb;
-  color: #111827;
-}
-
-/* Hero / Pillar Section */
+/* -------------------------
+   HERO (gradient Samagra blue)
+   ------------------------- */
 .heroSection {
   position: relative;
-  height: 75vh;
-  width: 100%;
+  height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  animation: fadeZoomIn 1.5s ease-out forwards;
 }
 
-@keyframes fadeZoomIn {
-  0% {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.overlay {
+/* Background Image */
+.heroImage {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
-  background: rgba(0, 0, 0, 0.4);
-  animation: fadeInOverlay 1.2s ease-in-out forwards;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
-@keyframes fadeInOverlay {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Gradient Overlay */
+.heroSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  /* Your gradient overlay — adjust colors as needed */
+  background: linear-gradient(
+    135deg,
+    rgba(61, 75, 95, 0.75) 0%,
+    rgba(29, 45, 62, 0.6) 50%,
+    rgba(61, 75, 95, 0.75) 100%
+  );
+}
+
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 18px 20px;
 }
 
 .heroTitle {
+  margin: 0;
   font-size: 56px;
   font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #ffff;
-  opacity: 0;
-  animation: slideInDown 1s ease-in-out 0.3s forwards;
+  letter-spacing: -0.6px;
 }
 
 .heroSubtitle {
-  font-size: 1.1rem;
-  font-weight: 400;
-  margin-bottom: 2rem;
-  opacity: 0;
-  animation: slideInUp 1s ease-in-out 0.6s forwards;
+  margin-top: 8px;
+  opacity: 0.95;
+  font-size: 20px;
 }
 
-@keyframes slideInDown {
-  from {
-    transform: translateY(-20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+/* Toggle pillar (Option A) */
+.toggleWrapper {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
 }
 
-@keyframes slideInUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.heroVideo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(60%);
-}
-
-/* Attractive Toggle Pillar */
 .togglePillar {
   position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
-  padding: 5px;
-  width: 280px;
-  margin-top: 2rem;
-  backdrop-filter: blur(10px);
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  width: 340px;
+
+  /* 🔵 Blue background */
+  background: rgba(0, 43, 107, 0.85);
+
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 4px;
+  box-shadow: 0 8px 28px rgba(2, 8, 23, 0.28);
 }
 
+/* Default text style (inactive tab text = white) */
 .toggleOption {
-  flex: 1;
-  display: flex; /* ✅ align icon and text */
-  align-items: center; /* ✅ vertical centering */
-  justify-content: center; /* ✅ horizontal centering */
-  gap: 8px; /* ✅ space between icon and text */
-  padding: 10px 0;
-  font-weight: 600;
-  color: black;
-  position: relative;
+  text-align: center;
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 1);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
   z-index: 2;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease-in-out;
 }
 
-.toggleOption svg {
-  width: 20px;
-  height: 20px;
-}
-
+/* Hover effect */
 .toggleOption:hover {
-  color: #00B0EE;
+  color: #ffffff;
 }
 
+/* ACTIVE text sits on white indicator → make it blue */
+.active {
+  color: #002b6b !important; /* Samagra blue */
+}
+
+/* Sliding indicator */
 .toggleIndicator {
   position: absolute;
   top: 2px;
+  bottom: 2px;
   width: calc(50% - 4px);
-  height: calc(100% - 4px);
-  background: linear-gradient(102deg, #407690 0%, rgb(39, 29, 113) 100%);
-  border-radius: 50px;
+
+  background: white;
+  border-radius: 999px;
   z-index: 1;
-  box-shadow: 0 0 18px rgba(126, 200, 255, 0.7);
-  transition: all 0.3s ease-in-out;
+
+  box-shadow: 0 8px 24px rgba(2, 8, 23, 0.22);
 }
 
 
-.active {
-  color: #fff;
+/* Category row (dropdown) */
+.categoryRow {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 50px;
+  color: #002b6b;
 }
 
-/* Gallery Grid */
-.galleryGrid {
+.categoryLabel {
+  color: #002b6b;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.categorySelect {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  min-width: 180px;
+  font-weight: 600;
+  color: #002b6b;
+}
+
+/* GRID SECTION */
+.gridSection {
+  max-width: 100%;      /* ✔ full width */
+  margin: 20px auto;     /* ✔ less outside space */
+  padding: 10px 10px 60px;  /* ✔ reduce left/right padding */
+}
+
+
+/* grid */
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.8rem;
-  padding: 3rem 2rem;
-  background-color: #f9fafb;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 16px;
 }
 
-.galleryItem {
-  position: relative;
-  cursor: pointer;
-  overflow: hidden;
+/* card */
+.card {
+  height: 350px;        /* all equal height */
   border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+
 }
 
-.galleryItem:hover {
-  transform: scale(1.03);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-}
 
+/* Make image large, no crop */
 .media {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
+  object-fit: cover;     /* yes, this prevents white space */
+  display: block;
+  background-color: #fff;
 }
 
-.galleryItem:hover .media {
-  transform: scale(1.08);
+/* -------------------------
+   VIDEO PLAY OVERLAY
+-------------------------- */
+
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
-/* Lightbox */
-.lightbox {
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.3s ease;
+  z-index: 10;
+}
+
+/* triangle inside circle */
+.playButton::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 20px solid #002b6b; /* Samagra blue */
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  margin-left: 6px;
+}
+
+/* Hover effect */
+.videoWrapper:hover .playButton {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* When video plays → hide button */
+.videoWrapper.playing .playButton {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+
+/* meta */
+.cardMeta {
+  padding: 12px;
+}
+
+.cardTitle {
+  font-weight: 700;
+  color: #0b2d6b;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.cardCats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.catChip {
+  font-size: 0.82rem;
+  color: #0b3c8c;
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+
+/* skeleton */
+.skeletonCard {
+  border-radius: 12px;
+  overflow: hidden;
+ 
+  box-shadow: 0 8px 24px rgba(9,18,56,0.04);
+}
+
+.skelMedia {
+  height: 180px;
+ 
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skelText {
+  height: 48px;
+  margin: 12px;
+  background: #f4f8ff;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* empty state */
+.emptyState {
+  text-align: center;
+  padding: 48px;
+  color: #475569;
+}
+
+.emptyHint {
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* lightbox */
+.lightboxBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(2,8,23,0.7);
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 100;
-  cursor: pointer;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.lightboxInner {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 90%;
+  max-height: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .lightboxMedia {
-  max-width: 95%;
-  max-height: 85%;
-  border-radius: 12px;
+  width: 100%;
+  max-height: 70vh;
   object-fit: contain;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
 }
 
-/* RESPONSIVE DESIGN */
-@media (max-width: 1024px) {
-  .heroTitle {
-    font-size: 44px;
-  }
+.closeBtn {
+  align-self: flex-end;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0b2d6b;
+  color: white;
+  cursor: pointer;
 }
 
-@media (max-width: 768px) {
-  .heroSection {
-    height: 60vh;
+/* responsive */
+@media (max-width: 900px) {
+  .heroSection { height: 260px; }
+  .heroTitle { font-size: 2rem; }
+  .card {
+    height: auto;            /* let card adjust to media */
   }
-  .heroTitle {
-    font-size: 36px;
-  }
-  .togglePillar {
-    width: 250px;
-  }
-  .galleryGrid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.2rem;
-    padding: 2rem 1rem;
-  }
-}
 
-@media (max-width: 480px) {
-  .heroSection {
-    height: 55vh;
-  }
-  .heroTitle {
-    font-size: 28px;
-  }
-  .togglePillar {
-    width: 230px;
-    padding: 4px;
-  }
-  .toggleOption {
-    font-size: 0.9rem;
-  }
-  .galleryGrid {
-    grid-template-columns: 1fr;
-    padding: 1.5rem 1rem;
-  }
   .media {
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: auto;            /* no crop */
+    aspect-ratio: auto;      /* fix distortion */
+    object-fit: contain;     /* show full image */
+    background: #000;        /* prevents white background on videos */
   }
+}
+
+@media (max-width: 520px) {
+  .heroSection { height: 220px; }
+  .togglePillar { width: 280px; }
+  .grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* -------------------------
+   BEAUTIFUL ANIMATIONS
+-------------------------- */
+
+/* Fade and slide in */
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardFadeUp 0.6s ease-out forwards;
+}
+
+/* Stagger effect (each card slightly delayed) */
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+
+/* Keyframes for fade+slide */
+@keyframes cardFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover elevation effect */
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  transition: 0.3s ease;
+  box-shadow: 0px 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Image smooth zoom */
+.card:hover .media {
+  transform: scale(1.05);
+  transition: 0.5s ease;
+}
+.media {
+  transition: 0.5s ease;
 }

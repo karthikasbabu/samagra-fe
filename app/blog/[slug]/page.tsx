@@ -26,13 +26,7 @@ interface Blog {
   views?: number;
   likes?: number;
   publishedAt?: string;
-   author?: {
-    data?: {
-      attributes?: {
-        username?: string;
-      };
-    };
-  };
+  author?: string;
   readingTime: number;
 }
 
@@ -268,7 +262,7 @@ const [toast, setToast] = useState("");
             : "—"}{" "}
           | By{" "}
         <strong>
-  {blog.author?.data?.attributes?.username ?? "Unknown"}
+  {blog.author ?? "Unknown"}
 </strong>
 {" "}
           • {readingTime} min read
