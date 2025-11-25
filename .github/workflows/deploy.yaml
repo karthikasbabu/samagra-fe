@@ -41,8 +41,6 @@ jobs:
   deploy-beta:
     name: Build & Deploy (Beta)
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop'
-    needs: sonar
 
     steps:
       - name: SSH and deploy to Beta
