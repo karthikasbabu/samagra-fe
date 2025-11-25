@@ -5,16 +5,12 @@ on:
     branches:
       - develop
       - main
-  pull_request:
-    branches:
-      - develop 
 
 jobs:
   sonar:
     name: SonarCloud Scan
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop' || github.event_name == 'pull_request'
-
+    if: github.ref == 'refs/heads/develop'   # ONLY develop
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -29,9 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # - name: Run tests with coverage
-      #   run: npm run test -- --coverage
-
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2
         env:
@@ -41,7 +34,8 @@ jobs:
   deploy-beta:
     name: Build & Deploy (Beta)
     runs-on: ubuntu-latest
-
+    if: github.ref == 'refs/heads/develop'
+    needs: sonar
     steps:
       - name: SSH and deploy to Beta
         uses: appleboy/ssh-action@v0.1.6
@@ -69,9 +63,7 @@ jobs:
   deploy-prod:
     name: Build & Deploy (Production)
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    needs: sonar 
-
+    if: github.ref == 'refs/heads/main'     # THIS FIXES THE PROBLEM
     steps:
       - name: SSH and deploy to Production
         uses: appleboy/ssh-action@v0.1.6
