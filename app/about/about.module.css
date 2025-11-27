@@ -43,7 +43,8 @@
   align-items: center;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: 3rem 1rem;
+  font-family: "Manrope", sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -77,6 +78,7 @@
   max-width: 1120px;               /* same width as whoWeAre & teamSection */
   margin: 0 auto;
   text-align: left;
+  font-family: "Manrope", sans-serif;
 }
 
 .madhuSection ul {
@@ -89,6 +91,98 @@
 
 .madhuSection li {
   margin-bottom: 0.8rem;
+}
+
+/* CORE VALUES */
+.coreValuesSection {
+  padding: 1.5rem 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  margin-top: 4rem;
+  font-family: "Manrope", sans-serif;
+}
+
+.valuesGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.valueCard {
+  background: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.valueTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #002b6b;
+  margin-bottom: 0.75rem;
+}
+
+.valueText {
+  color: #546171;
+  line-height: 1.7;
+}
+
+/* DIRECTORS */
+.directorsSection {
+  padding: 1.5rem 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  margin-top: 4rem;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+  background-color: #899dbd;
+}
+
+.directorsGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.directorCard {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.directorCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.directorImage {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.directorName {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  color: #002b6b;
+}
+
+.directorRole {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  color: #6b7280;
 }
 
 /* Mission & Vision */

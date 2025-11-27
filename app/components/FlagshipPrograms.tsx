@@ -1,74 +1,185 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import styles from '../../styles/Home.module.css';
-import { ArrowUpRight } from "lucide-react"
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "../../styles/Home.module.css";
+import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+
+// VALID for Framer Motion v10+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 }
+};
+
 
 const FlagshipPrograms = () => {
   return (
     <section className={styles.flagshipPrograms}>
-      <h2 className={styles.flagshipHeading}>Our Flagship Programs</h2>
-      <p className={styles.flagshipDescription}>Join the session for your company and boosts your business 10x!</p>
+      
+      {/* Heading Animation */}
+      <motion.h2
+        className={styles.flagshipHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        transition={{ delay: 0.1 }}
+      >
+        Our Flagship Programs
+      </motion.h2>
+
+      {/* Description Animation */}
+      <motion.p
+        className={styles.flagshipDescription}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        transition={{ delay: 0.2 }}
+      >
+        Join the session for your company and boosts your business 10x!
+      </motion.p>
 
       <div className={styles.programsContainer}>
-         <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>SPACE Community</h3>
-    <Image src="/images/space-img.jpg" className={styles.programImage} alt="SPACE Community" width={400} height={250} />
-    <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
-    <Link href="/services/space-community" aria-label="Learn more about SPACE Community">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
 
-    <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>ELH (Entrepreneurial Learning Hub)</h3>
-    <Image src="/images/elh-img.jpg" className={styles.programImage} alt="ELH" width={400} height={250} />
-    <p>The Ultimate Learning Community for All Entrepreneurs.</p>
-    <Link href="/services/samagra-elh" aria-label="Learn more about ELH">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
+        {/* CARD 1 */}
+        <motion.div
+          className={styles.programCard}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          transition={{ delay: 0.3 }}
+          whileHover={{ scale: 1.03 }}
+        >
+          <h3 className={styles.programTitle}>SPACE Community</h3>
+          <Image
+            src="/images/space-img.jpg"
+            className={styles.programImage}
+            alt="SPACE Community"
+            width={400}
+            height={250}
+          />
+          <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
+          <Link href="/services/space-community">
+            <span className={styles.btn}>
+              Learn More
+              <div className={styles.arrowCircle}>
+                <ArrowUpRight className={styles.arrowIcon} />
+              </div>
+            </span>
+          </Link>
+        </motion.div>
 
-  <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>Business 360</h3>
-    <Image src="/images/flagship1.jpg" className={styles.programImage} alt="Business 360" width={400} height={250} />
-    <p>A Mini MBA Program for Entrepreneurs.</p>
-    <Link href="/services/business-360" aria-label="Learn more about Business 360">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
+        {/* CARD 2 */}
+        <motion.div
+          className={styles.programCard}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          transition={{ delay: 0.45 }}
+          whileHover={{ scale: 1.03 }}
+        >
+          <h3 className={styles.programTitle}>ELH (Entrepreneurial Learning Hub)</h3>
+          <Image
+            src="/images/elh-img.jpg"
+            className={styles.programImage}
+            alt="ELH"
+            width={400}
+            height={250}
+          />
+          <p>The Ultimate Learning Community for All Entrepreneurs.</p>
+          <Link href="/services/samagra-elh">
+            <span className={styles.btn}>
+              Learn More
+              <div className={styles.arrowCircle}>
+                <ArrowUpRight className={styles.arrowIcon} />
+              </div>
+            </span>
+          </Link>
+        </motion.div>
 
-  <div className={styles.programCard}>
-    <h3 className={styles.programTitle}>Dedicated Business consultation</h3>
-    <Image src="/images/flagship4.jpg" className={styles.programImage} alt="Dedicated Business consultation" width={400} height={250} />
-    <p>Customized Strategies for Next Level Business Growth.</p>
-    <Link href="/services/coaching-consulting" aria-label="Learn more about Dedicated Business consultation">
-      <span className={styles.btn}>Learn More  <div className={styles.arrowCircle}>
-      <ArrowUpRight className={styles.arrowIcon} />
-    </div></span>
-    </Link>
-  </div>
-</div>
+        {/* CARD 3 */}
+        <motion.div
+          className={styles.programCard}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          transition={{ delay: 0.6 }}
+          whileHover={{ scale: 1.03 }}
+        >
+          <h3 className={styles.programTitle}>Business 360</h3>
+          <Image
+            src="/images/flagship1.jpg"
+            className={styles.programImage}
+            alt="Business 360"
+            width={400}
+            height={250}
+          />
+          <p>A Mini MBA Program for Entrepreneurs.</p>
+          <Link href="/services/business-360">
+            <span className={styles.btn}>
+              Learn More
+              <div className={styles.arrowCircle}>
+                <ArrowUpRight className={styles.arrowIcon} />
+              </div>
+            </span>
+          </Link>
+        </motion.div>
 
+        {/* CARD 4 */}
+        <motion.div
+          className={styles.programCard}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          transition={{ delay: 0.75 }}
+          whileHover={{ scale: 1.03 }}
+        >
+          <h3 className={styles.programTitle}>Dedicated Business consultation</h3>
+          <Image
+            src="/images/flagship4.jpg"
+            className={styles.programImage}
+            alt="Dedicated Business consultation"
+            width={400}
+            height={250}
+          />
+          <p>Customized Strategies for Next Level Business Growth.</p>
+          <Link href="/services/coaching-consulting">
+            <span className={styles.btn}>
+              Learn More
+              <div className={styles.arrowCircle}>
+                <ArrowUpRight className={styles.arrowIcon} />
+              </div>
+            </span>
+          </Link>
+        </motion.div>
 
-     <div className={styles.viewAllContainer}>
-  <Link href="/services" aria-label="View All Services">
-    <span className={styles.viewAll}>
-      View All Services
-      <div className={styles.viewAllArrowCircle}>
-        <ArrowUpRight className={styles.viewAllArrowIcon} />
       </div>
-    </span>
-  </Link>
-</div>
 
-
+      {/* VIEW ALL BUTTON ANIMATION */}
+      <motion.div
+        className={styles.viewAllContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        transition={{ delay: 0.9 }}
+      >
+        <Link href="/services">
+          <span className={styles.viewAll}>
+            View All Services
+            <div className={styles.viewAllArrowCircle}>
+              <ArrowUpRight className={styles.viewAllArrowIcon} />
+            </div>
+          </span>
+        </Link>
+      </motion.div>
 
     </section>
   );

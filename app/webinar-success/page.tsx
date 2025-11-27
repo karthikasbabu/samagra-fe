@@ -93,7 +93,7 @@ function WebinarSuccessContent() {
       {status === "success" && (
         <div>
           <h1 className="text-3xl font-bold mb-3" style={{ color: "#2a0c7b" }}>
-            🎉 You're Successfully Registered!
+            🎉 You&apos;re Successfully Registered!
           </h1>
           <p className="text-lg text-gray-800">Your payment is confirmed.</p>
           <p className="text-lg text-gray-800">

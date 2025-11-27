@@ -4,6 +4,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+
+.heroLoader {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999 !important;
+}
+
+
+@keyframes pulse {
+  from {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+
 /* Logo */
 .logo {
   width: 202px;
@@ -51,6 +76,16 @@
   color: #00B0EE !important;
   position: relative;
 }
+.mobileMenuLink {
+  color: white;
+  transition: color 0.2s ease-in-out;
+}
+
+.mobileMenuLink:hover {
+  color: #00b0ee !important;
+  cursor: pointer;
+}
+
 
 /* Book Webinar button */
 .bookButton {
@@ -161,26 +196,47 @@
   margin-bottom: 1.5rem;      /* mb-6 */
   gap: 8px;                   /* space between icon and text */
 }
+/* Smooth fade-in + slide-up animation */
+.badgeTextAnimated {
+  display: inline-flex;
+}
+
+.char {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: badgeCharFade 0.4s ease-out forwards;
+}
+
+@keyframes badgeCharFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 
 /* Hero Heading */
 .heroHeading {
-  color: #ffff;
+  color: #fff;
   text-align: center;
   font-family: 'Poppins', sans-serif;
   font-size: 72px;
   font-style: normal;
   font-weight: 500;
-  line-height: 120%; /* 86.4px */
+  line-height: 1.2;
   margin-top: 40px;
-  margin-bottom: 1.5rem; /* matches mb-6 */
-   transform: translateX(-50px) scaleX(0.9) skewX(-10deg);
- animation: heroBounce 0.8s forwards; /* keeps the final state */
- 
+  margin-bottom: 1.5rem;
+  word-break: break-word; /* prevents weird wrapping */
 }
 /* Hero Subtext */
 .heroSubtext {
   font-family: 'Manrope', sans-serif;
-  font-size: 16px;            /* corresponds to text-lg */
+  font-size: 20px;            /* corresponds to text-lg */
   color: #fff; /* text-white/90 */
   text-align: center;
   font-weight: 400;
@@ -189,13 +245,13 @@
   margin-top: 40px;
 }
 
-/* Hero Heading Animation with Bounce */
+/* Hero Heading Animation with Bounce
 .heroHeading span {
   display: block;
   opacity: 0;
   transform: translateX(-50px) scaleX(0.9) skewX(-10deg);
- animation: heroBounce 0.8s forwards; /* keeps the final state */
- line-height: 0.3; /* ensure spans themselves are close */
+ animation: heroBounce 0.8s forwards; 
+ line-height: 0.3; 
 
 }
 
@@ -203,7 +259,7 @@
 .heroHeading span:nth-child(2) { animation-delay: 0.4s; }
 .heroHeading span:nth-child(3) { animation-delay: 0.6s; }
 
-/* Keyframes for bounce effect */
+
 @keyframes heroBounce {
   0% {
     opacity: 0;
@@ -211,16 +267,16 @@
   }
   60% {
     opacity: 1;
-    transform: translateX(10px) scaleX(1.05) skewX(2deg); /* overshoot */
+    transform: translateX(10px) scaleX(1.05) skewX(2deg); 
   }
   80% {
-    transform: translateX(-5px) scaleX(0.98) skewX(-1deg); /* slight bounce back */
+    transform: translateX(-5px) scaleX(0.98) skewX(-1deg); 
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scaleX(1) skewX(0); /* final position */
+    transform: translateX(0) scaleX(1) skewX(0);
   }
-}
+} */
 
 /* Subtext Animation */
 .heroSubtext {
@@ -298,25 +354,28 @@
 
   /* Hero Section */
   .heroBadge {
-    font-size: 13px;
-    padding: 6px 16px;
-    margin-bottom: 1rem;
-    width: fit-content;
+    width: auto;               /* let it resize naturally */
+    font-size: 13px;           /* smaller text */
+    padding: 6px 14px;         /* smaller padding */
+    gap: 6px;                  /* reduce spacing between icon and text */
+  }
+
+  .badgeTextAnimated {
+    display: inline-flex;
+    flex-wrap: wrap;           /* allow text to wrap on mobile */
+    line-height: 1.3;          /* fix overlapping */
+  }
+
+  .char {
+    animation-duration: 0.9s !important;  /* slightly slower on mobile */
   }
  .heroHeading {
-    font-size: 36px !important;
+    font-size: 30px !important;
     margin-top: 1rem !important; 
   }
 
-  .heroHeading span {
-    display: block !important;
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    line-height: 0.5 !important;
-  }
   .heroSubtext {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 20px;
     padding-bottom: 20px;
     margin-top: 20px;
@@ -380,20 +439,13 @@
     width: fit-content;
   }
  .heroHeading {
-    font-size: 1.6rem !important;
+    font-size: 46px;
     margin-top: 1rem !important; 
   }
 
-  .heroHeading span {
-    display: block !important;
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    line-height: 0.5 !important;
-  }
   .heroSubtext {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+
     padding-bottom: 20px;
     margin-top: 20px;
   }
@@ -1523,6 +1575,35 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
 .viewAll:hover .viewAllArrowIcon {
   color: #5753C4;
 }
+.programCard {
+  transition: all 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.programCard:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.programImage {
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.arrowCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
  @media (max-width:500px){
   .flagshipHeading{
     font-size: 36px;
@@ -1564,18 +1645,32 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   width: 100%;
   max-width: 1400px;
   margin: 40px auto 0;
-  overflow: hidden;
+  
   padding-top: 30px;   /* ← IMPORTANT */
   padding-bottom: 30px;
+  overflow: visible !important;
 }
 
-/* Inner Scroll Area */
+/* outer wrapper that contains buttons and slider */
+.sliderOuter {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  overflow: visible; /* allow buttons to overflow */
+}
+
+/* scrollable area */
 .slider {
-  overflow-x: auto !important;   /* ← RESTORE SCROLL */
+  overflow-x: auto !important;
   overflow-y: visible !important;
   scroll-behavior: smooth;
   white-space: nowrap;
-  padding: 30px;
+  padding: 30px 20px;
+  display: block;
+  min-height: 180px; /* prevents collapse while images load */
 }
 
 .slider::-webkit-scrollbar {
@@ -1587,7 +1682,9 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   display: flex;
   gap: 30px;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+
   
 }
 
@@ -1609,6 +1706,8 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   justify-content: center;
   box-shadow: 0 6px 14px rgba(0,0,0,0.1);
   transition: 0.25s ease;
+  will-change: transform, opacity;
+  transform: translateZ(0);
 }
 
 .logoCard:hover {
@@ -1637,6 +1736,7 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   cursor: pointer;
   z-index: 9999 !important; /* ← FIX */
+  
 }
 
 
@@ -1656,7 +1756,7 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   width: 100px;
   height: 100%;
   z-index: 15;
-  pointer-events: none;
+  pointer-events: none !important;
 }
 
 .fadeLeft {
@@ -2480,6 +2580,11 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   font-weight: 400;
   line-height: 120%;
   margin-bottom: 48px;
+}
+
+.faqItem:hover {
+  border-color: rgba(0, 176, 238, 0.6); /* glow color */
+  box-shadow: 0 0 12px rgba(0, 176, 238, 0.25); /* soft glow */
 }
 
 .faqGrid {

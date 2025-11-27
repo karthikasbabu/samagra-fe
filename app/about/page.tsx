@@ -72,6 +72,46 @@ export default function AboutPage() {
           </motion.div>
         </section>
 
+        {/* DIRECTORS SECTION */}
+<section className={styles.directorsSection}>
+  <motion.h2
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+    className={styles.sectionTitle}
+  >
+    Meet Our Directors
+  </motion.h2>
+
+  <div className={styles.directorsGrid}>
+    {[
+      { name: "Madhu Bhaskaran", role: "Managing Director", img: "/images/director-image.jpg" },
+      { name: "Sherly Madhu", role: "Associate Director", img: "/images/director-image.jpg" }
+    ].map((person, i) => (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: i * 0.15 }}
+        whileHover={{ scale: 1.05 }}
+        viewport={{ once: true, amount: 0.3 }}
+        className={styles.directorCard}
+      >
+        <Image
+          src={person.img}
+          alt={person.name}
+          width={300}
+          height={300}
+          className={styles.directorImage}
+        />
+        <h3 className={styles.directorName}>{person.name}</h3>
+        <p className={styles.directorRole}>{person.role}</p>
+      </motion.div>
+    ))}
+  </div>
+</section>
+
      {/* 🌟 New Section - Madhu Bhaskaran */}
 <section className={styles.madhuSection}>
   <motion.h2
@@ -168,6 +208,43 @@ export default function AboutPage() {
     </p>
   </motion.div>
 </section>
+
+{/* CORE VALUES SECTION */}
+<section className={styles.coreValuesSection}>
+  <motion.h2
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+    className={styles.sectionTitle}
+  >
+    Our Core Values
+  </motion.h2>
+
+  <div className={styles.valuesGrid}>
+    {[
+      { title: "Integrity", text: "We uphold honesty, transparency, and ethical practices in everything we do." },
+      { title: "Innovation", text: "We embrace new ideas, technology, and creativity to drive meaningful change." },
+      { title: "Empathy", text: "We understand people deeply, ensuring our solutions are human-centric." },
+      { title: "Excellence", text: "We strive for the highest standards in our work, delivery, and support." },
+      { title: "Growth Mindset", text: "We believe progress comes from continuous learning and improvement." },
+      { title: "Inclusivity", text: "We ensure opportunities are accessible to every learner and entrepreneur." }
+    ].map((value, i) => (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: i * 0.1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        className={styles.valueCard}
+      >
+        <h3 className={styles.valueTitle}>{value.title}</h3>
+        <p className={styles.valueText}>{value.text}</p>
+      </motion.div>
+    ))}
+  </div>
+</section>
+
 
 
         {/* Mission & Vision */}
