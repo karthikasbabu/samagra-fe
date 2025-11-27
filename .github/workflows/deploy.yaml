@@ -1,6 +1,9 @@
 name: Auto Deploy Frontend (Beta & Prod)
 
 on:
+  pull_request:   # Run Sonar scan on ALL PRs
+    branches:
+      - "*"
   push:
     branches:
       - develop
@@ -9,8 +12,7 @@ on:
 jobs:
   sonar:
     name: SonarCloud Scan
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop'   # ONLY develop
+    runs-on: ubuntu-latest 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -27,9 +29,10 @@ jobs:
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2
+        with:
+          projectBaseDir: .
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy-beta:
     name: Build & Deploy (Beta)
@@ -63,7 +66,7 @@ jobs:
   deploy-prod:
     name: Build & Deploy (Production)
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'     # THIS FIXES THE PROBLEM
+    if: github.ref == 'refs/heads/main'     
     steps:
       - name: SSH and deploy to Production
         uses: appleboy/ssh-action@v0.1.6
