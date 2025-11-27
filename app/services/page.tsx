@@ -8,6 +8,8 @@ import styles from "./service.module.css";
 import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
+import { Handshake, Layers, Headphones } from "lucide-react";
+
 
 export default function ServicesPage() {
   const services = [
@@ -68,22 +70,22 @@ export default function ServicesPage() {
   ];
 
   const features = [
-    {
-      title: "Ethical Business",
-      desc: "We blend pedagogy and technology to deliver next-generation learning experiences.",
-      img: "/images/feature-innovation.svg",
-    },
-    {
-      title: "Implementation Oriented",
-      desc: "Our analytics tools empower educators to make informed, outcome-oriented decisions.",
-      img: "/images/feature-data.svg",
-    },
-    {
-      title: "Personalized Support",
-      desc: "Our team provides continuous guidance from planning to post-launch optimization.",
-      img: "/images/feature-support.svg",
-    },
-  ];
+  {
+    title: "Ethical Business",
+    desc: "We blend pedagogy and technology to deliver next-generation learning experiences.",
+    icon: <Handshake size={60} strokeWidth={1.5} />,
+  },
+  {
+    title: "Implementation Oriented",
+    desc: "Our analytics tools empower educators to make informed, outcome-oriented decisions.",
+    icon: <Layers size={60} strokeWidth={1.5} />, 
+  },
+  {
+    title: "Personalized Support",
+    desc: "Our team provides continuous guidance from planning to post-launch optimization.",
+    icon: <Headphones size={60} strokeWidth={1.5} />,
+  },
+];
 
   return (
     <>
@@ -157,29 +159,27 @@ export default function ServicesPage() {
 
         {/* Why Choose Us */}
         <section className={styles.featuresSection}>
-          <h2 className={styles.sectionTitle}>Why Choose Us</h2>
-          <div className={styles.featuresGrid}>
-            {features.map((feature, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className={styles.featureCard}
-              >
-                <Image
-                  src={feature.img}
-                  alt={feature.title}
-                  width={80}
-                  height={80}
-                  className={styles.featureIcon}
-                />
-                <h4 className={styles.featureTitle}>{feature.title}</h4>
-                <p className={styles.featureText}>{feature.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+  <h2 className={styles.sectionTitle}>Why Choose Us</h2>
+
+  <div className={styles.featuresGrid}>
+    {features.map((feature, i) => (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: i * 0.1 }}
+        className={styles.featureCard}
+      >
+        <div className={styles.iconWrapper}>{feature.icon}</div>
+
+        <h4 className={styles.featureTitle}>{feature.title}</h4>
+        <p className={styles.featureText}>{feature.desc}</p>
+      </motion.div>
+    ))}
+  </div>
+</section>
+
+
       </main>
       <WhatsAppButton />
       <ChatbotPage />

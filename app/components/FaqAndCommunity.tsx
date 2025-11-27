@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import styles from '../../styles/Home.module.css';
+import { motion, AnimatePresence } from "framer-motion";
+
 
 export default function FaqAndCommunity() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -46,7 +48,17 @@ the learning to their business.`},
     <div className={styles.faqWrapper}>
       {/* FAQ Section */}
       <section className={styles.faqSection}>
-        <h2 className={styles.faqTitle}>Frequently asked Questions</h2>
+        
+        {/* Title animation */}
+        <motion.h2
+          className={styles.faqTitle}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-20%" }}
+          transition={{ duration: 0.6 }}
+        >
+          Frequently asked Questions
+        </motion.h2>
 
         <div className={styles.faqGrid}>
           {Array.from({ length: 2 }).map((_, col) => (
@@ -57,15 +69,29 @@ the learning to their business.`},
                   const realIndex = faqs.findIndex(
                     (_, idx) => idx % 2 === col && Math.floor(idx / 2) === i
                   );
+
                   const isOpen = openIndex === realIndex;
 
                   return (
-                    <div
+                    <motion.div
                       key={realIndex}
                       onClick={() =>
                         setOpenIndex(isOpen ? null : realIndex)
                       }
-                      className={`${styles.faqItem} ${isOpen ? styles.faqOpen : ""}`}
+                      className={`${styles.faqItem} ${
+                        isOpen ? styles.faqOpen : ""
+                      }`}
+                      
+                      // Fade-up animation per item
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-15%" }}
+                      transition={{
+                        duration: 0.6,
+                        delay: realIndex * 0.1,
+                      }}
+
+                      whileHover={{ scale: 1.02 }}
                     >
                       <span className={styles.faqNumber}>
                         {String(realIndex + 1).padStart(2, "0")}
@@ -74,20 +100,34 @@ the learning to their business.`},
                       <div className={styles.faqContent}>
                         <div className={styles.faqHeader}>
                           <h3 className={styles.faqQuestion}>{faq.q}</h3>
-                          <span
-                            className={`${styles.faqToggle} ${
-                              isOpen ? styles.open : styles.closed
-                            }`}
+
+                          {/* Toggle animation */}
+                          <motion.span
+                            className={styles.faqToggle}
+                            animate={{ rotate: isOpen ? 45 : 0 }}
+                            transition={{ duration: 0.3 }}
                           >
-                            {isOpen ? "×" : "+"}
-                          </span>
+                            +
+                          </motion.span>
                         </div>
 
-                        {isOpen && faq.a && (
-                          <p className={styles.faqAnswer}>{faq.a}</p>
-                        )}
+                        {/* Animated Answer */}
+                        <AnimatePresence mode="wait">
+                          {isOpen && (
+                            <motion.p
+                              key="answer"
+                              className={styles.faqAnswer}
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.4 }}
+                            >
+                              {faq.a}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
             </div>

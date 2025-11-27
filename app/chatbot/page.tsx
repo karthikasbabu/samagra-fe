@@ -3,12 +3,18 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, User, MessageCircle, X } from "lucide-react";
-import { Facebook, Instagram, Linkedin, Twitter, Youtube, Globe } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+
+type ChatMessage = {
+  sender: "user" | "bot";
+  text: string;
+};
+
 
 export default function ChatbotPage() {
   const [isOpen, setIsOpen] = useState(false);
   const [chatStage, setChatStage] = useState<"welcome" | "form" | "chat">("welcome");
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState({ name: "", email: "", phone: "", company: "" });
@@ -63,7 +69,7 @@ useEffect(() => {
   const handleSend = async () => {
     if (!input.trim()) return;
 
-    const userMessage = { sender: "user", text: input };
+    const userMessage: ChatMessage = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setLoading(true);
@@ -99,17 +105,19 @@ useEffect(() => {
         data = { output: text };
       }
 
-      const botMessage = {
-        sender: "bot",
-        text:
-          data.output ||
-          data.reply ||
-          data.message ||
-          "Sorry, I didn’t understand that.",
-      };
+      const botMessage: ChatMessage = {
+  sender: "bot",
+  text:
+    (data.output ||
+    data.reply ||
+    data.message ||
+    "Sorry, I didn't understand that.") as string,
+};
+
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (err) {
+      console.error("Chat error:", err);
       setMessages((prev) => [
         ...prev,
         { sender: "bot", text: "⚠️ Connection error. Please try again." },

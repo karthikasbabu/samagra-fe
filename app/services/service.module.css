@@ -267,3 +267,35 @@
   line-height: 1.7;
   font-size: 0.95rem;
 }
+
+.featureCard {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center everything horizontally */
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f6ff;
+  border-radius: 50%;
+  margin-bottom: 0.5rem; /* Add spacing above title */
+}
+
+.iconWrapper svg {
+  width: 40px;    /* Adjust icon size */
+  height: 40px;
+  stroke: #0b2c5f; /* Dark blue color matching your theme */
+}
+
+
