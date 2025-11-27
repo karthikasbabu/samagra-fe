@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef, useCallback  } from "react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./gallery.module.css";
+import Image from "next/image";
+
 
 type MediaItem = {
   id: string;
@@ -16,6 +18,25 @@ type MediaItem = {
   categoryId: number | null;
   categoryName: string;
 };
+
+type StrapiGalleryEntry = {
+  id: number;
+  type?: string;
+  media?: {
+    url: string;
+    formats?: {
+      large?: { url: string };
+      medium?: { url: string };
+      small?: { url: string };
+      thumbnail?: { url: string };
+    };
+  };
+  category?: {
+    id: number;
+    name: string;
+  };
+};
+
 
 export default function GalleryPage() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -32,13 +53,12 @@ export default function GalleryPage() {
 
   const HERO_IMAGE_PATH = "/images/about.jpg";
 
-  const normalize = (url: string | null | undefined) => {
-    if (!url) return "";
-    if (url.startsWith("http")) return url;
-    return `${API_URL}${url}`;
-  };
+  const normalize = useCallback((url: string | null | undefined) => {
+  if (!url) return "";
+  if (url.startsWith("http")) return url;
+  return `${API_URL}${url}`;
+}, [API_URL]);
 
- 
 
 
   // ✔ FETCH STRAPI v5 GALLERY
@@ -51,7 +71,7 @@ export default function GalleryPage() {
 
         const out: MediaItem[] = [];
 
-        json.data?.forEach((entry: any) => {
+        json.data?.forEach((entry: StrapiGalleryEntry) => {
           const type = entry.type === "video" ? "video" : "picture";
 
           const media = entry.media;
@@ -91,7 +111,7 @@ export default function GalleryPage() {
     };
 
     load();
-  }, [API_URL]);
+  }, [API_URL, normalize]);
 
   // ✔ unique categories
   const categories = useMemo(() => {
@@ -139,7 +159,15 @@ export default function GalleryPage() {
       <main className={styles.pageWrap}>
         {/* HERO */}
         <section className={styles.heroSection}>
-          <img src={HERO_IMAGE_PATH} className={styles.heroImage} />
+          <Image
+  src={HERO_IMAGE_PATH}
+  alt="Gallery Hero"
+  className={styles.heroImage}
+  width={1920}
+  height={1080}
+  priority
+/>
+
 
           <div className={styles.heroOverlay} />
           <div className={styles.heroContent}>
@@ -201,53 +229,35 @@ export default function GalleryPage() {
             <p>No items found</p>
           ) : (
             <div className={styles.grid}>
-              {filtered.map((it) => (
-                <div key={it.id} className={styles.card} onClick={() => setSelectedMedia(it)}>
-                  {it.type === "picture" ? (
-                    <img src={it.src} className={styles.media} loading="lazy" />
-                  ) : (
-                  <div className={styles.videoWrapper}>
-{filtered.map((it, index) => (
-  <div key={it.id} className={styles.card}>
-    {it.type === "video" ? (
-      <video
+              {filtered.map((it, index) => (
+  <div key={it.id} className={styles.card} onClick={() => setSelectedMedia(it)}>
+    {it.type === "picture" ? (
+      <img src={it.src} className={styles.media} loading="lazy" />
+    ) : (
+      <div className={styles.videoWrapper}>
+       <video
   ref={(el) => {
     if (el) videoRefs.current[index] = el;
   }}
-  src={it.src}                 // 🔥 ensures first frame shows immediately
-  data-src={it.src}            // 🔥 lazy-loaded full video
-  preload="metadata"           // 🔥 loads first frame
+  src={it.src}          // <-- IMPORTANT: load actual video immediately
+  preload="auto"        // <-- IMPORTANT: loads first frame normally
   muted
   playsInline
   className={styles.media}
   onClick={(e) => {
     const video = e.currentTarget;
-
-    // Lazy-load REAL video when clicked
-    if (video.dataset.src) {
-      video.src = video.dataset.src;
-      video.removeAttribute("data-src");
-    }
-
     video.play();
     video.parentElement?.classList.add(styles.playing);
   }}
 />
-    ) : (
-      <img src={it.src} className={styles.media} loading="lazy" />
+<div className={styles.playButton}></div>
+
+        <div className={styles.playButton}></div>
+      </div>
     )}
   </div>
 ))}
 
-
-
-  <div className={styles.playButton}></div>
-</div>
-
-
-                  )}
-                </div>
-              ))}
             </div>
           )}
         </section>
@@ -275,27 +285,27 @@ export default function GalleryPage() {
                 ) : (
                   <img src={selectedMedia.src} className={styles.lightboxMedia} />
                 )}
-                <button
-  className={styles.closeBtn}
- onClick={() => {
-  // 1. Show all play buttons again
-  const wrappers = document.querySelectorAll(`.${styles.videoWrapper}`);
-  wrappers.forEach(w => w.classList.remove(styles.playing));
+               <button
+    className={styles.closeBtn}
+    onClick={(e) => {
+      e.stopPropagation();
 
-  // 2. Pause ALL videos
-  const videos = document.querySelectorAll("video");
-  videos.forEach(v => {
-    v.pause();
-    v.currentTime = 0; // optional: reset to frame 0
-  });
+      const wrappers = document.querySelectorAll(`.${styles.videoWrapper}`);
+      wrappers.forEach(w => w.classList.remove(styles.playing));
 
-  // 3. Close the lightbox
-  setSelectedMedia(null);
-}}
+      const videos = document.querySelectorAll("video");
+      videos.forEach(v => {
+        v.pause();
+        v.currentTime = 0;
+      });
 
->
-  Close
-</button>
+      setSelectedMedia(null);
+    }}
+  >
+    ✕
+  </button>
+
+
 
               </div>
             </motion.div>
