@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, User, MessageCircle, X } from "lucide-react";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 type ChatMessage = {
   sender: "user" | "bot";
@@ -12,6 +13,7 @@ type ChatMessage = {
 
 
 export default function ChatbotPage() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [chatStage, setChatStage] = useState<"welcome" | "form" | "chat">("welcome");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -22,7 +24,24 @@ export default function ChatbotPage() {
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [sessionId, setSessionId] = useState("");
 
-  
+  // Auto-open chatbot after 5 seconds (only on first page load)
+useEffect(() => {
+  if (pathname === "/") {
+    const timer = setTimeout(() => {
+      const savedOpen = localStorage.getItem("samagra_chat_open");
+
+      if (savedOpen === null || savedOpen === "false") {
+        setIsOpen(true);
+        localStorage.setItem("samagra_chat_open", "true");
+      }
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }
+}, [pathname]);
+
+
+
   
   // === Load data from localStorage on mount ===
   useEffect(() => {

@@ -74,7 +74,7 @@
 }
 
 .madhuSection {
-  padding: 4rem 1rem;              /* matches other sections */
+  padding: 3rem  1rem 10px;              /* matches other sections */
   max-width: 1120px;               /* same width as whoWeAre & teamSection */
   margin: 0 auto;
   text-align: left;
@@ -95,7 +95,7 @@
 
 /* CORE VALUES */
 .coreValuesSection {
-  padding: 1.5rem 1rem;
+  padding: 10px 1rem;
   max-width: 1120px;
   margin: 0 auto;
   margin-top: 4rem;
