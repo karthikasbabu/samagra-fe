@@ -48,12 +48,11 @@ export default function Hero() {
   return (
     <>
    
-      {loading && (
+   {loading && (
   <div className={styles.heroLoader}>
-    <PuffLoader color="#00b0ee" size={80} />
+    <img src="/images/favicon.png" alt="Loading..." className={styles.logoLoader} />
   </div>
 )}
-
 
       <header className="relative min-h-screen overflow-hidden">
 
