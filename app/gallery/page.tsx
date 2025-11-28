@@ -202,7 +202,7 @@ export default function GalleryPage() {
 
             {/* categories */}
             <div className={styles.categoryRow}>
-              <label>Category:</label>
+              <label>Category :</label>
               <select
                 value={selectedCategory === "all" ? "" : selectedCategory}
                 onChange={(e) =>
