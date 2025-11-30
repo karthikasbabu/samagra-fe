@@ -74,6 +74,7 @@ export default function AboutPage() {
 
         {/* DIRECTORS SECTION */}
 <section className={styles.directorsSection}>
+  <div className={styles.directorsInner}>
   <motion.h2
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -86,8 +87,8 @@ export default function AboutPage() {
 
   <div className={styles.directorsGrid}>
     {[
-      { name: "Madhu Bhaskaran", role: "Managing Director", img: "/images/director-image.jpg" },
-      { name: "Sherly Madhu", role: "Associate Director", img: "/images/director-image.jpg" }
+      { name: "Madhu Bhaskaran", role: "Managing Director", img: "/images/madhu-image.jpg" },
+      { name: "Sherly Madhu", role: "Associate Director", img: "/images/sherly-image.jpg" }
     ].map((person, i) => (
       <motion.div
         key={i}
@@ -109,6 +110,7 @@ export default function AboutPage() {
         <p className={styles.directorRole}>{person.role}</p>
       </motion.div>
     ))}
+  </div>
   </div>
 </section>
 

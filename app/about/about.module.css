@@ -136,14 +136,22 @@
 
 /* DIRECTORS */
 .directorsSection {
-  padding: 1.5rem 1rem;
-  max-width: 1120px;
-  margin: 0 auto;
-  margin-top: 4rem;
-  text-align: center;
-  font-family: "Manrope", sans-serif;
-  background-color: #899dbd;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #6b7aa1; /* your background color */
+  padding: 60px 0; /* vertical padding only */
 }
+.directorsInner {
+  max-width: 1200px;   /* same width as your About page */
+  margin: 0 auto;      /* center it */
+  padding: 0 20px;     /* same side padding as the rest of the site */
+}
+
+
 
 .directorsGrid {
   margin-top: 2.5rem;

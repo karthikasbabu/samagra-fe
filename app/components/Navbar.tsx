@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation"; // ✅ import this
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import styles from "../../styles/navbar.module.css";
@@ -26,6 +27,22 @@ export default function Navbar() {
       <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
         {[
           { href: "/", label: "Home" },
+            {
+            href: "/space",
+            label: (
+              <span className="inline-flex items-center h-[28px]">
+               <Image
+  src="/images/Space-logo.png"
+  width={65}
+  height={28}
+  alt="SPACE"
+ className={`${styles.spaceLogo} object-contain`}
+
+/>
+              </span>
+            ),
+            isImage: true,
+          },
           { href: "/about", label: "About" },
           { href: "/services", label: "Services" },
           { href: "/contact", label: "Contact Us" },
@@ -67,6 +84,20 @@ export default function Navbar() {
         <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex z-50 text-white">
           {[
             { href: "/", label: "Home" },
+            {
+  href: "/space",
+  label: (
+    <span className={styles.spaceLogoMobileWrapper}>
+      <Image
+        src="/images/Space-logo.png"
+        width={65}
+        height={28}
+        alt="SPACE"
+        className={`object-contain ${styles.spaceLogoMobile}`}
+      />
+    </span>
+  )
+},
             { href: "/about", label: "About" },
             { href: "/services", label: "Services" },
             { href: "/contact", label: "Contact Us" },

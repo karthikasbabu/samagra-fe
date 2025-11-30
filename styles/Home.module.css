@@ -59,6 +59,21 @@
   gap: 0.5rem;
 }
 
+.heroNavbar {
+  background: #ffffff;
+  border-radius: 70px;        /* ⬅ More rounded corners */
+  width: 94%;
+  max-width: 1500px;
+  padding: 5px 30px;         /* ⬅ Reduced height */
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 50;
+}
+
 .nav li {
   list-style: none;
 }
@@ -70,11 +85,11 @@
 .homeNav {
   display: flex;        /* makes links horizontal */
   flex-direction: row;  /* ensures row layout */
-  gap: 40px;            /* space between links */
+  gap: 20px;            /* space between links */
   font-family: 'Saira', sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #ffff;
+  color: #04016C;
   margin: 0;            /* remove default ul spacing */
   padding: 0;
   list-style: none;
@@ -87,8 +102,57 @@
   color: #00B0EE !important;
   position: relative;
 }
+
+/* Base link styling */
+.homeNav li a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  overflow: hidden;
+}
+
+/* Default: underline hidden */
+.homeNav li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;         /* match text width */
+  height: 3px;
+  background: #00B0EE;
+  border-radius: 20px;
+  transform: scaleX(0);      /* hidden */
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+/* Hover underline animation */
+.homeNav li:hover a::after {
+  transform: scaleX(1);
+}
+
+/* ACTIVE LINK — show underline permanently */
+.activeLink {
+  position: relative;
+}
+
+.activeLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;           /* exact text width */
+  height: 3px;
+  background: #00B0EE;
+  border-radius: 20px;
+  transform: scaleX(1) !important;   /* force visible */
+}
+
+
+
+
 .mobileMenuLink {
-  color: white;
+  color: #04016C;
   transition: color 0.2s ease-in-out;
 }
 
@@ -106,28 +170,30 @@
   width: 180px;
   height: 48px;
   padding: 0 16px;
-  border: 1px solid #fff;
+  border: 1px solid #04016C;   /* same as hover */
   border-radius: 100px;
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
   font-size: 16px;
-  color: #fff;
-  background-color: inherit;
+  background-color: #04016C;   /* same as hover */
+  color: #fff;                 /* same as hover */
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
+/* Hover stays identical (no visual change) */
 .bookButton:hover {
-  background-color: #04016C;
+  background-color: #00B0EE;
   color: #fff;
+  border: none;
 }
 
 .buttonText {
   flex: 1;
   text-align: left;
-  transition: color 0.3s ease;
 }
 
+/* Arrow circle (white always) */
 .bookButton .arrowCircle {
   display: flex;
   align-items: center;
@@ -136,25 +202,21 @@
   height: 32px;
   border-radius: 50%;
   background-color: #fff;
-  transition: all 0.3s ease;
   margin-left: 8px;
   margin-right: -12px;
 }
 
-.bookButton:hover .arrowCircle {
-  background-color: #fff;
-}
-
+/* Arrow color inside (hover color permanently) */
 .bookButton .arrowIcon {
   width: 16px;
   height: 16px;
-  color: #083F9B;
-  transition: all 0.3s ease;
+  color: #04016C;    /* same as hover arrow */
 }
 
 .bookButton:hover .arrowIcon {
-  color: #04016C;
+  color: #00B0EE;
 }
+
 
 /* Login button */
 .loginButton {
@@ -192,6 +254,61 @@
 .loginButton:hover {
   transform: scale(1.05);
 }
+
+/* HERO CAROUSEL WRAPPER */
+.heroCarousel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* EACH SLIDE */
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+
+/* ACTIVE SLIDE */
+.activeSlide {
+  opacity: 1;
+}
+
+/* VIDEO / IMAGE FIT */
+.heroMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DOT INDICATORS */
+.heroDots {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.heroDot {
+  width: 55px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.activeDot {
+  background: #ffffff;
+}
+
 /* Hero Badge */
 .heroBadge {
   display: inline-flex;       /* changed from inline-block to inline-flex */
@@ -204,7 +321,7 @@
   padding: 8px 24px;          /* px-6 py-2 */
   border-radius: 24px;        /* rounded-full */
   width: 400px;
-  margin-bottom: 1.5rem;      /* mb-6 */
+  margin-top: 3.5rem;      /* mb-6 */
   gap: 8px;                   /* space between icon and text */
 }
 /* Smooth fade-in + slide-up animation */
@@ -234,7 +351,7 @@
 /* Hero Heading */
 .heroHeading {
   color: #fff;
-  text-align: center;
+  text-align: left;
   font-family: 'Poppins', sans-serif;
   font-size: 72px;
   font-style: normal;
@@ -249,12 +366,16 @@
   font-family: 'Manrope', sans-serif;
   font-size: 20px;            /* corresponds to text-lg */
   color: #fff; /* text-white/90 */
-  text-align: center;
+  text-align: left!important;
   font-weight: 400;
   line-height: 24px;
   padding-bottom: 30px;
   margin-top: 40px;
+  justify-content: left;
+  align-items: left;
 }
+
+
 
 /* Hero Heading Animation with Bounce
 .heroHeading span {
@@ -289,20 +410,7 @@
   }
 } */
 
-/* Subtext Animation */
-.heroSubtext {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: heroSubtextFade 0.8s forwards;
-  animation-delay: 1s; /* after heading animation */
-}
 
-@keyframes heroSubtextFade {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 /* ===== Dark Mode Fix for Navbar ===== */
 /**@media (prefers-color-scheme: dark) {
   .homeNav {
@@ -322,6 +430,19 @@
     color: #fff;
   }
 } */
+@media (max-width: 2399px) {
+  .slideTwo,
+  .slideThree {
+    display: none !important;
+  }
+   .heroDots {
+    display: none !important;
+  }
+   .heroSlide {
+    opacity: 1 !important;
+  }
+}
+
 
 
 /*  Mobile (max-width: 500px) */
@@ -329,14 +450,17 @@
 @media (max-width: 500px) {
   /* Logo */
   .logo {
-    width: 140px;
+    width: 100px;
     height: auto;
+    padding-left: 20px;
   }
 
   /* Navbar */
   .logoContainer {
     justify-content: flex-start;
+    gap: 0.3rem;
   }
+
 
   .homeNav {
     display: none; /* hidden, mobile uses burger */
@@ -402,17 +526,19 @@
 }
 
 /* Medium screens (Tablet) */
-@media (min-width: 501px ) and (max-width: 889px) {
+@media (min-width: 501px ) and (max-width: 888px) {
  /* Logo */
   .logo {
-    width: 160px;
+    width: 140px;
     height: auto;
+    padding-left: 30px;
   }
 
   /* Navbar */
   .logoContainer {
     justify-content: flex-start;
   }
+ 
 
   .homeNav {
     display: none; /* hidden, mobile uses burger */
@@ -470,48 +596,106 @@
 }
 
 /* Tablet View: 821px to 1025px */
-@media (min-width: 890px) and (max-width: 1290px) {
+@media (min-width: 889px) and (max-width: 1290px) {
+ /* Navbar wrapper */
+  .heroNavbar {
+    padding: 6px 22px;        /* smaller height */
+    border-radius: 60px;      /* keep rounded pill */
+    width: 96%;
+    margin: 10px auto;
+  }
+
   /* Logo */
-  .logoContainer {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    flex: 0 0 auto;
-    margin-right: 12px;
-  }
-
   .logo {
-    width: 130px !important;
-    height: auto !important;
+    width: 160px !important;
+    transform: scale(1.3);    /* reduce huge scaling */
+    margin-left: 2px;
+    margin-top: 0px;
+    margin-bottom: 0px;
   }
 
-  /* Navbar links */
+  .logoContainer {
+    gap: 0.3rem;
+  }
+
+  /* Navigation Links */
   .homeNav {
-    display: flex !important;
-    gap: 16px !important;
-    flex-wrap: wrap;
+    gap: 12px !important;        /* reduce spacing */
+    font-size: 15px !important;  /* smaller text */
+    font-weight: 500;
   }
 
   .homeNav li a {
-    font-size: 15px !important;
+    padding-bottom: 3px;         /* adjust underline spacing */
   }
 
-  /* Buttons */
-  .bookButton,
-  .loginButton {
-    width: auto !important;
+   /* Make link relative to hold underline */
+  .homeNav li a {
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 3px !important;
+    overflow: visible !important;
+  }
+
+  /* RESET underline behavior (VERY IMPORTANT) */
+  .homeNav li a::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -3px !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: #00B0EE !important;
+    border-radius: 20px !important;
+
+    transform: scaleX(0) !important;
+    transform-origin: left !important;
+    transition: transform 0.35s ease !important;
+  }
+
+  /* Hover underline */
+  .homeNav li:hover a::after {
+    transform: scaleX(1) !important;
+  }
+
+  /* Active link underline */
+.homeNav li a.activeLink::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -3px !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: #00B0EE !important;
+    border-radius: 20px !important;
+
+    transform: scaleX(1) !important;
+  }
+  
+
+  /* Book Button */
+  .bookButton {
+    width: 150px !important;
+    height: 40px !important;
+    padding: 0 14px !important;
     font-size: 14px !important;
-    padding: 6px 19px !important;
+    border-radius: 100px !important;
   }
 
-  .arrowCircle {
-    width: 22px !important;
-    height: 22px !important;
+  .buttonText {
+    font-size: 14px !important;
   }
 
-  .arrowIcon {
-    width: 12px !important;
-    height: 12px !important;
+  .bookButton .arrowCircle {
+    width: 26px !important;
+    height: 26px !important;
+    margin-left: 6px !important;
+    margin-right: -10px !important;
+  }
+
+  .bookButton .arrowIcon {
+    width: 13px !important;
+    height: 13px !important;
   }
 
   .heroHeading {
@@ -523,7 +707,10 @@
   font-size: 18px !important;
   line-height: 1.5 !important;
   max-width: 80% !important;
-  margin: 0 auto 20px auto !important;
+  margin: 0 0 20px 0 !important;
+  text-align: left !important;
+  justify-content: left !important;
+  align-items: left !important;
 }
 
 .heroBadge {

@@ -49,6 +49,14 @@
   font-weight: 700;
 }
 
+.secondHeading{
+   color: #002b6b;
+  font-size: 32px;
+  margin-bottom: 1rem;
+  position: relative;
+  font-weight: 500;
+}
+
 .subHeading {
   font-size: 1.3rem;
   font-weight: 500;
