@@ -82,6 +82,13 @@ jobs:
             git checkout main
             git pull origin main
 
+            if [ -f "public/prod.robots.txt" ]; then
+              cp -f public/prod.robots.txt public/robots.txt
+              echo "✔ Applied prod.robots.txt"
+            else
+              echo "prod.robots.txt missing!"
+            fi
+
             docker build -t samagra-fe-prod:latest .
 
             docker stop samagra-fe-prod || true
