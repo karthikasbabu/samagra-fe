@@ -27,13 +27,16 @@ export default function Navbar() {
       <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
         {[
           { href: "/", label: "Home" },
+          
+          { href: "/about", label: "About" },
+          { href: "/services", label: "Services" },
             {
             href: "/space",
             label: (
               <span className="inline-flex items-center h-[28px]">
                <Image
   src="/images/Space-logo.png"
-  width={65}
+  width={85}
   height={28}
   alt="SPACE"
  className={`${styles.spaceLogo} object-contain`}
@@ -43,10 +46,8 @@ export default function Navbar() {
             ),
             isImage: true,
           },
-          { href: "/about", label: "About" },
-          { href: "/services", label: "Services" },
           { href: "/contact", label: "Contact Us" },
-          { href: "/books", label: "Books" },
+          //{ href: "/books", label: "Books" },
           { href: "/gallery", label: "Gallery" },
           { href: "/blog", label: "Blog" },
         ].map((item) => (
@@ -84,7 +85,10 @@ export default function Navbar() {
         <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex z-50 text-white">
           {[
             { href: "/", label: "Home" },
-            {
+           
+            { href: "/about", label: "About" },
+            { href: "/services", label: "Services" },
+             {
   href: "/space",
   label: (
     <span className={styles.spaceLogoMobileWrapper}>
@@ -98,10 +102,8 @@ export default function Navbar() {
     </span>
   )
 },
-            { href: "/about", label: "About" },
-            { href: "/services", label: "Services" },
             { href: "/contact", label: "Contact Us" },
-            { href: "/books", label: "Books" },
+            //{ href: "/books", label: "Books" },
             { href: "/gallery", label: "Gallery" },
             { href: "/blog", label: "Blog" },
           ].map((item) => (

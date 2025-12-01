@@ -82,8 +82,8 @@
 .homeNav {
   display: flex;        /* makes links horizontal */
   flex-direction: row;  /* ensures row layout */
-  gap: 20px;            /* space between links */
-  font-family: 'Saira', sans-serif;
+  gap: 40px;            /* space between links */
+  font-family: 'Manrope', sans-serif;
   font-size: 20px;
   font-weight: 500;
   color: #04016C;
@@ -143,6 +143,15 @@
   background: #00B0EE;
   border-radius: 20px;
   transform: scaleX(1) !important;   /* force visible */
+}
+
+
+/* Ensure image has ZERO spacing */
+.spaceLogo {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  line-height: 0 !important;
 }
 
 

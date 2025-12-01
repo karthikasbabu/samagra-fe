@@ -119,16 +119,7 @@ export default function Footer() {
       {/* Footer Bottom */}
       <div className="footer-bottom">
        <p>
-  © 2025 Samagra Learning. All Rights Reserved. Designed By{" "}
-  <a
-    href="https://nerdience.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{ color: "#071b8f", fontWeight: 600, textDecoration: "none" }}
-    aria-label="Visit Nerdience.com"
-  >
-    Nerdience.com
-  </a>
+  © 2025 Samagra Learning. All Rights Reserved. 
 </p>
 
        <div className="footer-socials">
