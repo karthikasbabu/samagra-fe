@@ -98,9 +98,6 @@
   margin-top: 3px;   /* adjust until perfectly aligned */
 }
 
-
-
-
 /* Default SPACE logo: white */
 .spaceLogo {
   filter: brightness(10000%) saturate(0%) contrast(200%) !important;
@@ -112,6 +109,13 @@
   filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg) brightness(103%) contrast(101%) !important;
 
 }
+/* ACTIVE state color for SPACE logo */
+.activeLink .spaceLogo {
+  filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg)
+    brightness(103%) contrast(101%) !important;
+}
+
+
 
 /* Make SPACE logo white in mobile menu */
 .spaceLogoMobile {

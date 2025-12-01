@@ -61,13 +61,10 @@ export default function AboutPage() {
           >
             <h2 className={styles.sectionTitle}>Who We Are</h2>
             <p className={styles.sectionText}>
-              We are a team of educators, designers, and technologists passionate about transforming
-              learning. Our platform combines innovation, empathy, and insight to create meaningful
-              learning experiences that adapt to each individual’s needs.
+             Samagra Progressive Learning Solutions Private Ltd is the vision of Madhu Bhaskaran, a renowned Business Strategist and Business Coach dedicated to transforming the entrepreneurial landscape.
             </p>
             <p className={styles.sectionText}>
-              Since our inception, we’ve partnered with institutions and organizations to enhance
-              learning outcomes, promote inclusivity, and ensure scalable educational impact.
+             We exist to create total transformation in the lives of entrepreneurs lives of entrepreneurs by crafting world-class products and programs that would help, support and guide them to take their life and business to the next level. We believe that having a strong purpose and working on it tirelessly brings results.
             </p>
           </motion.div>
         </section>
@@ -225,12 +222,12 @@ export default function AboutPage() {
 
   <div className={styles.valuesGrid}>
     {[
-      { title: "Integrity", text: "We uphold honesty, transparency, and ethical practices in everything we do." },
-      { title: "Innovation", text: "We embrace new ideas, technology, and creativity to drive meaningful change." },
-      { title: "Empathy", text: "We understand people deeply, ensuring our solutions are human-centric." },
-      { title: "Excellence", text: "We strive for the highest standards in our work, delivery, and support." },
-      { title: "Growth Mindset", text: "We believe progress comes from continuous learning and improvement." },
-      { title: "Inclusivity", text: "We ensure opportunities are accessible to every learner and entrepreneur." }
+      { title: "Empowering People"},
+      { title: "Continuous Learning"},
+      { title: "Commitment"},
+      { title: "Passion"},
+      { title: "Integrity "},
+     
     ].map((value, i) => (
       <motion.div
         key={i}
@@ -241,7 +238,7 @@ export default function AboutPage() {
         className={styles.valueCard}
       >
         <h3 className={styles.valueTitle}>{value.title}</h3>
-        <p className={styles.valueText}>{value.text}</p>
+
       </motion.div>
     ))}
   </div>
@@ -257,10 +254,9 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <h3 className={styles.subHeading}>Our Mission</h3>
+              <h3 className={styles.subHeading}>OUR CORE PURPOSE</h3>
               <p className={styles.sectionText}>
-                To make learning more accessible, engaging, and effective through technology-driven
-                approaches and personalized experiences.
+                To creative Meaningful, progressive and value driven leaders by providing tools and strategies to unleash their immense potential
               </p>
             </motion.div>
 
@@ -269,10 +265,9 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.4 }}
             >
-              <h3 className={styles.subHeading}>Our Vision</h3>
+              <h3 className={styles.subHeading}>OUR WORK CULTURE</h3>
               <p className={styles.sectionText}>
-                To build a world where every learner has the tools and opportunities to unlock their
-                full potential—regardless of background or circumstance.
+               We provide comfortable and collaborative work atmosphere to the employees that allows them to perform with all their capabilities, builds extreme compassion and, commitment to the organization
               </p>
             </motion.div>
           </div>

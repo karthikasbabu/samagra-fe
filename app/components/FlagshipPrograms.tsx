@@ -121,7 +121,7 @@ const FlagshipPrograms = () => {
             height={250}
           />
           <p>A Mini MBA Program for Entrepreneurs.</p>
-          <Link href="/services/business-360">
+          <Link href="/services/PMP">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>
@@ -150,7 +150,7 @@ const FlagshipPrograms = () => {
             height={250}
           />
           <p>Customized Strategies for Next Level Business Growth.</p>
-          <Link href="/services/coaching-consulting">
+          <Link href="/services/EEP">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>

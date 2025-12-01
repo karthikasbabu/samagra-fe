@@ -57,26 +57,28 @@ useEffect(() => {
 
   const links = [
     { href: "/", label: "Home" },
-      {
+      
+
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+   {
   href: "/space",
   label: (
-    <span className="inline-flex items-center h-[28px]">
+    <span className="flex items-center h-[28px] p-0 m-0 leading-none">
       <Image
         src="/images/Space-logo.png"
-        width={65}
+        width={85}
         height={28}
         alt="SPACE"
-        className="object-contain space-logo"
+        className={`object-contain ${styles.spaceLogo}`}
       />
     </span>
   ),
   isImage: true,
 },
-
-    { href: "/about", label: "About" },
-    { href: "/services", label: "Services" },
     { href: "/contact", label: "Contact Us" },
-    { href: "/books", label: "Books" },
+    
+    //{ href: "/books", label: "Books" },
     { href: "/gallery", label: "Gallery" },
     { href: "/blog", label: "Blog" },
   ];
@@ -168,21 +170,27 @@ useEffect(() => {
 
          <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
   {links.map((item) => (
-    <li key={item.href} className="flex items-center">
-      <Link
-        href={item.href}
-        className={`${pathname === item.href ? styles.activeLink : ""} flex items-center`}
-      >
-        {/* If it's an image, render directly, else show text */}
-        {item.isImage ? (
-          <span className="flex items-center">
-            {item.label}
-          </span>
-        ) : (
-          item.label
-        )}
-      </Link>
-    </li>
+   <li
+  key={item.href}
+  className={`flex items-center ${
+    item.isImage ? styles.spaceItem : ""
+  }`}
+>
+  <Link
+    href={item.href}
+    className={`${pathname === item.href ? styles.activeLink : ""} ${
+      item.isImage ? styles.spaceLink : ""
+    } flex items-center`}
+  >
+    {item.isImage ? (
+      <span className={styles.spaceWrapper}>{item.label}</span>
+    ) : (
+      item.label
+    )}
+  </Link>
+</li>
+
+
   ))}
 </ul>
 

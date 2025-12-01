@@ -44,14 +44,14 @@ export default function ServicesPage() {
       icon: "/images/flagship5.jpg",
     },
     {
-      title: "Employee Engagement",
-      slug: "employee-engagement",
+      title: "Employee Empowerment Program",
+      slug: "EEP",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/flagship7.jpg",
     },
     {
       title: "People Management Program",
-      slug: "people-management-program",
+      slug: "PMP",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/flagship8.jpg",
     },
