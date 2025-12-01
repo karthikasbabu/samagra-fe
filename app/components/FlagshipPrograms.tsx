@@ -102,7 +102,7 @@ const FlagshipPrograms = () => {
           </Link>
         </motion.div>
 
-        {/* CARD 3 */}
+        {/* CARD 3
         <motion.div
           className={styles.programCard}
           initial="hidden"
@@ -112,7 +112,7 @@ const FlagshipPrograms = () => {
           transition={{ delay: 0.6 }}
           whileHover={{ scale: 1.03 }}
         >
-          {/*<h3 className={styles.programTitle}>Business 360</h3> */}
+          {/*<h3 className={styles.programTitle}>Business 360</h3> 
          <Image
   src="/images/BUSINESS 360 LOGO-01.png"
   alt="Business 360"
@@ -131,9 +131,9 @@ const FlagshipPrograms = () => {
               </div>
             </span>
           </Link>
-        </motion.div>
+        </motion.div> */}
 
-        {/* CARD 4 */}
+        {/* CARD 4 
         <motion.div
           className={styles.programCard}
           initial="hidden"
@@ -143,7 +143,7 @@ const FlagshipPrograms = () => {
           transition={{ delay: 0.75 }}
           whileHover={{ scale: 1.03 }}
         >
-          {/*<h3 className={styles.programTitle}>Dedicated Business consultation</h3>*/}
+          {/*<h3 className={styles.programTitle}>Dedicated Business consultation</h3>
           <Image
             src="/images/EEP Logo.png"
             className={styles.programImage}
@@ -160,7 +160,7 @@ const FlagshipPrograms = () => {
               </div>
             </span>
           </Link>
-        </motion.div>
+        </motion.div>*/}
 
       </div>
 
