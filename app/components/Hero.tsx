@@ -159,7 +159,7 @@ useEffect(() => {
             <Image
               src="/images/blue-logo.png"
               alt="Samagra Logo"
-              width={800}
+              width={200}
               height={260}
               priority
               className={styles.logo}
