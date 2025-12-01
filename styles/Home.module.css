@@ -1641,6 +1641,14 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
 
 }
 
+.business360Img {
+  width: 250px !important;     /* Reduce size */
+  height: 200px !important;
+  margin: 0 auto !important; /* Center it */
+  display: block !important;
+}
+
+
 
 
 .programsContainer p {

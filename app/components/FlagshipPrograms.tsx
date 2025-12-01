@@ -63,7 +63,7 @@ const FlagshipPrograms = () => {
             height={250}
           />
           <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
-          <Link href="/services/space-community">
+          <Link href="/space">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>
@@ -113,15 +113,17 @@ const FlagshipPrograms = () => {
           whileHover={{ scale: 1.03 }}
         >
           {/*<h3 className={styles.programTitle}>Business 360</h3> */}
-          <Image
-            src="/images/PMP Logo.png"
-            className={styles.programImage}
-            alt="People Management Program"
-            width={400}
-            height={250}
-          />
+         <Image
+  src="/images/BUSINESS 360 LOGO-01.png"
+  alt="Business 360"
+  width={400}
+  height={250}
+  className={`${styles.programImage} ${styles.business360Img}`}
+/>
+
+
           <p>A Mini MBA Program for Entrepreneurs.</p>
-          <Link href="/services/PMP">
+          <Link href="/services/business-360">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>
