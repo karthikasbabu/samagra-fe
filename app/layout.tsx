@@ -25,6 +25,8 @@ export default function RootLayout({
       <head>
          <link rel="preload" as="image" href="/images/white-logo.png" />
          <link rel="preload" as="video" href="/videos/home-video1.mp4" />
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uicons@2.2.0/css/uicons-regular-rounded.css" />
+
          <Script
           src="https://sdk.cashfree.com/js/ui/2.0.0/cashfree.sandbox.js"
           strategy="beforeInteractive"

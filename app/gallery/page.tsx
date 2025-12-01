@@ -6,6 +6,7 @@ import Footer from "@/app/components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { motion, AnimatePresence } from "framer-motion";
+import { Filter } from "lucide-react";
 import styles from "./gallery.module.css";
 import Image from "next/image";
 
@@ -202,22 +203,26 @@ export default function GalleryPage() {
 
             {/* categories */}
             <div className={styles.categoryRow}>
-              <label>Category :</label>
-              <select
-                value={selectedCategory === "all" ? "" : selectedCategory}
-                onChange={(e) =>
-                  setSelectedCategory(e.target.value === "" ? "all" : Number(e.target.value))
-                }
-                className={styles.categorySelect}
-              >
-                <option value="">All</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+  <label className={styles.filterLabel}>
+    <Filter size={20} className={styles.filterIcon} />
+  </label>
+
+  <select
+    value={selectedCategory === "all" ? "" : selectedCategory}
+    onChange={(e) =>
+      setSelectedCategory(e.target.value === "" ? "all" : Number(e.target.value))
+    }
+    className={styles.categorySelect}
+  >
+    <option value="">All</option>
+    {categories.map((c) => (
+      <option key={c.id} value={c.id}>
+        {c.name}
+      </option>
+    ))}
+  </select>
+</div>
+
           </div>
         </section>
 

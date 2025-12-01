@@ -114,18 +114,31 @@ const counters: CounterValue[] = stats.map((s) => {
                   Premium | Global | Collaborative | Growth-oriented | Community of Entrepreneurs
                 </p>
 
-                <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <Link
-  href="/contact"
-  className="inline-flex items-center gap-3 bg-[#00A9FF] hover:bg-[#00bfff] text-white px-5 py-3 rounded-full font-semibold shadow-lg"
->
-  Join SPACE
-  <ArrowRight size={16} />
-</Link>
+               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+  <Link
+    href="/contact"
+    className="
+      group
+      inline-flex items-center gap-3 
+      bg-[#00A9FF] 
+      hover:bg-[#00bfff] 
+      text-white px-6 py-3 
+      rounded-full font-semibold shadow-lg 
+      transition-all duration-300
+      hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,169,255,0.55)]
+    "
+  >
+    <span className="transition-all duration-300 group-hover:tracking-wide">
+      Join SPACE
+    </span>
 
+    <ArrowRight
+      size={18}
+      className="transition-transform duration-300 group-hover:translate-x-2"
+    />
+  </Link>
+</div>
 
-               
-                </div>
               </motion.div>
 
               {/* RIGHT IMAGE */}
@@ -199,7 +212,7 @@ const counters: CounterValue[] = stats.map((s) => {
 
                       {/* Animated number */}
                       {"value" in s && typeof counters[idx] === "number" && (
-                        <div className="text-3xl font-bold mb-2">
+                        <div className="text-4xl font-bold mb-2">
                           {counters[idx]}
                           {s.suffix}
                         </div>
@@ -209,7 +222,7 @@ const counters: CounterValue[] = stats.map((s) => {
                       {"range" in s &&
                         counters[idx] !== null &&
                         typeof counters[idx] === "object" && (
-                          <div className="text-xl font-bold mb-2">
+                          <div className="text-4xl font-bold mb-2">
                             ₹{counters[idx].start} Cr – ₹
                             {counters[idx].end.toLocaleString()} Cr
                           </div>
@@ -299,8 +312,8 @@ const counters: CounterValue[] = stats.map((s) => {
 </li>
       </ul>
 
-      <blockquote className="mt-5 italic text-slate-800 border-l-4 border-[#00A9FF] pl-4">
-        "SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works"
+      <blockquote className="mt-5 italic text-lg text-slate-800 border-l-4 border-[#00A9FF] pl-4">
+        <strong>"SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works"</strong>
         — <span className="font-semibold">Madhu Bhaskaran</span>
       </blockquote>
     </div>

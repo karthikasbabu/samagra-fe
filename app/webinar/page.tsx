@@ -82,12 +82,12 @@ export default function WebinarListPage() {
         sessions: [
           {
             schedule: 1,
-            date: "2025-11-25 08:00 PM",
+            date: "2025-12-05 08:00 PM",
             comment: "Evening Batch",
           },
           {
             schedule: 2,
-            date: "2025-11-28 11:00 AM",
+            date: "2025-12-08 11:00 AM",
             comment: "Morning Batch",
           },
         ],
@@ -102,12 +102,12 @@ export default function WebinarListPage() {
         sessions: [
           {
             schedule: 1,
-            date: "2025-11-26 07:00 PM",
+            date: "2025-12-10 07:00 PM",
             comment: "Live Session",
           },
           {
             schedule: 2,
-            date: "2025-11-29 05:00 PM",
+            date: "2025-12-13 05:00 PM",
             comment: "Weekend Batch",
           },
         ],
@@ -122,7 +122,7 @@ export default function WebinarListPage() {
         sessions: [
           {
             schedule: 1,
-            date: "2025-11-27 06:30 PM",
+            date: "2025-12-15 06:30 PM",
             comment: "Evening Class",
           },
         ],
