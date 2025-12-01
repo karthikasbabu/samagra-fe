@@ -145,15 +145,27 @@ export default function ServicesPage() {
                   <h3 className={styles.cardTitle}>{service.title}</h3>
                   <p className={styles.cardText}>{service.desc}</p>
 
-                  <Link
-  href={service.slug === "space" ? "/space" : `/services/${service.slug}`}
-  className={styles.learnMoreBtn}
->
-  <span>Learn More</span>
-  <span className={styles.iconCircle}>
-    <ArrowUpRight size={16} />
-  </span>
-</Link>
+                  {["ipo-readiness", "coaching-consulting", "performance-review-system-mastery", "sales-reengineering"].includes(
+  service.slug
+) ? (
+  <div className={`${styles.learnMoreBtn} opacity-50 cursor-not-allowed`}>
+    <span>Learn More</span>
+    <span className={styles.iconCircle}>
+      <ArrowUpRight size={16} />
+    </span>
+  </div>
+) : (
+  <Link
+    href={service.slug === "space" ? "/space" : `/services/${service.slug}`}
+    className={styles.learnMoreBtn}
+  >
+    <span>Learn More</span>
+    <span className={styles.iconCircle}>
+      <ArrowUpRight size={16} />
+    </span>
+  </Link>
+)}
+
 
 
                 </div>
