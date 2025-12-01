@@ -37,14 +37,11 @@
 }
 
 
-
-
-
 /* Logo */
 .logo {
   width: 202px;
   height: auto;
-  max-height: 120px;
+  max-height: 100px;
   transform: scale(2);     /* reduced from 2 to avoid pushing navbar height */
   object-fit: contain;
   margin-left: 10px;
@@ -64,7 +61,7 @@
   border-radius: 70px;        /* ⬅ More rounded corners */
   width: 94%;
   max-width: 1500px;
-  padding: 5px 30px;         /* ⬅ Reduced height */
+  padding: 0 30px;         /* ⬅ Reduced height */
   margin: 15px auto;
   display: flex;
   align-items: center;
@@ -430,18 +427,20 @@
     color: #fff;
   }
 } */
-@media (max-width: 2399px) {
+/*@media (max-width: 1024px) {
   .slideTwo,
   .slideThree {
     display: none !important;
   }
-   .heroDots {
+  .heroDots {
     display: none !important;
   }
-   .heroSlide {
+   .heroSlide:first-child {
     opacity: 1 !important;
+    z-index: 2 !important;
   }
-}
+} */
+
 
 
 

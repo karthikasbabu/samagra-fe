@@ -38,17 +38,21 @@ export default function Hero() {
 }, []);
 
 useEffect(() => {
-  if (window.innerWidth < 2400) {
-    setCurrentSlide(0); // lock to video slide
-    return; // stop carousel rotation
+  // Disable rotation on small screens
+  if (window.innerWidth < 1024) {
+    setCurrentSlide(0); // keep video slide as active
+    return;             // stop carousel rotation
   }
 
+  // Enable rotation on desktop
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
   }, 5000);
 
   return () => clearInterval(interval);
 }, []);
+
+
 
 
   const links = [
