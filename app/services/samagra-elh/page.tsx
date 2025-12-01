@@ -8,115 +8,161 @@ import styles from "../serviceDetail.module.css";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 
-export default function SpaceCommunityPage() {
+
+export default function ELHPage() {
   return (
     <>
       <Navbar />
-      <main className={styles.serviceDetail}>
-        {/* Hero/Header */}
-        <motion.section
-          className={styles.header}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1>ELH (Entrepreneurial Learning Hub)</h1>
-          <h2 className={styles.subHeading}>Global Entrepreneurial Community</h2>
-        </motion.section>
 
-        {/* Image Gallery */}
-        <motion.section
-          className={styles.gallery}
-          initial="hidden"
-          animate="visible"
-          variants={{
-            visible: {
-              transition: {
-                staggerChildren: 0.2,
-              },
-            },
-          }}
-        >
-          {["/images/elh1-img.jpg", "/images/elh2-img.jpg"].map((src, i) => (
-            <motion.div
-              key={i}
-              className={styles.galleryImage}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
+      <main className="bg-white text-[#0f172a]">
+        {/* ------------------ HERO SECTION ------------------ */}
+        <section className="bg-gradient-to-br from-[#0f172a] via-[#0b1d3a] to-[#002b6b] text-white py-24 px-6">
+          <div className="max-w-6xl mx-auto text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-4xl md:text-6xl font-extrabold"
             >
-              <Image src={src} alt={`elh image ${i + 1}`} width={600} height={400} />
-            </motion.div>
-          ))}
-        </motion.section>
+              Entrepreneurial Learning Hub (ELH)
+            </motion.h1>
 
-        {/* Intro / Key Overview */}
-        <motion.section
-          className={styles.features}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2>
-Welcome to Samagra ELH – The Ultimate Learning Community for all Entrepreneurs!</h2>
-          <p>
-            At Samagra Entrepreneurial Learning Hub (ELH), we empower entrepreneurs with the knowledge, skills, and network they need to build a strong foundation for sustainable growth. This exclusive one-year membership program is meticulously designed to address the unique challenges of running a business, helping you transform your vision into reality.</p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
+            >
+             - the ultimate learning community for all entrepreneurs. <br /> 
+             ELH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
+
+            </motion.p>
+          </div>
+        </section>
+
+        {/* ------------------ PAIN POINTS ------------------ */}
+        <section className="max-w-6xl mx-auto py-20 px-6">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl font-bold text-[#002b6b]"
+          >
+            Are You Facing These Challenges?
+          </motion.h2>
+
+          <ul className="mt-6 space-y-3 text-lg text-[#0f172a] leading-relaxed">
+            <li>• Struggling to scale because your business fundamentals aren't strong enough?</li>
+            <li>• Feeling like sales, marketing, HR, and finance are all moving in different directions?</li>
+            <li>• Want to build systems so your business grows beyond your daily involvement?</li>
+            <li>• Need guidance and a powerful community to upgrade your business thinking?</li>
+          </ul>
+
          
-        </motion.section>
 
-        {/* Audience Section */}
-        <motion.section
-          className={styles.features}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-            <h3>What Awaits You in Our 1-Year Membership Package?</h3>
-          <h2>1. Weekly Online Training Sessions</h2>
-         <ul>
-            <li>Address your specific business challenges with actionable solutions.</li>
-            <li>Enhance Growth: proven strategies to accelerate revenue and profitability in your business.</li>
-            <li>Support entrepreneurs in developing their business with effective tools and goal-setting discussions.</li>
-            <li>Master Core Business Functions:</li>
-            <li>Sales: Boost your strategies to drive revenue.</li>
-            <li>Marketing: Enhance your marketing strategies for effective marketing results.</li>
-            <li>Human Resources: Build a high-performing, motivated team that drives your vision forward.</li>
-            <li>Finance: Effective management techniques for financial stability.</li>
-            <li>Systems & Processes: Streamline operations for efficiency and scalability</li>
-         </ul>
-        </motion.section>
+          <h3 className="mt-10 text-2xl font-bold">ONE YEAR • SIX CORE FUNCTIONS • ONE STRONGER BUSINESS</h3>
+        </section>
 
-        {/* Benefits Section */}
-        <motion.section
-          className={styles.features}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <h2>2. Yearly 2 Offline Training Programs</h2>
-          <ul>
-            <li><strong>Networking with Top Entrepreneurs:</strong> Share ideas, thoughts, experience, and  Connect with like-minded individuals, and build meaningful relationships within an elite community of entrepreneurs.
-Gain hands-on insights and strategies to strengthen the foundation of your business.</li>
-          </ul>
-        </motion.section>
+        {/* ------------------ 6 CORE FUNCTIONS ------------------ */}
+        <section className="bg-[#f8fbff] py-20 px-6 border-y border-slate-200">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold text-[#002b6b] mb-6">
+              Master the 6 Core Functions of Your Business!!!
+            </h2>
 
-         <motion.section
-          className={styles.features}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2>3. Exclusive Learning through SAMAGRA App</h2>
-          <ul>
-            <li>On-Demand Access: Access recorded sessions anytime, anywhere to revisit key concepts and stay aligned with your goals.</li>
-            <li>Practical Insights: Review lessons at your convenience and ensure you&apos;re always on track for success.</li>
-          </ul>
-        </motion.section>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-lg">
+              {[
+                "Sales",
+                "Marketing",
+                "HR & Admin",
+                "Operations",
+                "Finance",
+                "Leadership & Business Strategy",
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="p-5 bg-white rounded-xl shadow-sm border text-center font-semibold"
+                >
+                  {item}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------ MEMBERSHIP BENEFITS ------------------ */}
+        <section className="max-w-6xl mx-auto py-20 px-6">
+          <h2 className="text-3xl font-bold text-[#002b6b] mb-8">
+            What Awaits You in the 1-Year ELH Membership?
+          </h2>
+
+          {/* Weekly Sessions */}
+          <div className="mb-12">
+  <h3 className="text-2xl font-semibold mb-4">
+    1. Weekly Online Growth Sessions
+  </h3>
+
+  <p className="text-lg mb-4">
+    Get real solutions to real business problems—every single week.
+    <br /> <br />
+    <strong>Master the 6 Core Business Functions:</strong>
+  </p>
+
+  <ul className="list-disc pl-6 space-y-3 text-lg">
+    <li>
+      <strong>Sales:</strong> Build predictable revenue and close more consistently.
+    </li>
+    <li>
+      <strong>Marketing:</strong> Position your brand powerfully and generate quality leads.
+    </li>
+    <li>
+      <strong>HR:</strong> Build a strong, motivated, high-performance team.
+    </li>
+    <li>
+      <strong>Finance:</strong> Make confident financial decisions and ensure stability.
+    </li>
+    <li>
+      <strong>Operations / Systems:</strong> Streamline processes and scale with ease.
+    </li>
+    <li>
+      <strong>Leadership & Strategy:</strong> Think long-term and lead with clarity.
+    </li>
+  </ul>
+</div>
+
+
+          {/* Offline Trainings */}
+          <div className="mb-12">
+            <h3 className="text-2xl font-semibold mb-4">
+              2. Yearly Two High-Impact Offline Business Trainings
+            </h3>
+
+                          <p>
+                Networking with Top Entrepreneurs: Share ideas, thoughts, experience, and  Connect with like-minded individuals, and build meaningful relationships within an elite community of entrepreneurs.
+              </p>
+            
+       
+          </div>
+
+          {/* Samagra App */}
+         <div>
+  <h3 className="text-2xl font-semibold mb-4">
+    3. Exclusive Learning Through the Samagra App
+  </h3>
+
+  <ul className="list-disc pl-6 space-y-3 text-lg">
+    <li>Watch all sessions anytime, anywhere.</li>
+    <li>Reinforce learning and stay consistent.</li>
+  </ul>
+</div>
+
+        </section>
       </main>
+
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

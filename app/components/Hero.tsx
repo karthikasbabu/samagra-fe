@@ -14,7 +14,9 @@ import BlurText from "@/components/ui/shadcn-io/blur-text";
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const pathname = usePathname();
+
 
   // Show loader for minimum time (avoid blink)
   useEffect(() => {
@@ -35,12 +37,48 @@ export default function Hero() {
   }
 }, []);
 
+useEffect(() => {
+  // Disable rotation on small screens
+  if (window.innerWidth < 1024) {
+    setCurrentSlide(0); // keep video slide as active
+    return;             // stop carousel rotation
+  }
+
+  // Enable rotation on desktop
+  const interval = setInterval(() => {
+    setCurrentSlide((prev) => (prev + 1) % 3);
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, []);
+
+
+
+
   const links = [
     { href: "/", label: "Home" },
+      
+
     { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
+   {
+  href: "/space",
+  label: (
+    <span className="flex items-center h-[28px] p-0 m-0 leading-none">
+      <Image
+        src="/images/Space-logo.png"
+        width={85}
+        height={28}
+        alt="SPACE"
+        className={`object-contain ${styles.spaceLogo}`}
+      />
+    </span>
+  ),
+  isImage: true,
+},
     { href: "/contact", label: "Contact Us" },
-    { href: "/books", label: "Books" },
+    
+    //{ href: "/books", label: "Books" },
     { href: "/gallery", label: "Gallery" },
     { href: "/blog", label: "Blog" },
   ];
@@ -54,29 +92,74 @@ export default function Hero() {
   </div>
 )}
 
-      <header className="relative min-h-screen overflow-hidden">
 
-        {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        >
-          <source src="/videos/home-video1.mp4" type="video/mp4" />
-        </video>
+      <header className="relative h-screen w-full overflow-hidden">
+
+
+      {/* BACKGROUND CAROUSEL */}
+<div className={styles.heroCarousel}>
+  {/* Slide 1 — VIDEO */}
+  <div
+    className={`${styles.heroSlide} ${
+      currentSlide === 0 ? styles.activeSlide : ""
+    }`}
+  >
+    <video
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      className={styles.heroMedia}
+    >
+      <source src="/videos/home-video1.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  {/* Slide 2 — IMAGE */}
+ <div
+  className={`${styles.heroSlide} ${styles.slideTwo} ${
+    currentSlide === 1 ? styles.activeSlide : ""
+  }`}
+>
+  <img src="/images/space-carousel.jpg" alt="Slide 2" className={styles.heroMedia} />
+</div>
+
+
+  {/* Slide 3 — IMAGE */}
+<div
+  className={`${styles.heroSlide} ${styles.slideThree} ${
+    currentSlide === 2 ? styles.activeSlide : ""
+  }`}
+>
+  <img src="/images/elh-carousel.jpg" alt="Slide 3" className={styles.heroMedia} />
+</div>
+
+
+  {/* DOT INDICATORS */}
+  <div className={styles.heroDots}>
+    {[0, 1, 2].map((i) => (
+      <span
+        key={i}
+        onClick={() => setCurrentSlide(i)}
+        className={`${styles.heroDot} ${
+          currentSlide === i ? styles.activeDot : ""
+        }`}
+      ></span>
+    ))}
+  </div>
+</div>
+
 
         {/* NAVBAR */}
-        <nav className="mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative z-20">
+        <nav className={styles.heroNavbar}>
           <Link
             href="/"
             className={`${styles.logoContainer} flex-shrink-0`}
             aria-label="Go to Home"
           >
             <Image
-              src="/images/white-logo.png"
+              src="/images/blue-logo.png"
               alt="Samagra Logo"
               width={800}
               height={260}
@@ -85,20 +168,34 @@ export default function Hero() {
             />
           </Link>
 
-          <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
-            {links.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={pathname === item.href ? styles.activeLink : ""}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+         <ul className={`${styles.homeNav} hidden min-[890px]:flex gap-8 lg:gap-6`}>
+  {links.map((item) => (
+   <li
+  key={item.href}
+  className={`flex items-center ${
+    item.isImage ? styles.spaceItem : ""
+  }`}
+>
+  <Link
+    href={item.href}
+    className={`${pathname === item.href ? styles.activeLink : ""} ${
+      item.isImage ? styles.spaceLink : ""
+    } flex items-center`}
+  >
+    {item.isImage ? (
+      <span className={styles.spaceWrapper}>{item.label}</span>
+    ) : (
+      item.label
+    )}
+  </Link>
+</li>
 
-          <div className="hidden min-[889.9px]:flex items-center">
+
+  ))}
+</ul>
+
+
+          <div className="hidden min-[888.9px]:flex items-center">
             <Link href="/webinar" className={styles.bookButton}>
               <span className={styles.buttonText}>Book Webinar</span>
               <span className={styles.arrowCircle}>
@@ -107,112 +204,94 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="max-[889.9px]:flex hidden items-center">
+          <div className="max-[888.9px]:flex hidden items-center">
             <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X color="white" size={28} /> : <Menu color="white" size={28} />}
+              {isMenuOpen ? <X color="#04016C" size={28} /> : <Menu color="#04016C" size={28} />}
             </button>
           </div>
 
           {isMenuOpen && (
-            <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex hidden z-50 text-white">
-              {links.map((item) => (
-  <Link
-    key={item.href}
-    href={item.href}
-    className={`
-      ${pathname === item.href ? styles.activeLink : ""}
-      ${styles.mobileMenuLink}
-    `}
-  >
-    {item.label}
-  </Link>
-))}
+  <div className="absolute top-full left-0 w-full bg-white flex flex-col items-center py-4 gap-4 max-[887.9px]:flex hidden z-50 text-[#04016C]">
+    
+    {links.map((item) => (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={`
+          ${pathname === item.href ? styles.activeLink : ""}
+          ${styles.mobileMenuLink} flex items-center gap-2
+        `}
+      >
+        {item.isImage ? (
+          <span className="flex items-center">
+            {item.label}
+          </span>
+        ) : (
+          item.label
+        )}
+      </Link>
+    ))}
 
-
-              <Link href="/webinar" className={styles.bookButton}>
-                <span className={styles.buttonText}>Book Webinar</span>
-                <span className={styles.arrowCircle}>
-                  <ArrowUpRight className={styles.arrowIcon} />
-                </span>
-              </Link>
-            </div>
-          )}
+    <Link href="/webinar" className={styles.bookButton}>
+      <span className={styles.buttonText}>Book Webinar</span>
+      <span className={styles.arrowCircle}>
+        <ArrowUpRight className={styles.arrowIcon} />
+      </span>
+    </Link>
+  </div>
+)}
         </nav>
 
         {/* HERO CONTENT */}
-        <div
-  className={`${isMenuOpen ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"} 
-    transition-all duration-300 container mx-auto px-6 text-center py-24 relative z-20`}
->
-  <span className={styles.heroBadge}>
-  <Image src="/images/herobadge-icon.svg" width={20} height={20} alt="icon" />
+        {/* HERO CONTENT — ONLY for slide 1 */}
+{currentSlide === 0 && (
+  <div
+    className={`${isMenuOpen ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"} 
+      transition-all duration-300 absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20`}
+  >
 
-  <span className={styles.badgeTextAnimated}>
-    {"Leading platform for Business Development".split("").map((char, i) => (
-      <span key={i} className={styles.char} style={{ animationDelay: `${i * 0.06}s` }}>
-        {char === " " ? "\u00A0" : char}
+    {/* <span className={styles.heroBadge}>
+      <Image src="/images/herobadge-icon.svg" width={20} height={20} alt="icon" />
+
+     <span className={styles.badgeTextAnimated}>
+        {"Leading platform for Business Development".split("").map((char, i) => (
+          <span key={i} className={styles.char} style={{ animationDelay: `${i * 0.06}s` }}>
+            {char === " " ? "\u00A0" : char}
+          </span>
+        ))}
       </span>
-    ))}
-  </span>
-</span>
+    </span>*/}
 
+    <div className="w-full flex flex-col items-left justify-left text-left px-4 mt-6">
 
+      <h1 className={`${styles.heroHeading} text-left`}>
+        <div className="block w-full">
+          <BlurText text="Empowering and Transforming" animateBy="words" direction="top" delay={400} className="inline-block" />
+        </div>
 
+        <div className="block w-full">
+          <BlurText text="Your Small Businesses To" animateBy="words" direction="top" delay={500} className="inline-block" />
+        </div>
 
-<div className="w-full flex flex-col items-center justify-center text-center px-4 mt-6">
+        <div className="block w-full">
+          <BlurText text="Big Opportunities" animateBy="words" direction="top" delay={600} className="inline-block text-[#00A9FF]" />
+        </div>
+      </h1>
 
-  <h1 className={`${styles.heroHeading} text-center`}>
-
-  <div className="block w-full">
-    <BlurText
-      text="Empowering and Transforming"
-      animateBy="words"
-      direction="top"
-      delay={400}     // ⬅ slower
-      className="inline-block"
-    />
-  </div>
-
-  <div className="block w-full">
-    <BlurText
-      text="Your Small Businesses To"
-      animateBy="words"
-      direction="top"
-      delay={500}     // ⬅ slower
-      className="inline-block"
-    />
-  </div>
-
-  <div className="block w-full">
-    <BlurText
-      text="Big Opportunities"
-      animateBy="words"
-      direction="top"
-      delay={600}     // ⬅ slower
-      className="inline-block"
-    />
-  </div>
-
-</h1>
-
-
-  <div className={`${styles.heroSubtext} text-center mt-4`}>
-    <BlurText
-      text="All-inclusive programs, classes, and coaching for successful entrepreneurship."
-      animateBy="words"
-      direction="top"
-      delay={320}
-      className="inline-block"
-    />
-  </div>
-
+      <div className={`${styles.heroSubtext} mt-4`}>
+  <BlurText
+    text="All-inclusive programs, classes, and coaching designed for successful entrepreneurship."
+    animateBy="words"
+    direction="top"
+    delay={320}
+    className="inline-block"
+  />
 </div>
 
+    </div>
+  </div>
+)}
 
-
-
-
-</div>
 
       </header>
     </>

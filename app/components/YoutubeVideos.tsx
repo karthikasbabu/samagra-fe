@@ -7,37 +7,37 @@ import { useRef } from "react";
 const videos = [
   {
     id: 1,
-    title: "Business Live",
+    
     subtitle: "Watch it on YouTube",
-    thumbnail: "/images/youtubevideo1.png",
+    thumbnail: "/images/silent trap-thumbnail.jpg",
     url: "https://www.youtube.com/watch?v=KD9LQd8qkho", // Replace with real link
   },
   {
     id: 2,
-    title: "New Trendings",
+   
     subtitle: "Watch it on YouTube",
-    thumbnail: "/images/youtubevideo2.png",
+    thumbnail: "/images/entrepreneur meet-thumbnail.jpg",
     url: "https://www.youtube.com/watch?v=ls1xx6kxAY4",
   },
   {
     id: 3,
-    title: "Low to High",
+    
     subtitle: "Watch it on YouTube",
-    thumbnail: "/images/youtubevideo3.png",
+    thumbnail: "/images/gen-z-thumbnail.jpg",
     url: "https://www.youtube.com/watch?v=oyxnXu1aNZs",
   },
   {
     id: 4,
-    title: "Low to High",
+   
     subtitle: "Watch it on YouTube",
-    thumbnail: "/images/youtubevideo3.png",
+    thumbnail: "/images/sales re-engineering-thumbnail.jpg",
     url: "https://www.youtube.com/watch?v=THKaKNhtEoY",
   },
   {
     id: 5,
-    title: "Low to High",
+    
     subtitle: "Watch it on YouTube",
-    thumbnail: "/images/youtubevideo3.png",
+    thumbnail: "/images/entrepreneur-thumbnail.jpg",
     url: "https://www.youtube.com/watch?v=6Gt1E1Q1VIQ",
   },
 ];
@@ -84,7 +84,7 @@ export default function YoutubeVideos() {
                 <div className="relative w-[414px] h-[603px]">
                   <Image
                     src={video.thumbnail}
-                    alt={video.title}
+                    alt={video.subtitle}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -104,7 +104,7 @@ export default function YoutubeVideos() {
                         margin: 0,
                       }}
                     >
-                      {video.title}
+                
                     </h3>
                     <p
                       style={{

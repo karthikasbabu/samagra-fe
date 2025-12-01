@@ -15,7 +15,7 @@ export default function ServicesPage() {
   const services = [
     {
       title: "SPACE",
-      slug: "space-community",
+      slug: "space",
       desc: "Interactive and scalable learning platforms designed to make education engaging and accessible for all.",
       icon: "/images/space-img.jpg",
     },
@@ -44,19 +44,19 @@ export default function ServicesPage() {
       icon: "/images/flagship5.jpg",
     },
     {
-      title: "Employee Engagement",
-      slug: "employee-engagement",
+      title: "Employee Empowerment Program",
+      slug: "EEP",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/flagship7.jpg",
     },
     {
       title: "People Management Program",
-      slug: "people-management-program",
+      slug: "PMP",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/flagship8.jpg",
     },
     {
-      title: "Performance Review System Mastery",
+      title: "Performance Review Mastery",
       slug: "performance-review-system-mastery",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/flagship9.jpg",
@@ -145,12 +145,17 @@ export default function ServicesPage() {
                   <h3 className={styles.cardTitle}>{service.title}</h3>
                   <p className={styles.cardText}>{service.desc}</p>
 
-                  <Link href={`/services/${service.slug}`} className={styles.learnMoreBtn}>
-                    <span>Learn More</span>
-                    <span className={styles.iconCircle}>
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </Link>
+                  <Link
+  href={service.slug === "space" ? "/space" : `/services/${service.slug}`}
+  className={styles.learnMoreBtn}
+>
+  <span>Learn More</span>
+  <span className={styles.iconCircle}>
+    <ArrowUpRight size={16} />
+  </span>
+</Link>
+
+
                 </div>
               </motion.div>
             ))}

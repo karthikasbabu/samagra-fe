@@ -37,10 +37,110 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  margin-top: 20px;
 }
-.homeNav li:hover {
+.homeNav  li:hover {
   color: #00B0EE; /* optional hover highlight */
 }
+
+
+/* Underline effect for ALL navbar items (text + logo) */
+.homeNav li a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px; /* aligns underline perfectly */
+}
+
+.homeNav li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;     /* underline matches text baseline */
+  width: 0;
+  height: 3px;
+  background-color: currentColor;
+  transition: width 0.25s ease-in-out;
+}
+
+.homeNav li a:hover::after {
+  width: 100%;
+}
+
+/* Active link underline */
+.activeLink::after {
+  width: 100%;
+  background-color: #00B0EE;
+}
+/* Ensure active link always shows underline */
+.homeNav li a.activeLink {
+  padding-bottom: 4px; /* same as hover */
+  color: #00B0EE !important; /* active color */
+}
+
+.homeNav li a.activeLink::after {
+  width: 100% !important; /* force underline */
+  height: 3px;
+  bottom: 0;
+}
+
+
+/* Make underline work properly under the SPACE logo too */
+.homeNav li a span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Fix vertical alignment of SPACE logo to match text links */
+.spaceLogo {
+  display: block;
+  margin-top: 3px;   /* adjust until perfectly aligned */
+}
+
+/* Default SPACE logo: white */
+.spaceLogo {
+  filter: brightness(10000%) saturate(0%) contrast(200%) !important;
+  
+}
+
+/* Hover = exact #00B0EE (same as About link) */
+.spaceLogo:hover {
+  filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg) brightness(103%) contrast(101%) !important;
+
+}
+/* ACTIVE state color for SPACE logo */
+.activeLink .spaceLogo {
+  filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg)
+    brightness(103%) contrast(101%) !important;
+}
+
+
+
+/* Make SPACE logo white in mobile menu */
+.spaceLogoMobile {
+  filter: brightness(10000%) saturate(0%) contrast(200%) !important;
+}
+/* Mobile menu spacing fix */
+
+
+.spaceLogoMobile {
+  padding: 0 !important;
+  display: block;
+  margin: 0 auto !important;
+  width: 70px !important;
+  height: auto !important;
+  filter: brightness(10000%) saturate(0%) contrast(200%) !important; /* white */
+}
+
+.spaceLogoMobileWrapper {
+  margin-top: -12px !important;     /* small gap below Home */
+  margin-bottom: -20px !important; /* reduces gap before About */
+  display: block;
+}
+
+
+
 
 /* Book Webinar Button */
 .bookButton {

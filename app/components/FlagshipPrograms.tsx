@@ -112,16 +112,16 @@ const FlagshipPrograms = () => {
           transition={{ delay: 0.6 }}
           whileHover={{ scale: 1.03 }}
         >
-          <h3 className={styles.programTitle}>Business 360</h3>
+          {/*<h3 className={styles.programTitle}>Business 360</h3> */}
           <Image
-            src="/images/flagship1.jpg"
+            src="/images/PMP Logo.png"
             className={styles.programImage}
-            alt="Business 360"
+            alt="People Management Program"
             width={400}
             height={250}
           />
           <p>A Mini MBA Program for Entrepreneurs.</p>
-          <Link href="/services/business-360">
+          <Link href="/services/PMP">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>
@@ -141,16 +141,16 @@ const FlagshipPrograms = () => {
           transition={{ delay: 0.75 }}
           whileHover={{ scale: 1.03 }}
         >
-          <h3 className={styles.programTitle}>Dedicated Business consultation</h3>
+          {/*<h3 className={styles.programTitle}>Dedicated Business consultation</h3>*/}
           <Image
-            src="/images/flagship4.jpg"
+            src="/images/EEP Logo.png"
             className={styles.programImage}
-            alt="Dedicated Business consultation"
+            alt="Employee Empowerment Program"
             width={400}
             height={250}
           />
           <p>Customized Strategies for Next Level Business Growth.</p>
-          <Link href="/services/coaching-consulting">
+          <Link href="/services/EEP">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>

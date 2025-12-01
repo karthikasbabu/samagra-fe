@@ -26,72 +26,60 @@ const TermsAndConditions = () => {
       </motion.div>
 
       {/* Content Section */}
+      <div className={styles.secondHeading}>
+        <h2>Payment & Refund Policy </h2>
+      </div>
       <div className={styles.content}>
         <section>
-          <h2>1. Introduction</h2>
+          <h2>1. Payment Policy</h2>
           <p>
-            Welcome to our website. By accessing or using our services, you agree
-            to be bound by these Terms and Conditions. If you do not agree, you
-            may not use our services.
+            All payments made through Razorpay for our programs, workshops, or 
+training sessions are considered final and non-refundable. 
+Customers are requested to carefully review the program details, 
+schedules, and eligibility before making the payment. 
           </p>
         </section>
 
         <section>
-          <h2>2. User Responsibilities</h2>
-          <ul>
-            <li>
-              You must use our services only for lawful purposes and in accordance
-              with these Terms.
-            </li>
-            <li>
-              You agree not to use our platform to transmit any harmful or illegal
-              content.
-            </li>
-            <li>
-              You are responsible for maintaining the confidentiality of your
-              account credentials.
-            </li>
-          </ul>
+          <h2>2. Refund Policy</h2>
+          <p>We follow a strict No Refund Policy. 
+Once a seat is booked and payment is confirmed, the amount will not be 
+refunded under any circumstances.</p>
         </section>
 
         <section>
-          <h2>3. Intellectual Property</h2>
+          <h2>3. Rescheduling / Batch Transfer</h2>
           <p>
-            All content, logos, graphics, and code are the property of our company
-            and are protected by intellectual property laws. Unauthorized use is
-            prohibited.
+            If a customer is unable to attend the registered batch, we offer the flexibility 
+to transfer the seat to the next upcoming batch of the same program. 
+Requests for rescheduling must be made at least 7 days prior to the start of 
+the program to secure a seat in the next batch. 
+Batch transfer is subject to seat availability and confirmation from our team. 
           </p>
         </section>
 
         <section>
-          <h2>4. Limitation of Liability</h2>
+          <h2>4. Substitution</h2>
           <p>
-            We are not liable for any indirect, incidental, or consequential
-            damages arising from your use of the service or inability to use it.
+           Customers may nominate a substitute participant to attend the same batch. 
+Such requests must be communicated at least 3 days before the program 
+start date. 
           </p>
         </section>
 
         <section>
-          <h2>5. Termination</h2>
+          <h2>5. Program Changes</h2>
           <p>
-            We reserve the right to terminate or suspend your account at any time,
-            without prior notice, for any violation of these Terms.
+            We reserve the right to postpone, reschedule, or make changes to the 
+program due to unforeseen circumstances. 
+In such cases, the customer's seat will be automatically transferred to the 
+next available batch. 
           </p>
         </section>
 
         <section>
-          <h2>6. Changes to Terms</h2>
-          <p>
-            We may revise these Terms at any time by updating this page. It is
-            your responsibility to review them periodically for any changes.
-          </p>
-        </section>
-
-        <section>
-          <h2>7. Contact Us</h2>
-          <p>
-            If you have any questions about these Terms, please contact us at{" "}
-            <a href="mailto:support@example.com" aria-label="Send email to support@example.com">support@example.com</a>.
+          <p><strong>
+            Website is operated by : Samagra Progressive Learning solutions Private Limited </strong>
           </p>
         </section>
       </div>
