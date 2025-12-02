@@ -175,40 +175,43 @@ const counters: CounterValue[] = stats.map((s) => {
                   md:grid-cols-3 
                   lg:grid-cols-5 
                   gap-6 
-                  place-items-center
+                  place-items-stretch
                 "
               >
                 {stats.map((s, idx) => (
                   <motion.div
-                    key={s.id}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.06 * idx, duration: 0.4 }}
-                    whileHover={{ scale: 1.05, translateY: -5 }}
-                    className="
-                      relative
-                      w-[180px] h-[180px]
-                      sm:w-[200px] sm:h-[200px]
-                      lg:w-[230px] lg:h-[230px]
-                      rounded-2xl
-                      p-5 
-                      flex flex-col justify-center items-center
-                      text-center 
-                      backdrop-blur-2xl
-                      bg-white/10 
-                      shadow-[0_8px_32px_rgba(0,0,0,0.25)]
-                      border border-white/20
-                      overflow-hidden
-                    "
-                  >
+  key={s.id}
+  initial={{ opacity: 0, y: 15 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: 0.06 * idx, duration: 0.4 }}
+  whileHover={{ scale: 1.05, translateY: -5 }}
+  className="
+    relative
+    w-full
+    min-h-[10px]        /* good height for mobile */
+    sm:min-h-[190px]     /* tablet */
+    lg:min-h-[220px]     /* desktop */
+    
+    rounded-2xl
+    p-5 
+    flex flex-col justify-center items-center
+    text-center 
+    backdrop-blur-2xl
+    bg-white/10 
+    shadow-[0_8px_32px_rgba(0,0,0,0.25)]
+    border border-white/20
+    overflow-visible
+  "
+>
+
 
                     {/* Glow overlay */}
                     <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
 
                     
                     {/* CONTENT */}
-                    <div className="relative z-10 text-white">
+                    <div className="relative z-10 text-[#00A9FF]">
 
                       {/* Animated number */}
                       {"value" in s && typeof counters[idx] === "number" && (

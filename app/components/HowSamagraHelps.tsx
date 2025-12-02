@@ -144,10 +144,11 @@ future-ready business.
   {/* Left Image */}
   <div className="relative">
     <Image
-      src="/images/manworking.png"
-      alt="Man working"
+      src="/images/samagra-helps-img1.jpg"
+      alt="Samagra helps image1"
       width={214}
       height={403}
+      loading="lazy"
       className="rounded-2xl object-cover"
     />
   </div>
@@ -155,38 +156,49 @@ future-ready business.
   {/* Right Image */}
   <div className="relative">
     <Image
-      src="/images/womensmiling.png"
-      alt="Woman smiling"
+      src="/images/samagra-helps-img2.jpg"
+      alt="Samagra helps image2"
       width={341}
       height={403}
+      loading="lazy"
       className="rounded-2xl object-cover"
     />
 
     {/* Member Counter Badge (overlapping both images) */}
   <div className={`${styles.memberBadge}`}>
-  <div className="flex -space-x-3">
+<div className="flex items-center">
+  <div className="flex -space-x-2">
+
     <Image
-      src="/images/happymember-1.png"
-      alt="User 1"
-      width={46}
-      height={46}
-      className="rounded-full border border-white"
+      src="/images/clients/Lakshya-01.png"
+      alt="Client Lakshya"
+      width={80}     // increased for sharper rendering
+      height={80}
+      loading="lazy"
+      className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
+
     <Image
-      src="/images/happymember-2.png"
-      alt="User 2"
-      width={46}
-      height={46}
-      className="rounded-full border border-white"
+      src="/images/clients/Cigma-01.png"
+      alt="Client Cigma"
+      width={80}
+      height={80}
+      loading="lazy"
+      className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
+
     <Image
-      src="/images/happymember-3.png"
-      alt="User 3"
-      width={46}
-      height={46}
-      className="rounded-full border border-white"
+      src="/images/clients/NAvio-01.png"
+      alt="Client Navio"
+      width={80}
+      height={80}
+      loading="lazy"
+      className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
+
   </div>
+</div>
+
 
   <p>
     <span>500+</span>
