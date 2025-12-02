@@ -1,8 +1,6 @@
 /* styles/Home.module.css */
 
-@import url('https://fonts.googleapis.com/css2?family=Saira:wght@500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 
 
 .heroLoader {
@@ -436,7 +434,7 @@
     color: #fff;
   }
 } */
-/*@media (max-width: 1024px) {
+@media (max-width: 1024px) {
   .slideTwo,
   .slideThree {
     display: none !important;
@@ -448,7 +446,7 @@
     opacity: 1 !important;
     z-index: 2 !important;
   }
-} */
+} 
 
 
 
@@ -1801,6 +1799,9 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
 .programImage {
   border-radius: 14px;
   transition: transform 0.4s ease;
+
+  object-fit: contain !important; /* prevents cropping */
+
 }
 
 .btn {

@@ -33,7 +33,7 @@ export default function ELHPage() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
             >
-             - the ultimate learning community for all entrepreneurs. <br /> 
+             The ultimate learning community for all entrepreneurs. <br /> 
              ELH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
 
             </motion.p>

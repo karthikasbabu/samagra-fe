@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "../../styles/Home.module.css";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import PuffLoader from "react-spinners/PuffLoader";
 import BlurText from "@/components/ui/shadcn-io/blur-text";
 
 
@@ -16,6 +15,8 @@ export default function Hero() {
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const pathname = usePathname();
+
+const [isDesktop, setIsDesktop] = useState(false);
 
 
   // Show loader for minimum time (avoid blink)
@@ -38,19 +39,22 @@ export default function Hero() {
 }, []);
 
 useEffect(() => {
-  // Disable rotation on small screens
-  if (window.innerWidth < 1024) {
-    setCurrentSlide(0); // keep video slide as active
-    return;             // stop carousel rotation
+  if (window.innerWidth >= 1024) {
+    setIsDesktop(true);
   }
+}, []);
 
-  // Enable rotation on desktop
+// Desktop-only auto slide rotation
+useEffect(() => {
+  if (!isDesktop) return; // ❗ Stop rotation on mobile
+
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
   }, 5000);
 
   return () => clearInterval(interval);
-}, []);
+}, [isDesktop]);
+
 
 
   const links = [
@@ -115,23 +119,34 @@ useEffect(() => {
   </div>
 
   {/* Slide 2 — IMAGE */}
- <div
-  className={`${styles.heroSlide} ${styles.slideTwo} ${
-    currentSlide === 1 ? styles.activeSlide : ""
-  }`}
->
-  <img src="/images/space-carousel.jpg" alt="Slide 2" className={styles.heroMedia} />
-</div>
+{/* Slide 2 */}
+{isDesktop && (
+  <div className={`${styles.heroSlide} ${currentSlide === 1 ? styles.activeSlide : ""}`}>
+    <Image
+      src="/images/space-carousel.jpg"
+      alt="Slide 2"
+      fill
+      className={styles.heroMedia}
+      sizes="100vw"
+    />
+  </div>
+)}
+
+{/* Slide 3 */}
+{isDesktop && (
+  <div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
+    <Image
+      src="/images/elh-carousel.jpg"
+      alt="Slide 3"
+      fill
+      className={styles.heroMedia}
+      sizes="100vw"
+    />
+  </div>
+)}
 
 
-  {/* Slide 3 — IMAGE */}
-<div
-  className={`${styles.heroSlide} ${styles.slideThree} ${
-    currentSlide === 2 ? styles.activeSlide : ""
-  }`}
->
-  <img src="/images/elh-carousel.jpg" alt="Slide 3" className={styles.heroMedia} />
-</div>
+
 
 
   {/* DOT INDICATORS */}
