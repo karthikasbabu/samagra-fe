@@ -9,6 +9,8 @@ import { usePathname } from "next/navigation";
 type ChatMessage = {
   sender: "user" | "bot";
   text: string;
+  message?: string;      // optional message heading
+  buttons?: string[];    // optional button list
 };
 
 
@@ -177,6 +179,70 @@ const validateForm = () => {
   setErrors(newErrors);
   return Object.keys(newErrors).length === 0;
 };
+const handleSendButton = async (btn: string) => {
+  // 1️⃣ Add user bubble
+  const userMessage: ChatMessage = {
+    sender: "user",
+    text: btn,
+  };
+  setMessages((prev) => [...prev, userMessage]);
+
+  // 2️⃣ Clear input field (so text doesn't show there)
+  setInput("");
+
+  // 3️⃣ Send message to bot instantly
+  setLoading(true);
+
+  const payload = {
+    action: "sendMessage",
+    sessionId,
+    chatInput: btn,
+    metadata: {
+      userId: user.email,
+      userName: user.name,
+      userPhone: user.phone,
+      userCompany: user.company,
+    },
+  };
+
+  try {
+    const res = await fetch(
+      "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { output: text };
+    }
+
+    const botMessage: ChatMessage = {
+      sender: "bot",
+      text:
+        data.output ||
+        data.reply ||
+        data.message ||
+        "Sorry, I didn't understand that.",
+    };
+
+    setMessages((prev) => [...prev, botMessage]);
+  } catch (err) {
+    setMessages((prev) => [
+      ...prev,
+      { sender: "bot", text: "⚠️ Connection error. Please try again." },
+    ]);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
 
   // -----------------------------------------------------
@@ -216,11 +282,25 @@ const validateForm = () => {
     );
 
     setMessages([
-      {
-        sender: "bot",
-        text: `Hi ${user.name}! How can I help you today?`,
-      },
-    ]);
+  {
+    sender: "bot",
+    text: "service_buttons", // <-- special identifier
+    buttons: [
+      "SPACE Premium",
+      "Entrepreneurial Learning Hub (Malayalam)",
+      "Business Coaching Community (Tamil)",
+      "1 Day Offline Training Programs",
+      "Business Consultations",
+      "Employee Training Programs",
+      "1 Hour Consultations",
+    ],
+    message:
+      "Hi " +
+      user.name +
+      "! Welcome to Samagra Progressive Learning Solutions. Are you an entrepreneur interested in joining a premium community or exploring structured business coaching.\nPlease choose a service below:",
+  },
+]);
+
 
     setChatStage("chat");
   };
@@ -570,7 +650,24 @@ const validateForm = () => {
       : "bg-gray-200 text-gray-800 rounded-bl-none"
   }`}
 >
-  {renderMessageText(msg.text)}
+  {msg.text === "service_buttons" ? (
+  <div className="flex flex-col gap-2">
+    <p className="text-[14px] text-gray-800 mb-2">{msg.message}</p>
+
+    {msg.buttons?.map((btn, idx) => (
+      <button
+        key={idx}
+        onClick={() => handleSendButton(btn)}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm text-left hover:bg-indigo-700 transition"
+      >
+        {btn}
+      </button>
+    ))}
+  </div>
+) : (
+  renderMessageText(msg.text)
+)}
+
 </div>
                         {msg.sender === "user" && (
                           <div className="w-8 h-8 rounded-full bg-gray-400 flex items-center justify-center ml-2">

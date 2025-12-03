@@ -183,7 +183,7 @@ future-ready business.
       alt="Client Cigma"
       width={80}
       height={80}
-      loading="lazy"
+
       className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
 
@@ -192,7 +192,7 @@ future-ready business.
       alt="Client Navio"
       width={80}
       height={80}
-      loading="lazy"
+
       className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
 
