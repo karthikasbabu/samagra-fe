@@ -82,6 +82,12 @@ export default function ContactPage() {
       setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
     } else {
       const err = await res.json();
+
+  // SHOW SERVER LOGS IN BROWSER CONSOLE
+  console.error("SERVER ERROR:", err.debug);
+  console.error("SERVER STACK:", err.stack);
+
+
       alert(err.error || "Failed to send email");
     }
   } catch (error) {

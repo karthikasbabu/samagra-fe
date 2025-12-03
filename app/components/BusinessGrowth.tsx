@@ -74,8 +74,7 @@ export default function BusinessGrowthSection() {
   </div>
 </div>
 
-
-          <div className={styles.featureCardCenter}>
+<div className={styles.featureCardCenter}>
             <div className={styles.featureIcon}>
               <Image src="/images/plus-icon.svg" alt="Plus Icon" width={48} height={48} />
             </div>

@@ -14,8 +14,8 @@ export async function POST(req) {
 
     // 1️⃣ Send to admin
     const { error: adminError } = await resend.emails.send({
-      from: "Samagra Contact Form <developer@nerdience.com>",
-      to: ["developer@nerdience.com"], // admin email
+      from: "Samagra Contact Form <info@samagralearning.com>",
+      to: ["info@samagralearning.com", "hr@samagralearning.com" ], // admin email
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
@@ -34,7 +34,7 @@ export async function POST(req) {
 
     // 2️⃣ Send confirmation to user
     const { error: userError } = await resend.emails.send({
-      from: "Samagra Learning <developer@nerdience.com>",
+      from: "Samagra Learning <info@samagralearning.com>",
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `
@@ -57,6 +57,13 @@ export async function POST(req) {
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Contact API error:", err);
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+   return NextResponse.json(
+    {
+      error: "Email failed",
+      debug: err?.message || "Unknown error",   // This goes to browser
+      stack: err?.stack || ""
+    },
+    { status: 500 }
+  );
   }
 }
