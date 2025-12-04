@@ -2,7 +2,9 @@
   all: revert;
   font-family: inherit;
 }
-
+.blogPageWrapper {
+  padding-top: 150px; /* adjust as needed */
+}
 .blogContent h1,
 .blogContent h2,
 .blogContent h3,

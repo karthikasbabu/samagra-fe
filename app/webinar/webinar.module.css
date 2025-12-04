@@ -62,6 +62,7 @@
   padding: 6rem 1.5rem 3rem;
   position: relative;
   z-index: 10;
+  margin-top: 60px;
 }
 .hero h1 {
   font-size: 3rem;

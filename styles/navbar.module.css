@@ -1,16 +1,27 @@
 /* Navbar container */
 .navbar {
-  background-color: rgb(39, 29, 113);
-  color: white;
-  width: 100%;
-  z-index: 100;
+ background: #ffffff;
+  border-radius: 70px;        /* ⬅ More rounded corners */
+  width: 94%;
+  max-width: 1500px;
+  padding: 0 30px;         /* ⬅ Reduced height */
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 999;
+   position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Logo */
 .logo {
   width: 202px;
   height: auto;
-  max-height: 120px;
+  max-height: 100px;
   transform: scale(2);     /* reduced from 2 to avoid pushing navbar height */
   object-fit: contain;
   margin-left: 10px;
@@ -25,102 +36,103 @@
   gap: 0.5rem;
 }
 
+
 /* Desktop Nav Links */
+
+.nav li {
+  list-style: none;
+}
 .homeNav {
-  display: flex;
-  flex-direction: row;
-  gap: 40px;
-  font-family: 'Saira', sans-serif;
+  display: flex;        /* makes links horizontal */
+  flex-direction: row;  /* ensures row layout */
+  gap: 40px;            /* space between links */
+  font-family: 'Manrope', sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: white;
-  margin: 0;
+  color: #04016C;
+  margin: 0;            /* remove default ul spacing */
   padding: 0;
   list-style: none;
-  margin-top: 20px;
 }
-.homeNav  li:hover {
-  color: #00B0EE; /* optional hover highlight */
+
+.homeNav li:hover {
+  color: #00B0EE;
+}
+/* Active link color (same as hover color) */
+.activeLink {
+  color: #00B0EE !important;
+  position: relative;
 }
 
 
 /* Underline effect for ALL navbar items (text + logo) */
 .homeNav li a {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 4px; /* aligns underline perfectly */
+  display: inline-block;
+  padding-bottom: 4px;
+  overflow: hidden;
 }
 
 .homeNav li a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0;     /* underline matches text baseline */
-  width: 0;
-  height: 3px;
-  background-color: currentColor;
-  transition: width 0.25s ease-in-out;
-}
-
-.homeNav li a:hover::after {
-  width: 100%;
-}
-
-/* Active link underline */
-.activeLink::after {
-  width: 100%;
-  background-color: #00B0EE;
-}
-/* Ensure active link always shows underline */
-.homeNav li a.activeLink {
-  padding-bottom: 4px; /* same as hover */
-  color: #00B0EE !important; /* active color */
-}
-
-.homeNav li a.activeLink::after {
-  width: 100% !important; /* force underline */
-  height: 3px;
   bottom: 0;
+  width: 100%;         /* match text width */
+  height: 3px;
+  background: #00B0EE;
+  border-radius: 20px;
+  transform: scaleX(0);      /* hidden */
+  transform-origin: left;
+  transition: transform 0.35s ease;
 }
 
-
-/* Make underline work properly under the SPACE logo too */
-.homeNav li a span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Hover underline animation */
+.homeNav li:hover a::after {
+  transform: scaleX(1);
 }
-/* Fix vertical alignment of SPACE logo to match text links */
+
+/* ACTIVE LINK — show underline permanently */
+.activeLink {
+  position: relative;
+}
+
+.activeLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;           /* exact text width */
+  height: 3px;
+  background: #00B0EE;
+  border-radius: 20px;
+  transform: scaleX(1) !important;   /* force visible */
+}
+
+/* Ensure image has ZERO spacing */
 .spaceLogo {
-  display: block;
-  margin-top: 3px;   /* adjust until perfectly aligned */
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  line-height: 0 !important;
 }
-
 /* Default SPACE logo: white */
-.spaceLogo {
-  filter: brightness(10000%) saturate(0%) contrast(200%) !important;
-  
-}
 
-/* Hover = exact #00B0EE (same as About link) */
+
+/* Hover = exact #00B0EE (same as About link) 
 .spaceLogo:hover {
   filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg) brightness(103%) contrast(101%) !important;
 
-}
-/* ACTIVE state color for SPACE logo */
+}*/
+/* ACTIVE state color for SPACE logo 
 .activeLink .spaceLogo {
   filter: invert(47%) sepia(89%) saturate(2476%) hue-rotate(170deg)
     brightness(103%) contrast(101%) !important;
-}
+}*/
 
 
 
-/* Make SPACE logo white in mobile menu */
-.spaceLogoMobile {
-  filter: brightness(10000%) saturate(0%) contrast(200%) !important;
-}
+
 /* Mobile menu spacing fix */
 
 
@@ -130,7 +142,7 @@
   margin: 0 auto !important;
   width: 70px !important;
   height: auto !important;
-  filter: brightness(10000%) saturate(0%) contrast(200%) !important; /* white */
+ 
 }
 
 .spaceLogoMobileWrapper {
@@ -143,6 +155,7 @@
 
 
 /* Book Webinar Button */
+/* Book Webinar button */
 .bookButton {
   display: flex;
   align-items: center;
@@ -150,29 +163,31 @@
   width: 180px;
   height: 48px;
   padding: 0 16px;
-  border: 1px solid #fff;
+  border: 1px solid #04016C;   /* same as hover */
   border-radius: 100px;
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
   font-size: 16px;
-  color: #fff;
-  background-color: inherit;
+  background-color: #04016C;   /* same as hover */
+  color: #fff;                 /* same as hover */
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
+/* Hover stays identical (no visual change) */
 .bookButton:hover {
-  background-color: #04016C;
-  color: #00B0EE;
+  background-color: #00B0EE;
+  color: #fff;
+  border: none;
 }
 
 .buttonText {
   flex: 1;
   text-align: left;
-  transition: color 0.3s ease;
 }
 
-.arrowCircle {
+/* Arrow circle (white always) */
+.bookButton .arrowCircle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -180,24 +195,19 @@
   height: 32px;
   border-radius: 50%;
   background-color: #fff;
-  transition: all 0.3s ease;
   margin-left: 8px;
   margin-right: -12px;
 }
 
-.bookButton:hover .arrowCircle {
-  background-color: #fff;
-}
-
-.arrowIcon {
+/* Arrow color inside (hover color permanently) */
+.bookButton .arrowIcon {
   width: 16px;
   height: 16px;
-  color: #083F9B;
-  transition: all 0.3s ease;
+  color: #04016C;    /* same as hover arrow */
 }
 
 .bookButton:hover .arrowIcon {
-  color: #04016C;
+  color: #00B0EE;
 }
 
 /* Login Button */
@@ -238,10 +248,6 @@
   color: #00B0EE;
 }
 
-.activeLink {
-  color: #00B0EE !important;
-  position: relative;
-}
 
 
 @media (max-width: 500px) {
@@ -298,11 +304,12 @@
 }
 
 /* Medium screens (Tablet) */
-@media (min-width: 501px ) and (max-width: 889px) {
+@media (min-width: 501px ) and (max-width: 888px) {
  /* Logo */
   .logo {
-    width: 160px;
+    width: 140px;
     height: auto;
+    padding-left: 30px;
   }
 
   /* Navbar */
@@ -338,12 +345,6 @@
     height: 14px;
   }
 
-  /* Hero Section */
-  .heroBadge {
-    font-size: 13px;
-    padding: 6px 16px;
-    margin-bottom: 1rem;
-  }
   .mobileMenu a {
     color: white;
     font-size: 16px;
@@ -353,48 +354,100 @@
 }
 
 /* Tablet View: 821px to 1025px */
-@media (min-width: 890px) and (max-width: 1290px) {
+@media (min-width: 889px) and (max-width: 1290px) {
+  .navbar{
+    padding: 6px 22px;        /* smaller height */
+    border-radius: 60px;      /* keep rounded pill */
+    width: 96%;
+    margin: 10px auto;
+  }
   /* Logo */
   .logoContainer {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    flex: 0 0 auto;
-    margin-right: 12px;
+   gap: 0.3rem;
   }
 
   .logo {
-    width: 130px !important;
-    height: auto !important;
+    width: 160px !important;
+    transform: scale(1.3);    /* reduce huge scaling */
+    margin-left: 2px;
+    margin-top: 0px;
+    margin-bottom: 0px;
   }
 
   /* Navbar links */
   .homeNav {
-    display: flex !important;
-    gap: 16px !important;
-    flex-wrap: wrap;
+  gap: 12px !important;        /* reduce spacing */
+    font-size: 15px !important;  /* smaller text */
+    font-weight: 500;
+    align-items: center !important;
   }
-
+.spaceLogo {
+    transform: translateY(16px) !important; /* 🔥 Pixel-level alignment */
+  }
+  
   .homeNav li a {
-    font-size: 15px !important;
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 3px !important;
+    overflow: visible !important;
+  }
+    /* RESET underline behavior (VERY IMPORTANT) */
+  .homeNav li a::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -3px !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: #00B0EE !important;
+    border-radius: 20px !important;
+
+    transform: scaleX(0) !important;
+    transform-origin: left !important;
+    transition: transform 0.35s ease !important;
+  }
+    /* Hover underline */
+  .homeNav li:hover a::after {
+    transform: scaleX(1) !important;
   }
 
-  /* Buttons */
-  .bookButton,
-  .loginButton {
-    width: auto !important;
+  /* Active link underline */
+.homeNav li a.activeLink::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -3px !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: #00B0EE !important;
+    border-radius: 20px !important;
+
+    transform: scaleX(1) !important;
+  }
+
+    /* Book Button */
+  .bookButton {
+    width: 150px !important;
+    height: 40px !important;
+    padding: 0 14px !important;
     font-size: 14px !important;
-    padding: 6px 19px !important;
+    border-radius: 100px !important;
   }
 
-  .arrowCircle {
-    width: 22px !important;
-    height: 22px !important;
+  .buttonText {
+    font-size: 14px !important;
   }
 
-  .arrowIcon {
-    width: 12px !important;
-    height: 12px !important;
+  .bookButton .arrowCircle {
+    width: 26px !important;
+    height: 26px !important;
+    margin-left: 6px !important;
+    margin-right: -10px !important;
+  }
+
+  .bookButton .arrowIcon {
+    width: 13px !important;
+    height: 13px !important;
   }
 
   /* General fixes */

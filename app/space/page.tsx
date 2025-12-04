@@ -100,7 +100,7 @@ const counters: CounterValue[] = stats.map((s) => {
           <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
             
             {/* HERO GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mt-30">
               
               {/* LEFT */}
               <motion.div

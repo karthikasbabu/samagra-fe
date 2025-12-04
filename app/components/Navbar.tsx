@@ -12,11 +12,11 @@ export default function Navbar() {
   const pathname = usePathname(); // ✅ current route path
 
   return (
-    <nav className={`${styles.navbar} mx-auto flex flex-wrap justify-between items-center px-4 md:px-6 py-4 relative`}>
+    <nav className={`${styles.navbar}`}>
       {/* Logo */}
       <Link href="/" aria-label="Go to Home" className={`${styles.logoContainer} flex-shrink-0`}>
   <img
-    src="/images/white-logo.png"
+    src="/images/blue-logo.png"
     alt="Samagra Logo"
     className={styles.logo}
   />
@@ -30,22 +30,21 @@ export default function Navbar() {
           
           { href: "/about", label: "About" },
           { href: "/services", label: "Services" },
-            {
-            href: "/space",
-            label: (
-              <span className="inline-flex items-center h-[28px]">
-               <Image
-  src="/images/Space-logo.png"
-  width={85}
-  height={28}
-  alt="SPACE"
- className={`${styles.spaceLogo} object-contain`}
-
-/>
-              </span>
-            ),
-            isImage: true,
-          },
+          {
+  href: "/space",
+  label: (
+    <span className="flex items-center h-[28px] p-0 m-0 leading-none">
+      <Image
+        src="/images/Space-logo.png"
+        width={85}
+        height={28}
+        alt="SPACE"
+        className={`object-contain ${styles.spaceLogo}`}
+      />
+    </span>
+  ),
+  isImage: true,
+},
           { href: "/contact", label: "Contact Us" },
           //{ href: "/books", label: "Books" },
           { href: "/gallery", label: "Gallery" },
@@ -63,7 +62,7 @@ export default function Navbar() {
       </ul>
 
       {/* Desktop Buttons */}
-      <div className="hidden min-[890px]:flex items-center gap-4 lg:gap-3">
+      <div className="hidden min-[888.9px]:flex items-center">
         <Link href="/webinar" aria-label="Open Webinar Page" className={styles.bookButton}>
           <span className={styles.buttonText}>Book Webinar</span>
           <span className={styles.arrowCircle}>
@@ -74,15 +73,15 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Burger */}
-      <div className="max-[889.9px]:flex hidden items-center">
+      <div className="max-[888.9px]:flex hidden items-center">
         <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X color="white" size={28} /> : <Menu color="white" size={28} />}
+          {isMenuOpen ? <X color="#04016C" size={28} /> : <Menu color="#04016C" size={28} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-[rgb(39,29,113)] flex flex-col items-center py-4 gap-4 max-[889.9px]:flex z-50 text-white">
+        <div className="absolute top-full left-0 w-full bg-white flex flex-col items-center py-4 gap-4 max-[887.9px]:flex hidden z-50 text-[#04016C]">
           {[
             { href: "/", label: "Home" },
            

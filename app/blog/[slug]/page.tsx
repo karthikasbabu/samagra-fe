@@ -242,9 +242,8 @@ const [toast, setToast] = useState("");
   borderRadius: "16px",
   wordBreak: "break-word",
   overflowWrap: "anywhere",
-}}
-
-      >
+  paddingTop: "150px",
+}}>
         <h1
           style={{
             fontSize: "2.8rem",
@@ -268,6 +267,7 @@ const [toast, setToast] = useState("");
           • {readingTime} min read
         </p>
       </motion.div>
+
 
       {/* 📝 Blog Content */}
       <motion.div

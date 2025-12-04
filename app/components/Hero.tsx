@@ -209,7 +209,7 @@ useEffect(() => {
 
 
           <div className="hidden min-[888.9px]:flex items-center">
-            <Link href="/webinar" className={styles.bookButton}>
+            <Link href="/webinar" aria-label="Open Webinar Page" className={styles.bookButton}>
               <span className={styles.buttonText}>Book Webinar</span>
               <span className={styles.arrowCircle}>
                 <ArrowUpRight className={styles.arrowIcon} />
