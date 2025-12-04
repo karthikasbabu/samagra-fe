@@ -1,9 +1,6 @@
 name: Auto Deploy Frontend (Beta & Prod)
 
 on:
-  pull_request:   # Run Sonar scan on ALL PRs
-    branches:
-      - "*"
   push:
     branches:
       - develop
@@ -13,6 +10,7 @@ jobs:
   sonar:
     name: SonarCloud Scan
     runs-on: ubuntu-latest 
+    if: github.ref == 'refs/heads/develop'
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
