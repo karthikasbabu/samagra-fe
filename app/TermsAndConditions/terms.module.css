@@ -22,6 +22,7 @@
   hyphens: auto;
   overflow: hidden; /* ✅ Prevent scrollbars and right-side overflow */
   isolation: isolate; /* ✅ Keeps pseudo-element contained */
+  margin-top: 60px;
 }
 
 .header::after {

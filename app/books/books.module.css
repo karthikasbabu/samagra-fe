@@ -1,16 +1,17 @@
 .booksContainer {
   max-width: 1200px;
-  margin: 100px auto;
-  padding: 0 20px;
+  margin: 0 auto;
+  padding: 150px 20px;
   text-align: center;
   font-family: "Manrope", sans-serif;
 }
 
-.title {
+.titleHeading {
   font-size: 56px;
   font-weight: 700;
   color: #002b6b;
   margin-bottom: 10px;
+
 }
 
 .subtitle {
@@ -106,7 +107,7 @@
 }
 
 @media (max-width: 768px) {
-  .title {
+  .titleHeading {
     font-size: 32px;
   }
 

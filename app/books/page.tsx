@@ -59,7 +59,7 @@ export default function BooksPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
       >
-        <h1 className={styles.title}>Our Books</h1>
+        <h1 className={styles.titleHeading}>Our Books</h1>
         <p className={styles.subtitle}>
           Explore insightful books on learning, growth, and excellence.
         </p>

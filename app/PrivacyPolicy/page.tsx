@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
       <header className={styles.header}>
         <h1>Privacy Policy</h1>
         <p className={styles.subHeading}>
-        <strong>Effective Date: ……</strong> <br />
+        <strong>Effective Date: 01-12-2025</strong> <br />
 Samagra Progressive Learning Solutions Pvt Ltd is committed to protecting your privacy and 
 safeguarding the personal information you share with us. This Privacy Policy explains how 
 we collect, use, disclose, and secure your information when you access our website, 
@@ -54,14 +54,14 @@ performance and user experience.
         <section>
           <h2>2. How We Use Your Information </h2>
           <h3>2.1 Delivering Services </h3>
-          <p>
-           Your information enables us to: 
-           <ul>
+          
+          
+           <ul>  Your information enables us to: 
            <li>Provide training content </li>
            <li>Track your progress </li>
            <li>Personalize recommendations and learning paths </li>
            </ul>
-          </p>
+      
            <h3>2.2 Community Engagement  </h3>
           <p>
            We use your information to facilitate discussions, peer interactions, and collaborative 
@@ -69,14 +69,14 @@ activities within the SPACE community.
           </p>
 
   <h3>2.3 Communication </h3>
-          <p>
-          We may use your contact details to send: 
-           <ul>
+          
+          
+           <ul>  We may use your contact details to send: 
            <li>Program updates </li>
            <li>Training notifications </li>
            <li>Important announcements you may manage or opt out of communications at any time. </li>
            </ul>
-          </p>
+         
         </section>
 
         <section>

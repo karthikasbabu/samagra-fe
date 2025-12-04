@@ -107,7 +107,7 @@ export default function ContactPage() {
 >
 
         <motion.h1
-          className={styles.title}
+          className={styles.contactTitle}
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
