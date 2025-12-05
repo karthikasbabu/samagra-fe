@@ -28,7 +28,7 @@ export default function ServicesPage() {
     {
       title: "IPO Readiness",
       slug: "ipo-readiness",
-      desc: "Track learner progress with real-time dashboards and data insights that empower better educational outcomes.",
+      desc: "We help businesses prepare for a successful public listing through structured financial assessments, compliance support, documentation guidance, and strategic readiness planning to meet regulatory and market expectations.",
       icon: "/images/flagship2.jpg",
     },
     {
@@ -38,9 +38,9 @@ export default function ServicesPage() {
       icon: "/images/flagship4.jpg",
     },
     {
-      title: "Coaching & Consulting",
-      slug: "coaching-consulting",
-      desc: "Our creative team crafts multimedia learning content, combining design, pedagogy, and technology.",
+      title: "Business Consultation",
+      slug: "business-consultation",
+      desc: "Focused, action-oriented business advisory to solve your key challenges in strategy, operations, sales, and systems—ensuring clarity, growth, and sustainable business performance.",
       icon: "/images/flagship5.jpg",
     },
     {
