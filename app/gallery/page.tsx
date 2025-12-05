@@ -202,26 +202,31 @@ export default function GalleryPage() {
             </div>
 
             {/* categories */}
-            <div className={styles.categoryRow}>
-  <label className={styles.filterLabel}>
-    <Filter size={20} className={styles.filterIcon} />
-  </label>
-
-  <select
-    value={selectedCategory === "all" ? "" : selectedCategory}
-    onChange={(e) =>
-      setSelectedCategory(e.target.value === "" ? "all" : Number(e.target.value))
-    }
-    className={styles.categorySelect}
+            {/* CATEGORY HEADINGS */}
+<div className={styles.categoryPills}>
+  <div
+    className={`${styles.pill} ${
+      selectedCategory === "all" ? styles.activePill : ""
+    }`}
+    onClick={() => setSelectedCategory("all")}
   >
-    <option value="">All</option>
-    {categories.map((c) => (
-      <option key={c.id} value={c.id}>
-        {c.name}
-      </option>
-    ))}
-  </select>
+    <span>All</span>
+  </div>
+
+  {categories.map((c) => (
+    <div
+      key={c.id}
+      className={`${styles.pill} ${
+        selectedCategory === c.id ? styles.activePill : ""
+      }`}
+      onClick={() => setSelectedCategory(c.id)}
+    >
+         <span>{c.name}</span>
+    </div>
+  ))}
 </div>
+
+
 
           </div>
         </section>

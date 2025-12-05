@@ -183,18 +183,17 @@ future-ready business.
       alt="Client Cigma"
       width={80}
       height={80}
-    loading="lazy"
+      loading="lazy"
       className="w-[42px] h-[42px] rounded-full border-2 border-white object-contain shadow-sm bg-white p-[2px]"
     />
 
     <Image
-      src="/images/clients/NAvio-01.png"
+      src="/images/clients/Navio-01.png"
       alt="Client Navio"
       width={80}
       height={80}
-loading="lazy"
+      loading="lazy"
       className="w-[42px] h-[42px] rounded-full border-2 border-white object-cover shadow-sm bg-white"
-
     />
 
   </div>
