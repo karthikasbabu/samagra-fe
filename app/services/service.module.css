@@ -239,7 +239,7 @@
 }
 
 .featureCard {
-  background: white;
+  background: rgb(11, 0, 73);
   border-radius: 1.5rem;
   padding: 2rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
@@ -257,14 +257,14 @@
 }
 
 .featureTitle {
-  color: #002b6b;
+  color: #fff;
   font-weight: 600;
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
 .featureText {
-  color: #4b5563;
+  color: #77b0ff;
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -273,7 +273,7 @@
   text-align: center;
   padding: 2rem;
   border-radius: 20px;
-  background: #fff;
+  background: #0c0139;
   box-shadow: 0 8px 24px rgba(0,0,0,0.05);
   display: flex;
   flex-direction: column;
@@ -299,4 +299,30 @@
   stroke: #0b2c5f; /* Dark blue color matching your theme */
 }
 
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
 
+.featureCard {
+  animation: floatCard 3s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.featureCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #65b5ff, transparent);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
