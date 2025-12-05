@@ -82,6 +82,12 @@ export default function ContactPage() {
       setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
     } else {
       const err = await res.json();
+
+  // SHOW SERVER LOGS IN BROWSER CONSOLE
+  console.error("SERVER ERROR:", err.debug);
+  console.error("SERVER STACK:", err.stack);
+
+
       alert(err.error || "Failed to send email");
     }
   } catch (error) {
@@ -101,7 +107,7 @@ export default function ContactPage() {
 >
 
         <motion.h1
-          className={styles.title}
+          className={styles.contactTitle}
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

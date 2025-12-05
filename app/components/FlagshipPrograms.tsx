@@ -59,8 +59,10 @@ const FlagshipPrograms = () => {
             src="/images/Space-logo.png"
             className={styles.programImage}
             alt="SPACE Community"
-            width={400}
+            width={200}
             height={250}
+            priority
+            sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
           <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
           <Link href="/space">
@@ -88,8 +90,10 @@ const FlagshipPrograms = () => {
             src="/images/ELH-logo.png"
             className={styles.programImage}
             alt="ELH"
-            width={400}
+            width={200}
             height={250}
+            priority
+            sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
           <p>The Ultimate Learning Community for All Entrepreneurs.</p>
           <Link href="/services/samagra-elh">
@@ -119,6 +123,7 @@ const FlagshipPrograms = () => {
   width={400}
   height={250}
   className={`${styles.programImage} ${styles.business360Img}`}
+  sizes="(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 400px"
 />
 
 
@@ -150,6 +155,7 @@ const FlagshipPrograms = () => {
             alt="Employee Empowerment Program"
             width={400}
             height={250}
+            sizes="(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 400px"
           />
           <p>Customized Strategies for Next Level Business Growth.</p>
           <Link href="/services/EEP">

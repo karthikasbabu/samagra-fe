@@ -6,16 +6,49 @@ import { motion } from "framer-motion";
 import styles from "./about.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
+import { useState, useEffect } from "react";
+
 
 export default function AboutPage() {
+  const images: string[] = [
+  "/images/madhu-1.jpg",
+  "/images/madhu-2.jpg",
+  "/images/madhu-3.jpg",
+  "/images/madhu-4.jpg",
+  "/images/madhu-5.jpg",
+  "/images/madhu-6.jpg",
+  "/images/madhu-7.jpg",
+  "/images/madhu-8.jpg",
+];
+
+const [index, setIndex] = useState<number>(0);
+const [isPaused, setIsPaused] = useState<boolean>(false);
+// Auto scroll carousel every 3 seconds
+useEffect(() => {
+  if (isPaused) return;  // stop auto-scroll on hover
+
+  const interval = setInterval(() => {
+    setIndex((prev) => (prev + 1) % images.length);
+  }, 3000);
+
+  return () => clearInterval(interval);
+}, [isPaused, images.length]);
+
+
+
   return (
+
+    
     <>
       <Navbar />
 
       <main className={styles.aboutPage}>
+        
         {/* Hero Section */}
         <section className={styles.heroSection}>
+          
           <div className={styles.heroContainer}>
+            
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -35,6 +68,7 @@ export default function AboutPage() {
             </motion.p>
           </div>
         </section>
+        
 
         {/* Who We Are */}
         <section className={styles.whoWeAre}>
@@ -122,90 +156,51 @@ export default function AboutPage() {
     About Madhu Bhaskaran
   </motion.h2>
 
-  <motion.h3
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.1, duration: 0.5 }}
-    className={styles.subHeading}
+  {/*  Center Mode Carousel */}
+<div className={styles.singleCarousel} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
+  
+  {/* Left Arrow */}
+  <button
+    className={styles.arrowLeft}
+    onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
   >
-    Founder of Samagra Progressive Learning Solutions Pvt Ltd
-  </motion.h3>
-  <p className={styles.sectionText}>
-   Aim to create a sense of total revamping in the lives of entrepreneurs by crafting world-class products and programs that would help, support and guide them to take their life and business to the next level.
-  </p>
+    ❮
+  </button>
 
-  <motion.h3
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.2, duration: 0.5 }}
-    className={styles.subHeading}
-  >
-    Founder of Space
-  </motion.h3>
-  <p className={styles.sectionText}>
-    Global, Premium, Collaborative Growth-oriented Community of Entrepreneurs.
-  </p>
+  {/* Image */}
+ <motion.img
+  key={index}
+  src={images[index]}
+  alt={`Slide-${index}`}
+  className={styles.carouselImage}
+  initial={{ opacity: 0, x: 40 }}
+  animate={{ opacity: 1, x: 0 }}
+  whileHover={{ scale: 1.05 }}   // ⭐ hover zoom effect
+  transition={{ duration: 0.5 }}
+/>
 
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.5 }}
+
+  {/* Right Arrow */}
+  <button
+    className={styles.arrowRight}
+    onClick={() => setIndex((i) => (i + 1) % images.length)}
   >
-    <h3 className={styles.subHeading}>Proficiency & Expertise in Training</h3>
-    <p className={styles.sectionText}>
-      Spanned an impressive <strong>32 years</strong> imparting knowledge and expertise to more than 2,00,000 individuals hailing from various backgrounds.
-    </p>
-  </motion.div>
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.5 }}
-  >
-    <h3 className={styles.subHeading}>Academic & Professional Endorsements</h3>
-    <ul>
-      <li>MHRM (Master of Human Resource Management)</li>
-      <li>PG Diploma in Organisational Development</li>
-      <li>ICF (International Coaching Federation)</li>
-      <li>Certification in Marketing by the University of Edinburgh</li>
-      <li>Certified International Firewalk Instructor Trained by Peggy Dylan - Mother of Firewalk</li>
-      <li>Certified NLP Practitioner</li>
-      <li>Certified International Yoga Teacher</li>
-      <li>Certified Hypnotherapist</li>
-    </ul>
-  </motion.div>
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.5 }}
-  >
-    <h3 className={styles.subHeading}>Author of 3 Bestselling Books</h3>
-   <ul>
-    <li>Benefits of Failure</li>
-    <li>Failure to Success</li>
-    <li>Decision Making</li>
-   </ul>
-  </motion.div>
-   <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.5 }}
-  >
-    <h3 className={styles.subHeading}>Columns</h3>
-   <ul>
-    <li>Wrote Columns (Vazhi Vilakku) for Malayala Manorama Metro - Kannur edition</li>
-    <li>Wrote Columns Vyavasayam Magazine (Industrial Magazine by KSSIA)</li>
-   </ul>
-  </motion.div>
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.5 }}
-  >
-    <h3 className={styles.subHeading}>Social Media Influencer</h3>
-    <p className={styles.sectionText}>
-     Most viewed Malayalam and Tamil Motivational Speaker. More than 80 million views and 11,00,000+ subscribers in both YouTube channels.
-    </p>
-  </motion.div>
+    ❯
+  </button>
+
+  {/* Dot Indicators */}
+  <div className={styles.dots}>
+    {images.map((_, i) => (
+      <span
+        key={i}
+        className={`${styles.dot} ${i === index ? styles.activeDot : ""}`}
+        onClick={() => setIndex(i)}
+      />
+    ))}
+  </div>
+</div>
+
+
 </section>
 
 {/* CORE VALUES SECTION */}

@@ -17,7 +17,7 @@ export default function ELHPage() {
       <main className="bg-white text-[#0f172a]">
         {/* ------------------ HERO SECTION ------------------ */}
         <section className="bg-gradient-to-br from-[#0f172a] via-[#0b1d3a] to-[#002b6b] text-white py-24 px-6">
-          <div className="max-w-6xl mx-auto text-center">
+          <div className="max-w-6xl mx-auto text-center mt-30">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -33,7 +33,7 @@ export default function ELHPage() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
             >
-             - the ultimate learning community for all entrepreneurs. <br /> 
+             The ultimate learning community for all entrepreneurs. <br /> 
              ELH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
 
             </motion.p>

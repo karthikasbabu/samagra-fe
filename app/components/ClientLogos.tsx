@@ -21,6 +21,7 @@ function ClientLogos() {
 
   const [isVisible, setIsVisible] = useState(false);
   const [isPaused, setPaused] = useState(false);
+  
 
   // Intersection observer to trigger animations / preload behavior
   useEffect(() => {
@@ -151,7 +152,7 @@ function ClientLogos() {
         >
           <div className={styles.sliderTrack}>
             {logos.map((logo, index) => {
-              const eager = index < 6;
+              //const eager = index < 16;
               return (
                 <div className={styles.logoCard} key={logo + index}>
                   <Image
@@ -159,8 +160,8 @@ function ClientLogos() {
                     alt={`logo-${index}`}
                     width={200}
                     height={120}
-                    loading={eager ? "eager" : "lazy"}
-                    priority={eager}
+                   // loading={eager ? "eager" : "lazy"}
+                    //priority={eager}
                     className={styles.logoImg}
                   />
                 </div>

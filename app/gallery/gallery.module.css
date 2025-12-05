@@ -8,6 +8,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  font-family: "Manrope", sans-serif;
 }
 
 /* Background Image */
@@ -43,6 +44,8 @@
   text-align: center;
   color: white;
   padding: 18px 20px;
+  font-family: "Manrope", sans-serif;
+
 }
 
 .heroTitle {

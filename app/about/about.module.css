@@ -17,6 +17,7 @@
 .heroContainer {
   max-width: 1120px;
   margin: 0 auto;
+  margin-top: 60px;
 }
 
 .heroTitle {
@@ -73,6 +74,8 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
+
+
 .madhuSection {
   padding: 3rem  1rem 10px;              /* matches other sections */
   max-width: 1120px;               /* same width as whoWeAre & teamSection */
@@ -80,6 +83,176 @@
   text-align: left;
   font-family: "Manrope", sans-serif;
 }
+
+/* -------------------------
+   🔥 Madhu Image Carousel
+--------------------------*/
+/* --- CENTER MODE CAROUSEL (FIXED VERSION) --- */
+
+/* --- SIMPLE SINGLE IMAGE CAROUSEL --- */
+
+.singleCarousel {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.carouselImage {
+  width: 100%;
+  height: 560px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;  /* smooth scaling animation */
+}
+
+.singleCarousel:hover .carouselImage {
+  transform: scale(1.03);   /* slight zoom-in */
+}
+
+/* Arrows */
+.arrowLeft,
+.arrowRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgb(66, 179, 240);
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.18);
+  font-size: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.arrowLeft {
+  left: -60px;
+}
+
+.arrowRight {
+  right: -60px;
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.activeDot {
+  width: 24px;
+  height: 10px;
+  border-radius: 8px;
+  background: #444;
+}
+
+/* -------------------------------------- */
+/* RESPONSIVE STYLES */
+/* -------------------------------------- */
+
+@media (max-width: 1134px) {
+.arrowLeft,
+  .arrowRight {
+   display: none;
+  }
+}
+@media (max-width: 990px) {
+  .carouselImage {
+    height: 498px;
+  }
+  .arrowLeft,
+  .arrowRight {
+   display: none;
+  }
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 800px) {
+  .carouselImage {
+    height: 388px;
+  }
+  .arrowLeft,
+  .arrowRight {
+   display: none;
+  }
+}
+
+/* Small screens (mobile large) */
+@media (max-width: 668px) {
+  .carouselImage {
+    height: 330px;
+  }
+
+  .arrowLeft,
+  .arrowRight {
+   display: none;
+  }
+
+  .arrowLeft {
+    left: -10px;
+  }
+
+  .arrowRight {
+    right: -10px;
+  }
+}
+@media (max-width: 580px){
+    .carouselImage {
+    height: 285px;
+  }
+}
+
+@media (max-width: 460px){
+    .carouselImage {
+    height: 220px;
+  }
+}
+/* Extra small screens (mobile small) */
+@media (max-width: 370px) {
+  .carouselImage {
+    height: 170px;
+    border-radius: 12px;
+  }
+
+  .arrowLeft,
+  .arrowRight {
+   display: none;
+  }
+
+  .arrowLeft {
+    left: 5px;
+  }
+
+  .arrowRight {
+    right: 5px;
+  }
+
+  .dots {
+    margin-top: 14px;
+    gap: 6px;
+  }
+}
+
+
+
 
 .madhuSection ul {
   list-style-type: disc;
@@ -146,27 +319,28 @@
   padding: 60px 0; /* vertical padding only */
 }
 .directorsInner {
-  max-width: 1200px;   /* same width as your About page */
-  margin: 0 auto;      /* center it */
-  padding: 0 20px;     /* same side padding as the rest of the site */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
-
-
 
 .directorsGrid {
   margin-top: 2.5rem;
   display: grid;
   gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  justify-items: center;      /* Center each card */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
+
 
 .directorCard {
   background: white;
-  padding: 1.5rem;
+  padding: 1.2rem;
   border-radius: 1rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: 0.3s ease;
+ 
 }
 
 .directorCard:hover {
@@ -175,7 +349,9 @@
 }
 
 .directorImage {
-  width: 100%;
+  width: 320px;     /* reduce from 300px */
+  height: 320px;    /* keep square */
+  object-fit: cover;
   border-radius: 1rem;
   object-fit: cover;
 }
