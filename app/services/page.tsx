@@ -17,7 +17,7 @@ export default function ServicesPage() {
       title: "SPACE",
       slug: "space",
       desc: "Interactive and scalable learning platforms designed to make education engaging and accessible for all.",
-      icon: "/images/space-logo.png",
+      icon: "/images/Space-logo.png",
     },
     {
       title: "ELH (Entrepreneurial Learning Hub)",
