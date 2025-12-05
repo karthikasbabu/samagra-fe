@@ -1,27 +1,78 @@
-import SessionCard from "./SessionCard"
-import styles from '../../styles/Home.module.css'
+"use client";
+
+import Image from "next/image";
+import styles from "../../styles/Home.module.css";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
 export default function LiveSessions() {
-  const sessions = [
-    { id: 1, title: "PEOPLE MANAGEMENT PROGRAM @KOCHI", description: "“You are equally accountable if your employees are not performing up to expectations”", subdescription:"Our comprehensive one day offline program covers the main 3 important Pillars of People management!", date: "November 15, 2025" },
-    { id: 2, title: "PERFORMANCE REVIEW MASTERY @DUBAI", description: "The majority of SMEs do not have an effective mechanism in place for reviewing employee performance. Do you have one?", subdescription:"Learn to create a successful performance evaluation process in your company !", date: "December 10, 2025" },
-    { id: 3, title: "SALES RE-ENGINEERING @COIMBATORE", description: "Build and Prepare your team to sell with complete assurance and Confidence.", subdescription:"Increase your sales journey with the Top business strategist and coach with proven techniques.", date: "December 20, 2025" },
-  ]
-
   return (
-   <section className={styles.liveSessionsSection}>
-  <h2 className={styles.sectionHeading}>
-    Join Our Next Upcoming <br />Programs
-  </h2>
-  <p className={styles.sectionSubtext}>
-    Join the session for your company and boosts your <br /> business 10x!
-  </p>
+    <section className={styles.liveSessionsSection}>
 
-  <div className={styles.liveSessionsGrid}>
-    {sessions.map((s) => (
-      <SessionCard key={s.id} {...s} />
-    ))}
+      {/* ---- HEADING ---- */}
+      <h2 className={styles.sectionHeading}>
+        Join Our <br />
+        <span className={styles.boldHeading}>Next Upcoming Program</span>
+      </h2>
+
+      <p className={styles.sectionSubtext}>
+        Join the session for your company and boosts your <br /> business 10x!
+      </p>
+
+      {/* ---- BACKGROUND WAVE ---- */}
+     {/* ---- BANNER CONTAINER ---- */}
+<div className={styles.bannerOuterWrapper}>
+
+  {/* Wave LEFT (bottom-left) */}
+  <div className={styles.waveLeft}>
+    <Image
+      src="/images/upcoming-programs-bg-element.png"
+      alt="Background Wave Left"
+      width={700}
+      height={600}
+      className={styles.waveImg}
+    />
   </div>
-</section>
 
-  )
+  {/* Wave RIGHT (top-right) */}
+  <div className={styles.waveRight}>
+    <Image
+      src="/images/upcoming-programs-bg-element.png"
+      alt="Background Wave Right"
+      width={700}
+      height={600}
+      className={styles.waveImg}
+    />
+  </div>
+
+  {/* Actual Banner Image */}
+  <div className={styles.mainBannerWrapper}>
+    <Image
+      src="/images/upcoming-program-banner.jpg"
+      alt="Upcoming Program Banner"
+      width={1400}
+      height={600}
+      className={styles.mainBannerImage}
+      priority
+    />
+  </div>
+
+</div>
+
+{/* ---- BUTTON ---- */}
+<div className={styles.buttonWrapper}>
+  <Link href="/webinar" className={styles.buttonLink}>
+    <button className={styles.learnMoreButton}>
+  <span className={styles.buttonText}>Enquiry</span>
+
+  <span className={styles.iconCircle}>
+    <ArrowUpRight className={styles.arrowIcon} />
+  </span>
+</button>
+
+  </Link>
+</div>
+
+    </section>
+  );
 }
