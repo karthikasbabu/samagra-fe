@@ -27,7 +27,7 @@ export default function ServicesPage() {
     },
     {
       title: "IPO Readiness",
-      slug: "ipo-readiness",
+      slug: "IPO",
       desc: "We help businesses prepare for a successful public listing through structured financial assessments, compliance support, documentation guidance, and strategic readiness planning to meet regulatory and market expectations.",
       icon: "/images/IPO Readiness Logo-01.png",
     },
@@ -57,7 +57,7 @@ export default function ServicesPage() {
     },
     {
       title: "Performance Review Mastery",
-      slug: "performance-review-system-mastery",
+      slug: "performance-review-mastery",
       desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
       icon: "/images/Performance Review Mastery Logo-01.png",
     },
@@ -151,7 +151,7 @@ export default function ServicesPage() {
 
                   <p className={styles.cardText}>{service.desc}</p>
 
-                  {["ipo-readiness", "coaching-consulting", "performance-review-system-mastery", "sales-reengineering"].includes(
+                  {["coaching-consulting", "sales-reengineering"].includes(
   service.slug
 ) ? (
   <div className={`${styles.learnMoreBtn} opacity-50 cursor-not-allowed`}>
