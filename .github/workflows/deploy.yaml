@@ -41,9 +41,9 @@ jobs:
       - name: SSH and deploy to Beta
         uses: appleboy/ssh-action@v0.1.6
         with:
-          host: ${{ secrets.DEV_SSH_IP }}
-          username: ${{ secrets.DEV_SSH_USER }}
-          key: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
+          host: ${{ secrets.BETA_SSH_HOST }}
+          username: ${{ secrets.BETA_SSH_USER }}
+          key: ${{ secrets.BETA_SSH_PRIVATE_KEY }}
           script: |
             set -e
             cd /NI/code-repos/samagra-beta/samagra-fe || exit 1
@@ -69,9 +69,9 @@ jobs:
       - name: SSH and deploy to Production
         uses: appleboy/ssh-action@v0.1.6
         with:
-          host: ${{ secrets.PROD_SSH_IP }}
-          username: ${{ secrets.PROD_SSH_USER }}
-          key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          host: ${{ secrets.LIVE_SSH_HOST }}
+          username: ${{ secrets.LIVE_SSH_USER }}
+          key: ${{ secrets.LIVE_SSH_PRIVATE_KEY }}
           script: |
             set -e
             cd /SMGR/code-repo/samagra-fe || exit 1
