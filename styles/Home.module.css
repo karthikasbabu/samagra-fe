@@ -65,8 +65,12 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Keep centered alignment */
   z-index: 50;
+
 }
 
 .nav li {

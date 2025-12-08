@@ -2,7 +2,7 @@
 import "../app/globals.css";
 import Script from "next/script";
 import ChatbotPage from "./chatbot/page";
-import { Poppins, Manrope, Saira } from "next/font/google";
+import {  Manrope } from "next/font/google";
 
 
 
