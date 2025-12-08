@@ -2,9 +2,7 @@
 
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import styles from "../serviceDetail.module.css";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 
@@ -52,7 +50,7 @@ export default function ELHPage() {
           </motion.h2>
 
           <ul className="mt-6 space-y-3 text-lg text-[#0f172a] leading-relaxed">
-            <li>• Struggling to scale because your business fundamentals aren't strong enough?</li>
+            <li>• Struggling to scale because your business fundamentals aren&apos;t strong enough?</li>
             <li>• Feeling like sales, marketing, HR, and finance are all moving in different directions?</li>
             <li>• Want to build systems so your business grows beyond your daily involvement?</li>
             <li>• Need guidance and a powerful community to upgrade your business thinking?</li>

@@ -2,9 +2,7 @@
 
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import styles from "../serviceDetail.module.css";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 
@@ -161,7 +159,7 @@ export default function PeopleManagementPage() {
             viewport={{ once: true }}
             className="text-lg text-slate-700 leading-relaxed mt-6"
           >
-            <strong className="text-[#002b6b]">It's important because,</strong>
+            <strong className="text-[#002b6b]">It&apos;s important because,</strong>
           </motion.p>
 
           <ul className="space-y-4 text-lg text-slate-700 mt-4">

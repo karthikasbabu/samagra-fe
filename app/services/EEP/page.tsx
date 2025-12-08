@@ -2,9 +2,7 @@
 
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import styles from "../serviceDetail.module.css";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 
@@ -32,7 +30,7 @@ export default function EmployeeEmpowermentPage() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
             >
-              Employees are a company's most valuable asset and must be empowered
+              Employees are a company&apos;s most valuable asset and must be empowered
               and equipped to reach their full potential!
             </motion.p>
           </div>
