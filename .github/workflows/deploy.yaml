@@ -46,7 +46,7 @@ jobs:
           key: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
           script: |
             set -e
-            cd /NI/samagra.beta/samagra-fe || exit 1
+            cd /NI/code-repos/samagra-beta/samagra-fe || exit 1
 
             git fetch origin
             git checkout develop
