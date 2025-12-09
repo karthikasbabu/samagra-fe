@@ -6,11 +6,16 @@ on:
       - develop
       - main
 
+env:
+  REGISTRY: registry.digitalocean.com/ni-reg-01
+  IMAGE_NAME: samagra-fe
+
 jobs:
   sonar:
     name: SonarCloud Scan
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/develop'
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -32,13 +37,53 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  deploy-beta:
-    name: Build & Deploy (Beta)
+
+  build-and-push:
+    name: Build & Push Docker Image
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop'
-    needs: sonar
+    needs: [sonar]
+    if: |
+      github.ref == 'refs/heads/develop' ||
+      github.ref == 'refs/heads/main'
+
     steps:
-      - name: SSH and deploy to Beta
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DO_ACCESS_TOKEN }}
+
+      - name: Log in to DigitalOcean Container Registry
+        run: doctl registry login
+
+      - name: Set environment tag
+        id: vars
+        run: |
+          if [ "${GITHUB_REF##*/}" = "develop" ]; then
+            echo "TAG=dev" >> $GITHUB_OUTPUT
+          else
+            echo "TAG=prod" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build Docker image
+        run: |
+          docker build -t $REGISTRY/$IMAGE_NAME:${{ steps.vars.outputs.TAG }} .
+
+      - name: Push Docker image
+        run: |
+          docker push $REGISTRY/$IMAGE_NAME:${{ steps.vars.outputs.TAG }}
+
+
+  deploy-beta:
+    name: Deploy (Beta)
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    if: github.ref == 'refs/heads/develop'
+
+    steps:
+      - name: SSH and Deploy
         uses: appleboy/ssh-action@v0.1.6
         with:
           host: ${{ secrets.BETA_SSH_HOST }}
@@ -46,27 +91,42 @@ jobs:
           key: ${{ secrets.BETA_SSH_PRIVATE_KEY }}
           script: |
             set -e
-            cd /NI/code-repos/samagra-beta/samagra-fe || exit 1
 
+            CODE_DIR="/NI/code-repos/samagra-beta/samagra-fe"
+            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:dev"
+
+            # Pull code into correct directory
+            cd $CODE_DIR
             git fetch origin
             git checkout develop
             git pull origin develop
 
-            docker build -t samagra-fe-beta:latest .
+            # Use env already present inside code repo
+            ENV_FILE="$CODE_DIR/.env"
+
+            docker pull $IMAGE
 
             docker stop samagra-fe-beta || true
             docker rm samagra-fe-beta || true
 
-            docker run -d --restart=always -p 5000:3000 --name samagra-fe-beta --env-file .env samagra-fe-beta:latest
+            docker run -d \
+              --restart=always \
+              -p 5000:3000 \
+              --name samagra-fe-beta \
+              --env-file $ENV_FILE \
+              $IMAGE
 
-            echo "✅ Beta environment deployed successfully!"
+            echo "✅ Beta deployed using repo code + registry image!"
+
 
   deploy-prod:
-    name: Build & Deploy (Production)
+    name: Deploy (Production)
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'     
+    needs: build-and-push
+    if: github.ref == 'refs/heads/main'
+
     steps:
-      - name: SSH and deploy to Production
+      - name: SSH and Deploy to Production
         uses: appleboy/ssh-action@v0.1.6
         with:
           host: ${{ secrets.LIVE_SSH_HOST }}
@@ -74,24 +134,29 @@ jobs:
           key: ${{ secrets.LIVE_SSH_PRIVATE_KEY }}
           script: |
             set -e
-            cd /SMGR/code-repo/samagra-fe || exit 1
 
+            CODE_DIR="/SMGR/code-repo/samagra-fe"
+            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:prod"
+
+            # Pull updated code into repo
+            cd $CODE_DIR
             git fetch origin
             git checkout main
             git pull origin main
 
-            if [ -f "public/prod.robots.txt" ]; then
-              cp -f public/prod.robots.txt public/robots.txt
-              echo "✔ Applied prod.robots.txt"
-            else
-              echo "prod.robots.txt missing!"
-            fi
+            # Use env already present inside repo
+            ENV_FILE="$CODE_DIR/.env.local"
 
-            docker build -t samagra-fe-prod:latest .
+            docker pull $IMAGE
 
             docker stop samagra-fe-prod || true
             docker rm samagra-fe-prod || true
 
-            docker run -d --restart=always -p 5000:3000 --name samagra-fe-prod --env-file .env.local samagra-fe-prod:latest
+            docker run -d \
+              --restart=always \
+              -p 5000:3000 \
+              --name samagra-fe-prod \
+              --env-file $ENV_FILE \
+              $IMAGE
 
-            echo "🚀 Production environment deployed successfully!"
+            echo "🚀 Production deployed using repo code + registry image!"
