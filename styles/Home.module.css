@@ -728,7 +728,7 @@
   padding: 6px 12px !important;
 }
   /* General fixes */
- :global(header) {
+ .heroNavbar :global(header) {
   overflow-x: hidden !important;
 }
 }

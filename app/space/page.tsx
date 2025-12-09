@@ -64,20 +64,20 @@ export default function SpacePage() {
   // =======================
   //   CREATE COUNTER VALUES
   // =======================
-const counters: CounterValue[] = stats.map((s) => {
-  if ("value" in s && typeof s.value === "number") {
-    return useRafCounter(s.value, 1200 + s.value * 10);
-  }
+const c1 = useRafCounter(6, 1200 + 6 * 10);
+const c2 = useRafCounter(100, 1200 + 100 * 10);
+const c3 = useRafCounter(8, 1200 + 8 * 10);
+const c4 = useRafCounter(50, 1200 + 50 * 10);
+const c5start = useRafCounter(10, 1200);
+const c5end = useRafCounter(2300, 1800);
 
-  if ("range" in s) {
-    return {
-      start: useRafCounter(s.range.start, 1200),
-      end: useRafCounter(s.range.end, 1800),
-    };
-  }
-
-  return null;
-});
+const counters: CounterValue[] = [
+  c1,
+  c2,
+  c3,
+  c4,
+  { start: c5start, end: c5end }
+];
 
 
 
