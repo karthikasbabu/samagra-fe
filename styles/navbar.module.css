@@ -451,7 +451,7 @@
   }
 
   /* General fixes */
- :global(header) {
+ .navbar :global(header) {
   overflow-x: hidden !important;
 }
 }

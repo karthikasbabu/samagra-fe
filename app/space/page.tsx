@@ -64,20 +64,20 @@ export default function SpacePage() {
   // =======================
   //   CREATE COUNTER VALUES
   // =======================
-const counters: CounterValue[] = stats.map((s) => {
-  if ("value" in s && typeof s.value === "number") {
-    return useRafCounter(s.value, 1200 + s.value * 10);
-  }
+const c1 = useRafCounter(6, 1200 + 6 * 10);
+const c2 = useRafCounter(100, 1200 + 100 * 10);
+const c3 = useRafCounter(8, 1200 + 8 * 10);
+const c4 = useRafCounter(50, 1200 + 50 * 10);
+const c5start = useRafCounter(10, 1200);
+const c5end = useRafCounter(2300, 1800);
 
-  if ("range" in s) {
-    return {
-      start: useRafCounter(s.range.start, 1200),
-      end: useRafCounter(s.range.end, 1800),
-    };
-  }
-
-  return null;
-});
+const counters: CounterValue[] = [
+  c1,
+  c2,
+  c3,
+  c4,
+  { start: c5start, end: c5end }
+];
 
 
 
@@ -253,7 +253,7 @@ const counters: CounterValue[] = stats.map((s) => {
               <h2 className="text-4xl font-bold text-[#002b6b]">SPACE — An Ecosystem for Entrepreneurs</h2>
 
               <p className="mt-4 text-black md:text-lg leading-relaxed">
-                SPACE stands as Kerala's finest and most exclusive community of visionary entrepreneurs.
+                SPACE stands as Kerala&apos;s finest and most exclusive community of visionary entrepreneurs.
                 Bringing together entrepreneurs leading businesses from ₹10 Cr to ₹2,300 Cr across 8+ countries,
                 SPACE builds a powerful ecosystem for collaborative learning and growth.
               </p>
@@ -310,13 +310,13 @@ const counters: CounterValue[] = stats.map((s) => {
 
       <ul className="mt-5 text-base md:text-lg space-y-2 text-black-700">
         <li>1. <strong>Mission 2030</strong> : Guiding entrepreneurs to think big, set bold milestones, and grow with purpose.</li>
-        <li>2. <strong>Preparing Entrepreneurs for IPO-Ready Growth</strong> : SPACE equips you with the mindset, systems, and strategies to build a business that's truly IPO-ready.</li>
+        <li>2. <strong>Preparing Entrepreneurs for IPO-Ready Growth</strong> : SPACE equips you with the mindset, systems, and strategies to build a business that&apos;s truly IPO-ready.</li>
         <li>3. <strong>Kerala Business to International Markets</strong> : SPACE has empowered entrepreneurs to enter, expand, and excel in international markets.
 </li>
       </ul>
 
       <blockquote className="mt-5 italic text-lg text-slate-800 border-l-4 border-[#00A9FF] pl-4">
-        <strong>"SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works"</strong>
+        <strong>&quot;SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works&quot;</strong>
         — <span className="font-semibold">Madhu Bhaskaran</span>
       </blockquote>
     </div>

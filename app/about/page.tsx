@@ -7,6 +7,10 @@ import styles from "./about.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { useState, useEffect } from "react";
+import { GiFist } from "react-icons/gi";
+import { FiThumbsUp, FiHeart, FiShield } from "react-icons/fi";
+import { BiBookOpen } from "react-icons/bi";
+
 
 
 export default function AboutPage() {
@@ -42,153 +46,130 @@ useEffect(() => {
     <>
       <Navbar />
 
-      <main className={styles.aboutPage}>
-        
-        {/* Hero Section */}
-        <section className={styles.heroSection}>
-          
-          <div className={styles.heroContainer}>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className={styles.heroTitle}
-            >
-              About Us
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className={styles.heroText}
-            >
-              Empowering learners and institutions through innovative, inclusive, and
-              data-driven education solutions.
-            </motion.p>
-          </div>
-        </section>
-        
+     <div className="w-full bg-[#EAEAEA] py-26">
+      {/* TOP SECTION */}
+<section className="text-center py-16 px-4 bg-[#EAEAEA]">
+<motion.h1
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
+  viewport={{ once: true }}
+  className="text-6xl font-semibold text-[#002B6B]"
+>
+  About Us
+</motion.h1>
 
-        {/* Who We Are */}
-        <section className={styles.whoWeAre}>
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <Image
-              src="/images/about.jpg"
-              alt="Our Team"
-              width={600}
-              height={400}
-              priority
-              className={styles.teamImage}
-            />
-          </motion.div>
+<motion.p
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+  viewport={{ once: true }}
+  className="max-w-2xl mx-auto mt-4 text-gray-700 text-lg"
+>
+  Empowering learners and institutions through innovative, inclusive,
+  and data-driven education solutions.
+</motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className={styles.sectionTitle}>Who We Are</h2>
-            <p className={styles.sectionText}>
-             Samagra Progressive Learning Solutions Private Ltd is the vision of Madhu Bhaskaran, a renowned Business Strategist and Business Coach dedicated to transforming the entrepreneurial landscape.
-            </p>
-            <p className={styles.sectionText}>
-             We exist to create total transformation in the lives of entrepreneurs lives of entrepreneurs by crafting world-class products and programs that would help, support and guide them to take their life and business to the next level. We believe that having a strong purpose and working on it tirelessly brings results.
-            </p>
-          </motion.div>
-        </section>
+</section>
+{/* IMAGES SECTION */}
+<section className={`${styles.imagesSection} w-full flex justify-center bg-[#ffff] py-20 px-4`}>
+   <div className={`${styles.gradientWrapper} relative flex items-center justify-center gap-106 px-8 py-8 rounded-[80px]`}>
+     
+     {/* LEFT IMAGE */}
+     <div className="rounded-[80px] overflow-hidden w-[470px] h-[360px] z-[1] flex-shrink-0">
+       <Image src="/images/about1.jpg" alt="about image 1" width={470} height={360} className="w-full h-full object-cover" />
+     </div>
+
+     {/* CENTER IMAGE */}
+     <div className={`${styles.centerCard} rounded-[60px] overflow-hidden w-[360px] h-[520px] absolute z-[2] shadow-xl`}>
+       <Image src="/images/about2.jpg" alt="about image 2" width={360} height={520} className="w-full h-full object-cover" />
+     </div>
+
+     {/* RIGHT IMAGE */}
+     <div className="rounded-[40px] overflow-hidden w-[470px] h-[360px] z-[1] flex-shrink-0">
+       <Image src="/images/about3.jpg" alt="about image 3" width={470} height={360} className="w-full h-full object-cover" />
+     </div>
+
+   </div>
+</section>
+
+
+
+
+
+{/* WHO WE ARE */}
+ <section className="py-16 px-10 max-w-6xl mx-auto  grid grid-cols-1 md:grid-cols-2 gap-10">
+ {/* LEFT TITLE */}
+ <div>
+<h2 className="text-8xl font-bold leading-[92px] text-[#1A237E]">
+ Who <br /> We Are
+</h2>
+ </div>
+
+{/* RIGHT PARAGRAPH */}
+<div className="text-gray-900 text-lg leading-7">
+<p>
+ Samagra Progressive Learning Solutions Private Ltd is the vision of
+Madhu Bhaskaran, a renowned Business Strategist and Business
+Coach dedicated to transforming the entrepreneurial landscape.
+</p>
+
+<p className="mt-6">
+ We exist to create total transformation in the lives of entrepreneurs
+lives of entrepreneurs by crafting world-class products and
+programs that would help, support and guide them to take their life
+and business to the next level. We believe that having a strong
+purpose and working on it tirelessly brings results.
+</p>
+</div>
+</section>
+</div>
 
         {/* DIRECTORS SECTION */}
 <section className={styles.directorsSection}>
   <div className={styles.directorsInner}>
-  <motion.h2
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6 }}
-    viewport={{ once: true }}
-    className={styles.sectionTitle}
-  >
-    Meet Our Directors
-  </motion.h2>
+<motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6 }}
+  viewport={{ once: true }}
+  className={styles.directorTitleWrapper}
+>
+  <h2 className={styles.meetText}>Meet</h2>
+  <h2 className={styles.directorsText}>Our Directors</h2>
+</motion.div>
 
-  <div className={styles.directorsGrid}>
-    {[
-      { name: "Madhu Bhaskaran", role: "Managing Director", img: "/images/madhu-image.jpg" },
-      { name: "Sherly Madhu", role: "Associate Director", img: "/images/sherly-image.jpg" }
-    ].map((person, i) => (
-      <motion.div
-        key={i}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: i * 0.15 }}
-        whileHover={{ scale: 1.05 }}
-        viewport={{ once: true, amount: 0.3 }}
-        className={styles.directorCard}
-      >
-        <Image
-          src={person.img}
-          alt={person.name}
-          width={300}
-          height={300}
-          className={styles.directorImage}
-        />
-        <h3 className={styles.directorName}>{person.name}</h3>
-        <p className={styles.directorRole}>{person.role}</p>
-      </motion.div>
-    ))}
-  </div>
-  </div>
-</section>
-
-     {/* 🌟 New Section - Madhu Bhaskaran */}
-<section className={styles.madhuSection}>
-  <motion.h2
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
-    className={styles.sectionTitle}
-  >
-    About Madhu Bhaskaran
-  </motion.h2>
 
   {/*  Center Mode Carousel */}
-<div className={styles.singleCarousel} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-  
-  {/* Left Arrow */}
-  <button
-    className={styles.arrowLeft}
-    onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
-  >
-    ❮
-  </button>
+{/* Directors Carousel */}
+<div
+  className={styles.singleCarousel}
+  onMouseEnter={() => setIsPaused(true)}
+  onMouseLeave={() => setIsPaused(false)}
+>
+  <div className={styles.carouselTrack}>
+    
+    {/* Previous Slide */}
+     <img
+    src={images[(index - 1 + images.length) % images.length]}
+    className={`${styles.sideImage} ${styles.sideImageLeft}`}
+  />
 
-  {/* Image */}
- <motion.img
-  key={index}
-  src={images[index]}
-  alt={`Slide-${index}`}
-  className={styles.carouselImage}
-  initial={{ opacity: 0, x: 40 }}
-  animate={{ opacity: 1, x: 0 }}
-  whileHover={{ scale: 1.05 }}   // ⭐ hover zoom effect
-  transition={{ duration: 0.5 }}
-/>
+    {/* Active Slide */}
+    <img
+      src={images[index]}
+      className={styles.activeImage}
+    />
 
+    {/* Next Slide */}
+    <img
+    src={images[(index + 1) % images.length]}
+    className={`${styles.sideImage} ${styles.sideImageRight}`}
+  />
 
-  {/* Right Arrow */}
-  <button
-    className={styles.arrowRight}
-    onClick={() => setIndex((i) => (i + 1) % images.length)}
-  >
-    ❯
-  </button>
+  </div>
 
-  {/* Dot Indicators */}
+  {/* Dots */}
   <div className={styles.dots}>
     {images.map((_, i) => (
       <span
@@ -200,11 +181,94 @@ useEffect(() => {
   </div>
 </div>
 
+<section className="w-full flex justify-center py-20 px-6">
+  <div
+    className={`
+      ${styles.sherlySectionWrapper} 
+      relative max-w-6xl w-full bg-[#E5E5E5] rounded-[60px] 
+      py-20 px-10 grid grid-cols-1 md:grid-cols-2 gap-6 overflow-visible
+    `}
+  >
 
+    {/* LEFT TEXT */}
+    <div className={`${styles.sherlyText} z-[2]`}>
+      <h2 className="text-[3.4rem] leading-[3rem] font-[500] text-[#1A237E]">
+        Sherly<br />Madhu
+      </h2>
+
+      <p className="text-[1.1rem] font-semibold text-[#333] mt-2">
+        Associate Director
+      </p>
+
+      <p className="text-[1rem] text-[#444] leading-6 mt-6 max-w-[480px]">
+        Sherly Madhu is the Soul of Samagra; a dynamic lady with
+        a decade-plus experience in the Media sector. She has
+        worked with leading Media Houses like Jai Hind TV as a
+        Lead Anchor and has produced high-quality news
+        contents and business shows. Now she is an entrepreneur
+        in the fashion field.
+      </p>
+    </div>
+
+    {/* RIGHT IMAGE */}
+    <div className={`${styles.sherlyImageContainer} relative flex justify-end items-start h-full`}>
+      <div
+        className={`
+          ${styles.sherlyImageWrapper} 
+          absolute right-[-20px] top-[-60px] bottom-[-200px] 
+          w-[350px] md:w-[420px] rounded-[60px] overflow-hidden shadow-xl z-[3]
+        `}
+      >
+        <Image
+          src="/images/sherly-image.jpg"
+          alt="Sherly Madhu"
+          width={420}
+          height={600}
+          className="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+  </div>
 </section>
+
+
+
+
+
+
+  </div>
+</section>
+
+
+{/* CORE PURPOSE SECTION */}
+<section className={styles.corePurposeSection}>
+  <motion.h2
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+    className={styles.sectionTitle}
+  >
+    Our Core Purpose
+  </motion.h2>
+
+  <motion.p
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+    className={styles.purposeText}
+  >
+    “ To creative Meaningful, progressive and value driven leaders by
+    providing tools and strategies to unleash their immense potential. ”
+  </motion.p>
+</section>
+
 
 {/* CORE VALUES SECTION */}
 <section className={styles.coreValuesSection}>
+
   <motion.h2
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -215,99 +279,125 @@ useEffect(() => {
     Our Core Values
   </motion.h2>
 
-  <div className={styles.valuesGrid}>
-    {[
-      { title: "Empowering People"},
-      { title: "Continuous Learning"},
-      { title: "Commitment"},
-      { title: "Passion"},
-      { title: "Integrity "},
-     
-    ].map((value, i) => (
-      <motion.div
-        key={i}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: i * 0.1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        className={styles.valueCard}
-      >
-        <h3 className={styles.valueTitle}>{value.title}</h3>
+  <div className={styles.valuesWrapper}>
 
-      </motion.div>
-    ))}
+    {/* TOP ROW — 3 CARDS */}
+    <div className={styles.valuesRow}>
+      {[
+        { title: "Empowering People", icon: <GiFist className={styles.icon} /> },
+        { title: "Continuous Learning", icon: <BiBookOpen className={styles.icon} /> },
+        { title: "Commitment", icon: <FiThumbsUp className={styles.icon} /> },
+      ].map((value, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: i * 0.1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          className={styles.valueCard}
+        >
+          {value.icon}
+          <h3 className={styles.valueTitle}>{value.title}</h3>
+        </motion.div>
+      ))}
+    </div>
+
+    {/* BOTTOM ROW — 2 CARDS */}
+    <div className={styles.valuesRowBottom}>
+      {[
+        { title: "Passion", icon: <FiHeart className={styles.icon} /> },
+        { title: "Integrity", icon: <FiShield className={styles.icon} /> },
+      ].map((value, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: i * 0.1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          className={styles.valueCard}
+        >
+          {value.icon}
+          <h3 className={styles.valueTitle}>{value.title}</h3>
+        </motion.div>
+      ))}
+    </div>
+
   </div>
+
 </section>
 
 
 
-        {/* Mission & Vision */}
-        <section className={styles.missionVisionSection}>
-          <div className={styles.missionVisionGrid}>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              <h3 className={styles.subHeading}>OUR CORE PURPOSE</h3>
-              <p className={styles.sectionText}>
-                To creative Meaningful, progressive and value driven leaders by providing tools and strategies to unleash their immense potential
-              </p>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
-            >
-              <h3 className={styles.subHeading}>OUR WORK CULTURE</h3>
-              <p className={styles.sectionText}>
-               We provide comfortable and collaborative work atmosphere to the employees that allows them to perform with all their capabilities, builds extreme compassion and, commitment to the organization
-              </p>
-            </motion.div>
+
+    <section className={styles.teamSection}>
+  
+  {/* Heading */}
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5 }}
+    viewport={{ once: true }}
+    className={styles.teamTitleWrapper}
+  >
+    <h2 className={styles.teamTitleTop}>Meet</h2>
+    <h2 className={styles.teamTitleBottom}>Our Leaders</h2>
+  </motion.div>
+
+  {/* Cards */}
+  <div className={styles.teamGridWrapper}>
+
+    {/* ROW 1 — 3 cards */}
+    <div className={styles.teamRow}>
+      {[
+        { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya.jpg" },
+        { name: "Judy Babychan", role: "Asst.Manager (Finance)", img: "/images/judy.jpg" },
+        { name: "Krishnendu Ramakrishnan", role: "Asst.Manager (Content & Research)", img: "/images/krishnendu.jpg" }
+      ].map((member, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.1 }}
+          className={styles.teamCard}
+        >
+          <div className={styles.imageCircle}>
+            <Image src={member.img} alt={member.name} width={200} height={200} />
           </div>
-        </section>
+          <h4 className={styles.teamName}>{member.name}</h4>
+          <p className={styles.teamRole}>{member.role}</p>
+          <div className={styles.teamdot}></div>
+        </motion.div>
+      ))}
+    </div>
 
-        {/* Team Section */}
-        <section className={styles.teamSection}>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className={styles.sectionTitle}
-          >
-            Meet Our Team
-          </motion.h2>
-
-          <div className={styles.teamGrid}>
-            {[
-              { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya.jpg" },
-              { name: "Judy Babychan", role: "Assistant Manager (Finance)", img: "/images/judy.jpg" },
-              { name: "Krishnendu", role: "Assistant Manager (Content & Research)", img: "/images/krishnendu.jpg" },
-              { name: "Sonali Prince", role: "Assistant Manager (Sales & Strategy)", img: "/images/sonali.jpg" },
-              { name: "Vishnu", role: "Data Analyst", img: "/images/vishnu.jpg" },
-            ].map((member, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className={styles.teamCard}
-              >
-                <Image
-                  src={member.img}
-                  alt={member.name}
-                  width={200}
-                  height={200}
-                  className={styles.teamImageRound}
-                />
-                <h4 className={styles.teamName}>{member.name}</h4>
-                <p className={styles.teamRole}>{member.role}</p>
-              </motion.div>
-            ))}
+    {/* ROW 2 — 2 cards */}
+    <div className={styles.teamRowBottom}>
+      {[
+        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali.jpg" },
+        { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu.jpg" }
+      ].map((member, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.1 }}
+          className={styles.teamCard}
+        >
+          <div className={styles.imageCircle}>
+            <Image src={member.img} alt={member.name} width={200} height={200} />
           </div>
-        </section>
-      </main>
+          <h4 className={styles.teamName}>{member.name}</h4>
+          <p className={styles.teamRole}>{member.role}</p>
+          <div className={styles.teamdot}></div>
+        </motion.div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

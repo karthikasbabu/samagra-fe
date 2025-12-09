@@ -65,8 +65,12 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Keep centered alignment */
   z-index: 50;
+
 }
 
 .nav li {
@@ -724,148 +728,178 @@
   padding: 6px 12px !important;
 }
   /* General fixes */
- :global(header) {
+ .heroNavbar :global(header) {
   overflow-x: hidden !important;
 }
 }
 
 
-
-/* Section Heading */
-.sectionHeading {
-  color: var(--neutral-neutral-900, #1E242C);
-  text-align: center;
-  font-family: "Microsoft Sans Serif", sans-serif;
-  font-size: 56px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%; /* 67.2px */
-  margin-bottom: 1.5rem; /* optional, for spacing */
-}
-/* Section Subtext */
-.sectionSubtext {
-  color: var(--neutral-neutral-600, #414D60);
-  text-align: center;
-  font-family: 'Manrope', sans-serif;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 150%; /* 24px */
-  margin-top: 1rem; /* corresponds to mt-4 */
-}
-
-
-/* Live Sessions Section */
+/* ---Upcoming Programs Section Styles --- */
+/* ---- Section Base ---- */
 .liveSessionsSection {
-  align-items: center;
-  justify-content: center;
-  padding: 88px 100px; /* top/bottom 88px, left/right 100px */
-  background: var(--White-2-FAFAFA, #FAFAFA);
+  position: relative;
+  padding: 80px 0;
+  text-align: center;
+  overflow: hidden;
 }
-.sectionHeading,
+
+/* ---- Heading ---- */
+.sectionHeading {
+  font-size: 42px;
+  line-height: 1.3;
+  font-weight: 300;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.boldHeading {
+  font-weight: 800;
+}
+
+/* ---- Sub text ---- */
 .sectionSubtext {
-  opacity: 0;                  /* start invisible */
-  transform: translateY(20px); /* start slightly below */
-  animation: fadeUp 0.8s forwards;
+  font-size: 18px;
+  color: #5a5a5a;
+  line-height: 1.5;
+  margin-bottom: 40px;
 }
 
-.sectionSubtext {
-  animation-delay: 0.6s;       /* stagger subtitle */
-}
+/* ---------------------------------- */
+/*         BANNER & WAVES             */
+/* ---------------------------------- */
 
-/* Reuse fadeUp keyframes for all sections */
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* Session Card Container */
-.sessionCard {
+.bannerOuterWrapper {
+  position: relative;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* LEFT WAVE (bottom-left) */
+.waveLeft {
+  position: absolute;
+  left: 0;
+  bottom: -180px;
+  width: 800px;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+  transform: rotate(180deg); /* flips wave for correct direction */
+}
+
+/* RIGHT WAVE (top-right) */
+.waveRight {
+  position: absolute;
+  right: 0;
+  top: -180px;
+  width: 800px;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.waveImg {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* --- Main Banner Image --- */
+.mainBannerWrapper {
+  position: relative;
+  z-index: 5; /* banner stays above waves */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mainBannerImage {
+  width: 75%;
+  max-width: 1200px;
+  height: auto;
+  border-radius: 28px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------------------------------- */
+/*         ENQUIRY BUTTON             */
+/* ---------------------------------- */
+
+/* Button wrapper (centers button) */
+.buttonWrapper {
+  margin-top: 30px;
+  z-index: 10;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Main pill button */
+.learnMoreButton {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px 6px 20px;   /* Tighter padding */
+  border: 1.8px solid #26357C;  /* Thin blue border */
+  background: #ffffff;
+  color: #26357C;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  gap: 12px;                   /* Gap between text & icon */
+}
+
+/* Text */
+.buttonText {
+  display: flex;
+  align-items: center;
+  transition: color 0.35s ease;
+}
+
+/* Circle around the icon */
+.iconCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #26357C;
+  display: flex;
   justify-content: center;
   align-items: center;
-  gap: 24px;
-  flex: 1 0 0;           /* allows flexible growth/shrink */
-  width: 365px;
-  height: 368px;          /* fixed height */
-  padding: 24px 16px;     /* padding */
-  border-radius: 20px;    /* rounded corners */
-  border: 1px solid var(--neutral-neutral-50, #EDEEF0);
-  background: var(--Pure-White-FFFFFF, #FFF);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-  
+  transition: all 0.35s ease;
+  margin-right: -2px;     /* Moves circle flush to right edge */
 }
 
-.sessionCard:hover {
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* subtle hover lift */
-  transform: translateY(-4px);
-}
-
-/* Session Image */
-.sessionCardImg {
-  width: 6rem;   /* 96px */
-  height: 6rem;
-  border-radius: 50%;
-}
-
-/* Session Title */
-.sessionCardTitle {
-  font-size: 1.125rem; /* 18px */
-  font-weight: 600;
-  text-align: center;
-  font-family: 'Manrope', sans-serif;
-}
-
-/* Session Speaker */
-.sessionCardSpeaker {
-  font-size: 1rem;     /* 16px */
-  color: #414D60;
-  text-align: center;
-  font-family: 'Manrope', sans-serif;
-}
-.font-manrope {
-  font-family: var(--font-manrope), sans-serif;
-}
-
-/* Session Time */
-.sessionCardTime {
-  font-size: 0.875rem; /* 14px */
-  color: #6B7280;
-  text-align: center;
-  font-family: 'Manrope', sans-serif;
-}
-
-/* Session Book Button */
-.sessionCardButton {
-  margin-top: 1rem;
-  padding: 0.5rem 1.5rem;
-  background-color: #2563EB;
+/* Arrow icon */
+.arrowIcon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
   color: white;
-  border-radius: 9999px;
-  cursor: pointer;
-  font-family: 'Manrope', sans-serif;
-  font-weight: 600;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transform: rotate(10deg);   /* Exact angle seen in screenshot */
+  transition: all 0.35s ease;
 }
 
-.sessionCardButton:hover {
-  background-color: #1D4ED8;
-  transform: translateY(-2px);
+/* ---------------------- */
+/*       Hover State      */
+/* ---------------------- */
+
+.learnMoreButton:hover {
+  background: #04016C;         /* deep blue background */
+  border-color: #04016C;
+  color: #ffffff;              /* text → white */
 }
 
-
-.liveSessionsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px; 
-  justify-content: center;   /* centers cards */
-  max-width: 1200px; 
-  margin: 48px auto 0 auto;
+.learnMoreButton:hover .iconCircle {
+  background: #ffffff;         /* circle becomes white */
 }
+
+.learnMoreButton:hover .arrowIcon {
+  color: #04016C;              /* arrow becomes deep blue */
+}
+
 
 /* ------------------ Responsive for max-width:500px ------------------ */
 @media (max-width: 500px) {
@@ -2252,7 +2286,12 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   display: flex;
   align-items: center;
   gap: 0.75rem; /* 12px */
-  background: var(--Pure-White-FFFFFF, #FFF);
+  background: linear-gradient(
+  90deg,
+  rgb(51, 136, 255) 0%,
+  rgb(247, 250, 255) 100%
+);
+
   border-radius: 20px;
   border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   box-shadow: 10px 25px 100px 0 rgba(0, 43, 107, 0.25);

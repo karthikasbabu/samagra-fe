@@ -106,7 +106,7 @@ Confidential and intellectual property-related content is protected with additio
         </section>
 
         <section>
-          <h2>5. Children's Privacy </h2>
+          <h2>5. Children&apos;s Privacy </h2>
           <p>
             Our services are intended for individuals 21 years and above. We do not knowingly collect 
 information from children. If you believe a minor has provided us with personal data, please 
@@ -118,8 +118,8 @@ contact us so we can take immediate action.
           <h2>6. Changes to This Privacy Policy </h2>
           <p>
            We may update this Privacy Policy periodically to reflect changes in our processes or legal 
-requirements. The revised policy will be posted on this page with an updated "Effective 
-Date." Continued use of our services indicates acceptance of the updated policy. 
+requirements. The revised policy will be posted on this page with an updated &quot;Effective 
+Date.&quot; Continued use of our services indicates acceptance of the updated policy. 
           </p>
         </section>
 
@@ -130,7 +130,7 @@ Date." Continued use of our services indicates acceptance of the updated policy.
           </p>
           <p><strong> Samagra Progressive Learning Solutions Pvt Ltd</strong> <br />
           C.C. 56/367E1, Second Floor, <br/>
-Illy's Arcade, Parampithara Cross Road, <br/>
+Illy`&apos;s Arcade, Parampithara Cross Road, <br/>
 Panampilly Nagar, Cochin - 682036, <br />
 Kerala, India </p>
 <p><strong>Phone:</strong> +91 9288021552 <br />

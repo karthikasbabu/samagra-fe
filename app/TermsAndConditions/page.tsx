@@ -72,7 +72,7 @@ start date.
           <p>
             We reserve the right to postpone, reschedule, or make changes to the 
 program due to unforeseen circumstances. 
-In such cases, the customer's seat will be automatically transferred to the 
+In such cases, the customer&apos;s seat will be automatically transferred to the 
 next available batch. 
           </p>
         </section>

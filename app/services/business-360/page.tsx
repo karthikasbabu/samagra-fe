@@ -5,7 +5,6 @@ import Footer from "@/app/components/Footer";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 import { motion } from "framer-motion";
-import Image from "next/image";
 
 export default function Business360Page() {
   return (

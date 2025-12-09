@@ -117,49 +117,74 @@
   box-shadow: 0 8px 24px rgba(2, 8, 23, 0.22);
 }
 
-
-/* Category row (dropdown) */
-.categoryRow {
-  margin-top: 16px;
+/* Pill container */
+.categoryPills {
   display: flex;
+  gap: 10px;
   justify-content: center;
-  gap: 12px;
-  align-items: center;
-  background-color: #fff;
-  border-radius: 50px;
-  color: #002b6b;
-}
-.categoryRow label {
-  margin-left: 20px; /* adjust as you like */
+  margin-top: 25px;
+  flex-wrap: wrap;
 }
 
-.categoryLabel {
-  color: #002b6b;
+/* Base pill style */
+.pill {
+  position: relative;
+  padding: 8px 22px;
+  border: 2px solid #3180ff;
+  border-radius: 40px;
+  font-size: 16px;
   font-weight: 600;
-  margin-right: 8px;
-}
-/* Selected value centered */
-.categorySelect {
-  text-align: center;
-  text-align-last: center;
-  margin-right: 10px;
-}
-
-/* Dropdown list options left-aligned */
-.categorySelect option {
-  text-align: left;
+  cursor: pointer;
+  background: #ffff;
+  overflow: hidden;
+  z-index: 1;
+  color: #0f0059;
+  transition: color 0.4s ease;
 }
 
-.categorySelect {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: none;
-  outline: none;
-  min-width: 180px;
-  font-weight: 600;
-  color: #002b6b;
-  text-align: center;
+/* Background fill animation */
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0f0059;
+  border-radius: 40px;
+  transform: translateY(100%); /* start below */
+  transition: transform 0.4s ease;
+  z-index: -1;
 }
+
+/* Text animation */
+.pill span {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+/* Hover → background rises + text slides up */
+.pill:hover::before {
+  transform: translateY(0);
+}
+
+.pill:hover span {
+  transform: translateY(-3px);
+  color: #fff;
+}
+
+/* ACTIVE pill */
+.activePill {
+  color: #fff;
+}
+
+.activePill::before {
+  transform: translateY(0); /* Already filled */
+}
+
+/* Active pill text stays at default position */
+.activePill span {
+  transform: translateY(0);
+}
+
+
 
 
 /* GRID SECTION */
@@ -375,12 +400,14 @@
 
 /* responsive */
 @media (max-width: 900px) {
-  .heroSection { height: 260px; }
+  .heroSection { height: 560px; }
   .heroTitle { font-size: 2rem; }
   .card {
     height: auto;            /* let card adjust to media */
   }
-
+.heroContent{
+  margin-top: 150px;
+}
   .media {
     width: 100%;
     height: auto;            /* no crop */
@@ -391,48 +418,25 @@
 }
 
 @media (max-width: 520px) {
-  .heroSection { height: 220px; }
+  .heroSection { height: 550px; }
   .togglePillar { width: 280px; }
+  .heroContent{
+  margin-top: 250px;
+  margin-bottom: 100px;
+}
   .grid { grid-template-columns: 1fr; gap: 16px; }
-  .categoryRow {
-    display: flex;
-    flex-direction: row;      
-    align-items: center;
-    justify-content: space-between; /* Keeps single line without overflowing */
-    padding: 6px 10px;              /* Smaller pill height */
-    gap: 6px;                       /* Reduced spacing between label & select */
-    width: 90%;                     /* Shrinks to fit very small screens */
-    max-width: 300px;               /* Prevents it from becoming too big */
-    margin: 10px auto;              /* Centers the pill */
-    background-color: #fff;
-    border-radius: 40px;            /* Slightly smaller rounded pill */
-    box-sizing: border-box;
-    flex-wrap: nowrap;              /* NEVER allow wrapping */
+  .categoryPills {
+    gap: 6px;
+    padding: 0 10px;
+    justify-content: flex-start;      /* left-align instead of center */
+    overflow-x: auto;                 /* scroll horizontally */
+    white-space: nowrap;              /* prevent pills from breaking lines */
+    -webkit-overflow-scrolling: touch;
   }
 
-  .categoryRow label {
-    font-size: 13px;                /* Smaller text */
-    font-weight: 600;
-    white-space: nowrap;            /* Prevent text breaking */
-    margin: 0 !important;
-    color: #002b6b;
-  }
-
-  .categorySelect {
-    min-width: 90px;                /* Shrinks well even on 320px devices */
-    padding: 6px 20px 6px 10px;     /* Smaller height + arrow spacing */
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: 8px;
-    flex-shrink: 1;                 /* Allow dropdown to shrink if needed */
-    text-align-last: center;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #002b6b;
-  }
-
-  .categorySelect option {
+  .pill {
+    flex: 0 0 auto;                   /* prevents shrinking */
+    padding: 8px 18px;                /* slightly smaller pills */
     font-size: 14px;
   }
 }

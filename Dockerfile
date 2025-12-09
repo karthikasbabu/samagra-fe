@@ -10,6 +10,10 @@ COPY . .
 
 RUN ls -la
 
+ARG RESEND_API_KEY=dummy
+
+ENV RESEND_API_KEY=${RESEND_API_KEY}
+
 RUN npm run build -- --no-lint
 
 # Stage: production image
