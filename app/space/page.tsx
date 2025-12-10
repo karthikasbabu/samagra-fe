@@ -100,7 +100,7 @@ const counters: CounterValue[] = [
           <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
             
             {/* HERO GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mt-30">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mt-8">
               
               {/* LEFT */}
               <motion.div
@@ -108,7 +108,14 @@ const counters: CounterValue[] = [
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                <h1 className="text-4xl lg:text-6xl font-extrabold leading-tight">SPACE</h1>
+              <Image
+  src="/images/Space-logo.png"
+  alt="SPACE Logo"
+  width={800}               // larger intrinsic size
+  height={800}
+  className="w-auto h-34 lg:h-92 object-contain"   // increased size
+/>
+
 
                 <p className="mt-3 text-lg lg:text-xl text-slate-200 max-w-xl">
                   Premium | Global | Collaborative | Growth-oriented | Community of Entrepreneurs
