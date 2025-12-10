@@ -58,7 +58,11 @@ jobs:
 
       - name: Build & Push dev image
         run: |
-          docker build -t $REGISTRY/$IMAGE_NAME:dev .
+          docker build \
+          --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
+          --build-arg NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }} \
+          --build-arg BASE_URL=${{ vars.BASE_URL }} \
+          -t $REGISTRY/$IMAGE_NAME:dev .
           docker push $REGISTRY/$IMAGE_NAME:dev
 
   build-and-push-prod:
@@ -80,7 +84,12 @@ jobs:
 
       - name: Build & Push prod image
         run: |
-          docker build -t $REGISTRY/$IMAGE_NAME:prod .
+          docker build \
+          --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
+          --build-arg NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }} \
+          --build-arg BASE_URL=${{ vars.BASE_URL }} \
+          -t $REGISTRY/$IMAGE_NAME:prod .
+
           docker push $REGISTRY/$IMAGE_NAME:prod
 
   deploy-beta:
