@@ -56,7 +56,7 @@ jobs:
       - name: Login to DO Registry
         run: doctl registry login
 
-      - name: Build & push beta image
+      - name: Build & Push beta image
         run: |
           docker build \
             --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
@@ -83,7 +83,7 @@ jobs:
       - name: Login to DO Registry
         run: doctl registry login
 
-      - name: Build & push prod image
+      - name: Build & Push prod image
         run: |
           docker build \
             --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
@@ -111,7 +111,7 @@ jobs:
             set -e
 
             CODE_DIR="/NI/code-repos/samagra-beta/samagra-fe"
-            IMAGE="$REGISTRY/$IMAGE_NAME:beta"
+            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:beta"
 
             cd $CODE_DIR
             git fetch origin
@@ -132,7 +132,7 @@ jobs:
               --env-file $ENV_FILE \
               $IMAGE
 
-            echo "Beta deployed!"
+            echo "Beta deployed successfully!"
 
   deploy-prod:
     name: Deploy (Production)
@@ -152,7 +152,7 @@ jobs:
             set -e
 
             CODE_DIR="/SMGR/code-repo/samagra-fe"
-            IMAGE="$REGISTRY/$IMAGE_NAME:prod"
+            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:prod"
 
             cd $CODE_DIR
             git fetch origin
@@ -173,4 +173,4 @@ jobs:
               --env-file $ENV_FILE \
               $IMAGE
 
-            echo "Production deployed!"
+            echo "Production deployed successfully!"
