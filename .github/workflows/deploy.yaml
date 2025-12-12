@@ -48,6 +48,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Debug Environment Variables
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}"
+          echo "BASE_URL=${{ vars.BASE_URL }}"
+
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
         with:
