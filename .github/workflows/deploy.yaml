@@ -60,11 +60,14 @@ jobs:
         run: |
           if [ -z "${{ secrets.NEXT_PUBLIC_API_URL }}" ]; then
             echo "NEXT_PUBLIC_API_URL is NOT set in beta environment!"
+            echo "NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}"
+         
             exit 1
           fi
 
           if [ -z "${{ secrets.BASE_URL }}" ]; then
             echo "BASE_URL is NOT set in beta environment!"
+            echo "BASE_URL=${{ secrets.BASE_URL }}"
             exit 1
           fi
 
