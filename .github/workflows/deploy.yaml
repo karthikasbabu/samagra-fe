@@ -64,8 +64,8 @@ jobs:
       - name: Build & Push beta image
         run: |
           docker build \
-            --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
-            --build-arg BASE_URL=${{ vars.BASE_URL }} \
+            --build-arg NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }} \
+            --build-arg BASE_URL=${{ secrets.BASE_URL }} \
             -t $REGISTRY/$IMAGE_NAME:dev .
 
           docker push $REGISTRY/$IMAGE_NAME:dev
@@ -116,7 +116,7 @@ jobs:
             set -e
 
             CODE_DIR="/NI/code-repos/samagra-beta/samagra-fe"
-            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:beta"
+            IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:dev"
 
             cd $CODE_DIR
             git fetch origin
