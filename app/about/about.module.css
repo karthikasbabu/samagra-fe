@@ -63,6 +63,17 @@
   overflow: visible;
 }
 
+
+.centerCard {
+  outline: 10px solid #ffffff;   /* white stroke */
+  outline-offset: 0px;
+  border-radius: 60px;
+
+  /* thin grey line hugging the white border edge */
+  box-shadow: 0 0 0 11px rgba(0, 0, 0, 0.18);
+}
+
+
 /* LARGE SCREENS – max-width 1440px */
 @media (max-width: 1440px) {
   .gradientWrapper {

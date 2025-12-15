@@ -87,7 +87,7 @@ const FlagshipPrograms = () => {
         >
           {/*<h3 className={styles.programTitle}>ELH (Entrepreneurial Learning Hub)</h3>*/}
           <Image
-            src="/images/ELH-logo.png"
+            src="/images/BCH-logo.png"
             className={styles.programImage}
             alt="ELH"
             width={200}
@@ -96,7 +96,7 @@ const FlagshipPrograms = () => {
             sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
           <p>The Ultimate Learning Community for All Entrepreneurs.</p>
-          <Link href="/services/samagra-elh">
+          <Link href="/services/samagra-bch">
             <span className={styles.btn}>
               Learn More
               <div className={styles.arrowCircle}>

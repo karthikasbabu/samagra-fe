@@ -18,6 +18,14 @@ export default function Hero() {
 
 const [isDesktop, setIsDesktop] = useState(false);
 
+useEffect(() => {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "/_next/static/css/Home.module.css"; 
+  link.media = "print";
+  link.onload = () => (link.media = "all");
+  document.head.appendChild(link);
+}, []);
 
   // Show loader for minimum time (avoid blink)
   useEffect(() => {
@@ -136,7 +144,7 @@ useEffect(() => {
 {isDesktop && (
   <div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
     <Image
-      src="/images/elh-carousel.jpg"
+      src="/images/bch-carousel.jpg"
       alt="Slide 3"
       fill
       className={styles.heroMedia}
@@ -255,7 +263,7 @@ useEffect(() => {
 )}
         </nav>
 
-        {/* HERO CONTENT */}
+
         {/* HERO CONTENT — ONLY for slide 1 */}
 {currentSlide === 0 && (
   <div
@@ -263,17 +271,6 @@ useEffect(() => {
       transition-all duration-300 absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20`}
   >
 
-    {/* <span className={styles.heroBadge}>
-      <Image src="/images/herobadge-icon.svg" width={20} height={20} alt="icon" />
-
-     <span className={styles.badgeTextAnimated}>
-        {"Leading platform for Business Development".split("").map((char, i) => (
-          <span key={i} className={styles.char} style={{ animationDelay: `${i * 0.06}s` }}>
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
-      </span>
-    </span>*/}
 
     <div className="w-full flex flex-col items-left justify-left text-left px-4 mt-6">
 
