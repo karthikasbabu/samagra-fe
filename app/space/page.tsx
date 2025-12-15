@@ -10,6 +10,7 @@ import Link from "next/link";
 
 
 
+
 // ✅ COUNTER HOOK (must be above component)
 const useRafCounter = (target: number, duration: number = 1200) => {
   const [current, setCurrent] = useState(0);
@@ -35,12 +36,14 @@ const useRafCounter = (target: number, duration: number = 1200) => {
 };
 
 
+
 // Types for counters
 type CounterValue = number | { start: number; end: number } | null;
 
 
 
 export default function SpacePage() {
+
   
   // =======================
   //        STATS
@@ -96,236 +99,166 @@ const counters: CounterValue[] = [
         {/* =====================
             HERO SECTION
         ====================== */}
-        <header className="relative bg-gradient-to-r from-[#0F172A] via-[#08103a] to-[#0a244f] text-white">
-          <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-            
-            {/* HERO GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mt-8">
-              
-              {/* LEFT */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
-              >
-              <Image
-  src="/images/Space-logo.png"
-  alt="SPACE Logo"
-  width={800}               // larger intrinsic size
-  height={800}
-  className="w-auto h-34 lg:h-92 object-contain"   // increased size
-/>
+       <header className="relative w-full  flex items-center justify-center overflow-hidden">
+
+  {/* Background Video */}
+  <video
+    src="/videos/space-hero-video.mp4"
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="absolute inset-0 w-full h-full object-cover"
+  />
+
+  {/* Dark Overlay for readability */}
 
 
-                <p className="mt-3 text-lg lg:text-xl text-slate-200 max-w-xl">
-                  Premium | Global | Collaborative | Growth-oriented | Community of Entrepreneurs
-                </p>
+  {/* Foreground Content */}
+  <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white mt-[-130px] md:mt-[-150px] ">
 
-               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-  <Link
-    href="/contact"
-    className="
-      group
-      inline-flex items-center gap-3 
-      bg-[#00A9FF] 
-      hover:bg-[#00bfff] 
-      text-white px-6 py-3 
-      rounded-full font-semibold shadow-lg 
-      transition-all duration-300
-      hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,169,255,0.55)]
-    "
-  >
-    <span className="transition-all duration-300 group-hover:tracking-wide">
-      Join SPACE
-    </span>
-
-    <ArrowRight
-      size={18}
-      className="transition-transform duration-300 group-hover:translate-x-2"
+    {/* SPACE LOGO */}
+    <Image
+      src="/images/Space-logo.png"
+      alt="SPACE Logo"
+      width={500}
+      height={200}
+      className="mx-auto w-[300px] md:w-[380px] lg:w-[440px] object-contain"
     />
-  </Link>
-</div>
 
-              </motion.div>
 
-              {/* RIGHT IMAGE */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
-                className="flex justify-center lg:justify-end"
-              >
-                <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
-                  <Image
-                    src="/images/space-img.jpg"
-                    alt="SPACE community"
-                    width={900}
-                    height={600}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              </motion.div>
-            </div>
+    {/* SUB-TAGLINE */}
+   <p className="mt-[-80px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
+  <span className="mx-2">Global</span>
+  <span className="text-[#00A9FF]">|</span>
+
+  <span className="mx-2">Premium</span>
+  <span className="text-[#00A9FF]">|</span>
+
+  <span className="mx-2">Collaborative</span>
+  <span className="text-[#00A9FF]">|</span>
+
+  <span className="mx-2">Growth-Oriented</span>
+</p>
 
 
 
-            {/* =====================
-                HIGHLIGHT STATS
-            ====================== */}
-            <section className="w-full py-16">
-              <div
-                className="
-                  w-full px-6
-                  grid 
-                  grid-cols-1 
-                  sm:grid-cols-2 
-                  md:grid-cols-3 
-                  lg:grid-cols-5 
-                  gap-6 
-                  place-items-stretch
-                "
-              >
-                {stats.map((s, idx) => (
-                  <motion.div
-  key={s.id}
-  initial={{ opacity: 0, y: 15 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{ delay: 0.06 * idx, duration: 0.4 }}
-  whileHover={{ scale: 1.05, translateY: -5 }}
-  className="
-    relative
-    w-full
-    min-h-[10px]        /* good height for mobile */
-    sm:min-h-[190px]     /* tablet */
-    lg:min-h-[220px]     /* desktop */
-    
-    rounded-2xl
-    p-5 
-    flex flex-col justify-center items-center
-    text-center 
-    backdrop-blur-2xl
-    bg-white/10 
-    shadow-[0_8px_32px_rgba(0,0,0,0.25)]
-    border border-white/20
-    overflow-visible
-  "
->
+    {/* MAIN HEADING */}
+    <h1 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-wide text-[#002B6B]">
+      COMMUNITY OF ENTREPRENEURS
+    </h1>
 
-
-                    {/* Glow overlay */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
-
-                    
-                    {/* CONTENT */}
-                    <div className="relative z-10 text-[#00A9FF]">
-
-                      {/* Animated number */}
-                      {"value" in s && typeof counters[idx] === "number" && (
-                        <div className="text-4xl font-bold mb-2">
-                          {counters[idx]}
-                          {s.suffix}
-                        </div>
-                      )}
-
-                      {/* Animated range */}
-                      {"range" in s &&
-                        counters[idx] !== null &&
-                        typeof counters[idx] === "object" && (
-                          <div className="text-4xl font-bold mb-2">
-                            ₹{counters[idx].start} Cr – ₹
-                            {counters[idx].end.toLocaleString()} Cr
-                          </div>
-                        )}
-
-                      <div className="text-sm text-slate-200">{s.text}</div>
-                    </div>
-
-                  </motion.div>
-                ))}
-              </div>
-            </section>
-          </div>
-        </header>
-
-
-
-        {/* =====================
-            WHY SECTION
-        ====================== */}
-        <section className="w-full bg-white py-16 px-6">
-  <div className="max-w-7xl mx-auto">
-
-            <div>
-              <h2 className="text-4xl font-bold text-[#002b6b]">SPACE — An Ecosystem for Entrepreneurs</h2>
-
-              <p className="mt-4 text-black md:text-lg leading-relaxed">
-                SPACE stands as Kerala&apos;s finest and most exclusive community of visionary entrepreneurs.
-                Bringing together entrepreneurs leading businesses from ₹10 Cr to ₹2,300 Cr across 8+ countries,
-                SPACE builds a powerful ecosystem for collaborative learning and growth.
-              </p>
-
-              <h2 className="text-3xl font-bold mt-10 mb-4">Why Leaders Choose SPACE?</h2>
-
-<div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-  {[
-    {
-      title: "Growth Thinking",
-      desc: "Build a mindset that enables clarity, scale, and long-term success.",
-    },
-    {
-      title: "Collaborative Learning",
-      desc: "Learn from real entrepreneurs through shared wisdom and collective experience.",
-    },
-    {
-      title: "Global Business Perspective",
-      desc: "Gain exposure to international markets and world-class leadership practices across 9+ countries.",
-    },
-    {
-      title: "Continuous Learning Culture",
-      desc: "Stay future-ready with structured, ongoing learning interventions throughout the year.",
-    },
-    {
-      title: "Ethical & People-First Leadership",
-      desc: "Grow a business rooted in values, trust, and a strong focus on people.",
-    },
-  ].map((item) => (
-    <div
-      key={item.title}
-      className="p-4 text-2xl border rounded-lg hover:shadow-md transition"
-    >
-      <div className="font-semibold">{item.title}</div>
-      <div className="md:text-lg text-slate-600 mt-1">{item.desc}</div>
+    {/* CTA BUTTON */}
+    <div className="mt-8">
+      <Link
+        href="/contact"
+        className="
+          group inline-flex items-center gap-3 
+          bg-[#00A9FF] hover:bg-[#00BFFF] 
+          text-white px-6 py-3 rounded-full
+          font-semibold shadow-lg transition-all duration-300
+          hover:-translate-y-1
+        "
+      >
+        <span className="transition-all duration-300 group-hover:tracking-wide">
+          Join SPACE
+        </span>
+        <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-2" />
+      </Link>
     </div>
-  ))}
-</div>
-            </div>
 
-          </div>
-        </section>
+  </div>
+</header>
 
-        {/* FULL-WIDTH SPACE PROMISE SECTION */}
-<section className="w-full bg-gradient-to-br from-[#F7FAFF] to-[#E6F6FF] py-16 px-6">
-  <div className="max-w-7xl mx-auto">
 
-    <div className="rounded-2xl p-8 shadow bg-white/60 backdrop-blur-md border border-white/50">
-      <h3 className="font-bold text-2xl">The SPACE Promise</h3>
+{/* =====================================================
+      TOP STATS SECTION (MATCHING SCREENSHOT)
+====================================================== */}
+<section className="w-full bg-white py-16 px-6">
+  <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
 
-      <p className="mt-3 md:text-lg text-slate-700">
-        Transforming entrepreneurs into future-ready leaders who build scalable, ethical, globally-competitive organizations.
+    {/* CARD 1 */}
+    <div className="rounded-[28px] bg-gradient-to-b from-[#0246ab] to-[#0A174E] p-6 text-center text-white shadow-lg">
+      <div className="text-5xl font-bold text-[#00BFFF]">{c1}+ </div>
+      <p className="mt-2 text-sm leading-normal">
+        Years of fostering <br /> entrepreneurial growth
       </p>
+    </div>
 
-      <ul className="mt-5 text-base md:text-lg space-y-2 text-black-700">
-        <li>1. <strong>Mission 2030</strong> : Guiding entrepreneurs to think big, set bold milestones, and grow with purpose.</li>
-        <li>2. <strong>Preparing Entrepreneurs for IPO-Ready Growth</strong> : SPACE equips you with the mindset, systems, and strategies to build a business that&apos;s truly IPO-ready.</li>
-        <li>3. <strong>Kerala Business to International Markets</strong> : SPACE has empowered entrepreneurs to enter, expand, and excel in international markets.
-</li>
-      </ul>
+    {/* CARD 2 */}
+    <div className="rounded-[28px] bg-gradient-to-b from-[#0246ab] to-[#0A174E] p-6 text-center text-white shadow-lg">
+      <div className="text-5xl font-bold text-[#00BFFF]">{c2}+ </div>
+      <p className="mt-2 text-sm leading-normal">
+        Global Entrepreneurs <br /> across diverse industries
+      </p>
+    </div>
 
-      <blockquote className="mt-5 italic text-lg text-slate-800 border-l-4 border-[#00A9FF] pl-4">
-        <strong>&quot;SPACE is a Bridge between Conventional Business and New Age Business and has a balanced approach to integrate the Best of both works&quot;</strong>
-        — <span className="font-semibold">Madhu Bhaskaran</span>
-      </blockquote>
+    {/* CARD 3 */}
+    <div className="rounded-[28px] bg-gradient-to-b from-[#0246ab] to-[#0A174E] p-6 text-center text-white shadow-lg">
+      <div className="text-5xl font-bold text-[#00BFFF]">{c3}+ </div>
+      <p className="mt-2 text-sm leading-normal">
+        Countries connected <br /> through one network
+      </p>
+    </div>
+
+    {/* CARD 4 */}
+    <div className="rounded-[28px] bg-gradient-to-b from-[#0246ab] to-[#0A174E] p-6 text-center text-white shadow-lg">
+      <div className="text-5xl font-bold text-[#00BFFF]">{c4}+ </div>
+      <p className="mt-2 text-sm leading-normal">
+        Learning Interventions <br /> every year
+      </p>
+    </div>
+
+    {/* CARD 5 */}
+    <div className="rounded-[28px] bg-gradient-to-b from-[#0246ab] to-[#0A174E] p-6 text-center text-white shadow-lg">
+      <div className="text-3xl font-bold text-[#00BFFF]">
+        ₹{c5start} Cr – ₹{c5end.toLocaleString()} Cr
+      </div>
+      <p className="mt-2 text-sm leading-normal">
+        Turnover range of our <br /> member businesses
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+{/* =====================================================
+      SPACE LOGO + ECOSYSTEM TITLE SECTION
+====================================================== */}
+<section className="w-full bg-white pt-0 pb-8 px-6 mt-[-70px]">
+  <div className="max-w-6xl mx-auto">
+
+    {/* ROW: logo + title */}
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+      {/* LEFT — LOGO */}
+      <div className="text-left">
+        <Image
+          src="/images/Space-logo.png"
+          width={500}
+          height={200}
+          alt="SPACE logo"
+          className="w-[320px] md:w-[420px]"
+        />
+      </div>
+
+      {/* RIGHT — TITLE */}
+      <div>
+        <h1 className="text-4xl md:text-5xl font-bold leading-tight text-[#0A1A56]">
+          An Ecosystem <br /> for Entrepreneurs
+        </h1>
+      </div>
+
+    </div>
+
+    {/* PARAGRAPH — aligned perfectly with logo */}
+    <div className="mt-6 lg:mt-[-80px] max-w-[80%]">
+      <p className="text-[17px] md:text-lg text-[#333] leading-relaxed text-left">
+        SPACE stands as Kerala's finest and most exclusive community of visionary entrepreneurs.
+        Bringing together entrepreneurs leading businesses from ₹10 Cr to ₹2,300 Cr across
+        8+ countries, SPACE builds a powerful ecosystem for collaborative learning and growth.
+      </p>
     </div>
 
   </div>
@@ -334,35 +267,420 @@ const counters: CounterValue[] = [
 
 
         {/* =====================
-            CTA SECTION
+            WHY SECTION
         ====================== */}
-        <section className="bg-gradient-to-r from-[#08103a] to-[#002B6B] text-white py-12">
-          <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-            
-            <div>
-              <h3 className="text-2xl font-bold">Ready to transform your business?</h3>
-              <p className="text-slate-200 mt-2 max-w-xl">
-                Join SPACE or learn more about ELH — a curated path to scale, systems and leadership.
-              </p>
-            </div>
+ <section className="relative w-full bg-white py-26 px-6 overflow-hidden">
 
-            <div className="flex gap-4">
-             <Link
-  href="/contact"
-  className="px-6 py-3 rounded-full bg-white text-[#08103a] font-semibold inline-block"
+  {/* RIGHT LOGO EXACTLY LIKE SCREENSHOT */}
+<div
+  className="
+    block 
+    absolute 
+    right-[-1050px]
+    top-[-290px]
+    w-[1500px] 
+    h-[1500px]
+    pointer-events-none 
+    z-[1]
+
+    max-[934px]:top-[2px]
+
+    /* mobile wrapper correction */
+    max-[421px]:w-[350px]
+    max-[421px]:h-[350px]
+    max-[421px]:right-[-315px]
+    max-[421px]:top-[220px]
+    /* IMPORTANT: enable transforms */
+    max-[421px]:transform
+    max-[421px]:scale-[1.8]
+    max-[421px]:origin-top-right
+  "
 >
-  Contact Us
-</Link>
-
-              <a href="/services/samagra-elh" className="px-6 py-3 rounded-full border border-white text-white">
-                Explore ELH
-              </a>
-            </div>
-
-          </div>
-        </section>
 
 
+  {/* SHADOW */}
+  <img
+    src="/images/space-logo-shadow.png"
+    alt="Logo Shadow"
+    className="
+      absolute 
+      top-[-105px] 
+      left-[-130px]
+      w-[1100px] 
+      h-[1100px] 
+      object-contain 
+      z-[1]
+
+      /* MOBILE SHADOW FIX */
+      max-[421px]:w-[350px]
+      max-[421px]:h-[350px]
+      max-[421px]:top-[-29px]
+      max-[421px]:left-[-1px]
+    "
+  />
+
+  {/* MAIN LOGO */}
+  <Image
+    src="/images/Space-logo.png"
+    alt="SPACE background logo"
+    width={850}
+    height={850}
+    className="
+      relative 
+      object-contain 
+      z-[2]
+
+      /* MOBILE LOGO FIX (MUST MATCH SHADOW SIZE) */
+      max-[421px]:w-[260px]
+      max-[421px]:h-[260px]
+      max-[421px]:left-[40px]
+      max-[421px]:top-[10px]
+    "
+  />
+</div>
+
+
+  <div className="max-w-6xl mx-auto relative z-[5]">
+    
+    {/* Heading */}
+    <h2 className="text-6xl font-bold text-[#0A1A56] leading-tight mb-8">
+      Why Leaders <br /> Choose SPACE?
+    </h2>
+
+{/* CROPPED SPACE LOGO — stays under heading on <=934px */}
+<div
+  className="
+    absolute
+    right-[-1050px]
+    top-[-250px]
+    w-[1500px]
+    h-[1500px]
+    pointer-events-none
+    z-[10]
+
+    /* on <=934px: move logo DOWN below heading */
+    max-[934px]:top-[190px]
+    max-[934px]:mb-[200px]
+  
+  "
+>
+  {/* Shadow */}
+  <img
+    src="/images/space-logo-shadow.png"
+    className="
+      absolute top-[-100px] left-[-125px]
+      w-[1100px] h-[1100px]
+      object-contain
+      z-[1]
+
+    "
+  />
+
+  {/* Logo */}
+  <Image
+  alt="mobile-image"
+    src="/images/Space-logo.png"
+    width={850}
+    height={850}
+    className="relative object-contain z-[2] "
+  />
+</div>
+
+    {/* Cards */}
+    <div className="relative z-[20] max-[934px]:mt-[380px]  max-[517px]:mt-[260px] max-[421px]:mt-[160px]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+      <div className="bg-gradient-to-r from-[#0A1A56] to-[#0051A8] text-white p-6 rounded-4xl z-[10]">
+        <h3 className="text-xl font-semibold text-[#00BFFF]">Growth Thinking</h3>
+        <p className="text-sm mt-2">
+          Build a mindset that enables clarity, scale, and long-term success.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-[#0A1A56] to-[#0051A8] text-white p-6 rounded-4xl z-[10]">
+        <h3 className="text-xl font-semibold text-[#00BFFF]">Collaborative Learning</h3>
+        <p className="text-sm mt-2">
+          Learn from real entrepreneurs through shared wisdom and collective experience.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-[#0A1A56] to-[#0051A8] text-white p-6 rounded-4xl z-[10]">
+        <h3 className="text-xl font-semibold text-[#00BFFF]">Global Business Perspective</h3>
+        <p className="text-sm mt-2">
+          Gain exposure to international markets and world-class leadership practices across 8+ countries.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-[#0A1A56] to-[#0051A8] text-white p-6 rounded-4xl z-[10]">
+        <h3 className="text-xl font-semibold text-[#00BFFF]">Continuous Learning Culture</h3>
+        <p className="text-sm mt-2">
+          Stay future-ready with structured, ongoing learning interventions throughout the year.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-[#0A1A56] to-[#0051A8] text-white p-6 rounded-4xl z-[10]">
+        <h3 className="text-xl font-semibold text-[#00BFFF]">Ethical & People-First Leadership</h3>
+        <p className="text-sm mt-2">
+          Grow a business rooted in values, trust, and a strong focus on people.
+        </p>
+      </div>
+
+    </div>
+    </div>
+  </div>
+
+
+</section>
+
+
+{/* GROUP PHOTO OVERLAP SECTION */}
+<div className="relative w-full overflow-hidden z-[5]">
+
+  <div className="sticky top-0 z-[5] pointer-events-none">
+    <img
+      src="/images/space-group-photo.png"
+      alt="SPACE Group"
+      className="
+        w-full 
+        h-auto 
+        object-cover 
+        max-h-[650px]
+        -mt-[260px]
+      "
+    />
+  </div>
+
+  <div className="h-[420px]"></div>
+</div>
+
+
+
+{/* =========================
+   THE SPACE PROMISE SECTION
+   ========================= */}
+<section className="w-full bg-white pt-0 pb-20 px-6 text-center items-center">
+
+  {/* Heading */}
+  <div className="text-center max-w-3xl mx-auto mb-14">
+    <h2 className="text-4xl font-semibold text-[#1E3161] mb-3">
+      The SPACE Promise
+    </h2>
+    <p className="text-gray-600 text-[16px] leading-relaxed">
+      Transforming entrepreneurs into future-ready leaders who build scalable,
+      ethical, globally-competitive organizations.
+    </p>
+  </div>
+
+  {/* MUCH smaller spacing between cards */}
+<div className="max-w-7xl mx-auto space-y-6 items-center justify-center
+  max-[580px]:space-y-8">
+
+
+
+
+    {/* ROW 1 — Right aligned */}
+<div className="
+  flex items-center justify-end gap-4 -translate-x-25%
+  max-[580px]:justify-center
+  max-[580px]:translate-x-0
+  max-[580px]:flex-col
+">
+
+  <div className="text-[#00A4E4] text-7xl font-bold leading-none">1</div>
+
+<div className="
+  border border-[#09046d] rounded-[28px] px-6 pt-2 pb-6 w-[32%]
+  max-[580px]:w-full
+">
+
+    
+    {/* Big image, no extra space */}
+   <div className="flex justify-center mb-1">
+  <div className="h-[55px] flex items-center">
+    <Image
+      src="/images/mission-2030.png"
+      alt="Mission 2030"
+      width={180}
+      height={55}
+      className="object-contain"
+    />
+  </div>
+</div>
+
+
+    <p className="text-gray-700 text-[15px] leading-relaxed">
+      Guiding entrepreneurs to think big, set bold milestones, and grow with purpose.
+    </p>
+  </div>
+</div>
+
+
+    {/* ROW 2 — Center aligned */}
+<div className="
+  flex items-center justify-center gap-4 -translate-x-50%
+  max-[580px]:translate-x-0
+  max-[580px]:flex-col
+">
+
+      <div className="text-[#00A4E4] text-7xl font-bold leading-none">2</div>
+
+<div className="
+  border border-[#09046d] rounded-[28px] p-6 w-[32%]
+  max-[580px]:w-full
+">
+
+        <h3 className="text-[#009DDB] text-lg font-semibold mb-1">
+          Preparing Entrepreneurs for IPO-Ready Growth
+        </h3>
+        <p className="text-gray-700 text-[15px] leading-relaxed">
+          SPACE equips you with the mindset, systems, and strategies to build a business
+          that&apos;s truly IPO-ready.
+        </p>
+      </div>
+    </div>
+
+    {/* ROW 3 — Left aligned */}
+    <div className="
+  flex items-center justify-start gap-4
+  max-[580px]:justify-center
+  max-[580px]:flex-col
+">
+
+      <div className="text-[#00A4E4] text-7xl font-bold leading-none">3</div>
+
+      <div className="
+  border border-[#09046d] rounded-[28px] p-6 w-[32%]
+  max-[580px]:w-full
+">
+
+        <h3 className="text-[#009DDB] text-lg font-semibold mb-1">
+          Kerala Business to International Markets
+        </h3>
+        <p className="text-gray-700 text-[15px] leading-relaxed">
+          SPACE has empowered entrepreneurs to enter, expand, and excel in international markets.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+{/* =========================
+   SPACE QUOTE – FOOTER (CORRECT & FINAL)
+========================= */}
+<section className="relative w-full bg-gradient-to-b from-[#1a2b6f] to-[#1e3a8a] pt-6 pb-0 overflow-visible max-md:pt-[180px]">
+
+  {/* CONTENT CONTAINER */}
+  <div className="max-w-7xl mx-auto px-[-16]">
+    <div className="
+      flex items-center justify-between
+      max-md:flex-col
+      max-md:items-start
+      max-md:gap-6
+      
+    ">
+
+      {/* LEFT — CHATBOX */}
+<div
+  className="
+    relative
+    w-[82%]
+ 
+    h-[250px]
+    flex
+    items-center
+
+    max-lg:w-[90%]
+    max-md:w-full
+    max-md:h-[220px]
+    max-md:mt-[16px]
+
+    /* 🔹 Chatbot background via pseudo-element */
+    before:content-['']
+    before:absolute
+    before:inset-0
+    before:bg-[url('/images/chatbox-01.png')]
+    before:bg-no-repeat
+    before:bg-[length:100%_auto]
+    before:bg-left
+    before:bg-center
+
+    /* 📱 Hide ONLY image on ≤640px */
+    max-sm:before:hidden
+  "
+>
+
+
+
+        <div className="
+          px-[20%] pt-[18px] pb-[14px] text-white
+
+          max-md:px-[20%]
+          max-sm:px-[18%]
+        ">
+          <p className="
+            text-[17px] leading-relaxed font-light
+
+            max-md:text-[16px]
+            max-sm:text-[12px]
+          ">
+            “SPACE is a Bridge between Conventional Business and New Age Business
+            and has a balanced approach to integrate the Best of both works”
+          </p>
+
+          <p className="
+            mt-2 text-[#00A4E4] text-[22px] font-semibold text-right
+
+            max-md:text-[20px]
+            max-sm:text-[18px]
+          ">
+            – Madhu Bhaskaran
+          </p>
+        </div>
+      </div>
+
+      {/* EMPTY SPACE FOR DESKTOP IMAGE */}
+      <div className="w-[38%] max-md:hidden" />
+
+    </div>
+  </div>
+
+  {/* 🔵 HERO IMAGE — DESKTOP / TABLET */}
+<img
+  src="/images/madhu-placeholder.png"
+  alt="Madhu Bhaskaran"
+  className="
+    absolute
+    bottom-0
+    right-0
+
+    h-[460px]
+    w-auto
+    object-contain
+
+    max-lg:h-[400px]
+
+
+    /* 📱 MOBILE ONLY */
+    max-md:top-0
+    max-md:bottom-auto
+    max-md:left-1/2
+  
+    max-md:-translate-y-[35%]
+    max-md:h-[300px]
+
+    /* 🖥 FORCE DESKTOP RESET */
+    md:left-auto
+    md:translate-y-0
+    
+  "
+/>
+
+
+
+</section>
 
 
       </div>

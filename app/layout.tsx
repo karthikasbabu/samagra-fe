@@ -30,6 +30,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${manrope.className}`}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: `
+  .heroNavbar {
+    background:#fff; border-radius:70px; width:94%; max-width:1500px;
+    padding:0 20px; margin:15px auto; display:flex;
+    align-items:center; justify-content:space-between;
+    box-shadow:0 6px 25px rgba(0,0,0,0.08);
+    position:fixed; top:0; left:50%; transform:translateX(-50%);
+    z-index:50;
+  }
+  .logo { width:160px; height:auto; object-fit:contain; }
+  .heroHeading {
+    font-size:32px; color:#fff; text-align:left; margin-top:80px;
+    font-family:'Poppins',sans-serif; line-height:1.2;
+  }
+  .heroSubtext {
+    font-size:16px; color:#fff; font-family:'Manrope',sans-serif;
+    margin-top:12px; line-height:22px; opacity:0.9;
+  }
+  header { position:relative; height:100vh; overflow:hidden; }
+`}} />
+
         {/* Cashfree Script */}
         <Script
           src="https://sdk.cashfree.com/js/ui/2.0.0/cashfree.sandbox.js"

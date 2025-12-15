@@ -25,8 +25,12 @@ export default function ChatbotPage() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string;}>({});
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [sessionId, setSessionId] = useState("");
+  const [hydrated, setHydrated] = useState(false);
 
 
+  useEffect(() => {
+  setHydrated(true);
+}, []);
 
   // Auto-open chatbot after 5 seconds (only on first page load)
 useEffect(() => {
@@ -457,7 +461,14 @@ const handleSendButton = async (btn: string) => {
 
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3">
+   <div className="fixed bottom-6 left-6 z-50">
+    {/* Placeholder to prevent CLS */}
+    {!hydrated && (
+      <div style={{ width: 0, height: 0, visibility: "hidden" }}></div>
+    )}
+
+    {/* Actual chatbot (only shown after hydration) */}
+    <div className={`flex flex-col items-start gap-3 ${!hydrated ? "invisible" : "visible"}`}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -735,6 +746,7 @@ const handleSendButton = async (btn: string) => {
         <MessageCircle className="w-5 h-5" />
         <span className="font-medium">Need help?</span>
       </motion.button>
+    </div>
     </div>
   );
 }

@@ -82,7 +82,16 @@ useEffect(() => {
 
      {/* CENTER IMAGE */}
      <div className={`${styles.centerCard} rounded-[60px] overflow-hidden w-[360px] h-[520px] absolute z-[2] shadow-xl`}>
-       <Image src="/images/about2.jpg" alt="about image 2" width={360} height={520} className="w-full h-full object-cover" />
+       <Image
+  src="/images/about2.jpg"
+  alt="about image 2"
+  width={360}
+  height={520}
+  quality={100}
+  sizes="(max-width: 480px) 90vw, (max-width: 1024px) 80vw, 360px"
+  className="w-full h-full object-cover"
+/>
+
      </div>
 
      {/* RIGHT IMAGE */}
