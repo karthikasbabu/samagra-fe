@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
+/**const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value: `
@@ -31,7 +31,7 @@ const securityHeaders = [
       frame-ancestors 'none';
     `.replace(/\n/g, ""),
   },
-];
+];**/
 
 
 
@@ -47,14 +47,14 @@ const nextConfig: NextConfig = {
     ],
   },
 
-   async headers() {
+   /**async headers() {
     return [
       {
         source: "/(.*)", // apply to all routes
-        headers: securityHeaders,
+      headers: securityHeaders,
       },
     ];
-  },
+  }**/
 };
 
 
