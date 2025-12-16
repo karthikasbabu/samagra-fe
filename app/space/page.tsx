@@ -52,7 +52,7 @@ export default function SpacePage() {
     { id: 1, value: 6, suffix: "+", text: "Years of fostering entrepreneurial growth" },
     { id: 2, value: 100, suffix: "+", text: "Global Entrepreneurs across diverse industries" },
     { id: 3, value: 8, suffix: "+", text: "Countries connected through one network" },
-    { id: 4, value: 50, suffix: "+", text: "Learning Interventions every year" },
+    { id: 4, value: 100, suffix: "+", text: "Learning Interventions every year" },
 
     // 🔥 RANGE item — animated!
     {
@@ -70,7 +70,7 @@ export default function SpacePage() {
 const c1 = useRafCounter(6, 1200 + 6 * 10);
 const c2 = useRafCounter(100, 1200 + 100 * 10);
 const c3 = useRafCounter(8, 1200 + 8 * 10);
-const c4 = useRafCounter(50, 1200 + 50 * 10);
+const c4 = useRafCounter(100, 1200 + 100 * 10);
 const c5start = useRafCounter(10, 1200);
 const c5end = useRafCounter(2300, 1800);
 
@@ -611,7 +611,7 @@ const counters: CounterValue[] = [
           before:content-['']
           before:absolute
           before:inset-0
-          before:bg-[url('/images/chatbox-01.png')]
+          before:bg-[url('/images/Chatbox-01.png')]
           before:bg-no-repeat
           before:bg-[length:100%_auto]
           before:bg-center
