@@ -18,14 +18,7 @@ export default function Hero() {
 
 const [isDesktop, setIsDesktop] = useState(false);
 
-useEffect(() => {
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = "/_next/static/css/Home.module.css"; 
-  link.media = "print";
-  link.onload = () => (link.media = "all");
-  document.head.appendChild(link);
-}, []);
+
 
   // Show loader for minimum time (avoid blink)
   useEffect(() => {

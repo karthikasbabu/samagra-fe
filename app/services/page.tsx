@@ -20,7 +20,7 @@ export default function ServicesPage() {
       icon: "/images/Space-logo.png",
     },
     {
-      title: "ELH (Entrepreneurial Learning Hub)",
+      title: "BCH (Buisness Coaching Hub)",
       slug: "samagra-bch",
       desc: "We partner with educators to design impactful, inclusive, and learner-centric curriculums aligned with your goals.",
       icon: "/images/BCH-logo.png",

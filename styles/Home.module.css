@@ -1850,23 +1850,27 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
 }
 
 .programsContainer .btn {
-  display: flex;              
+  display: inline-flex;
   align-items: center;
-  padding: 8px 20px;
-  border-radius: 100px;
+  justify-content: space-between;
+
+  padding: 8px 16px 8px 12px;
+  gap: 8px;
+
+  border-radius: 999px;
   border: 1px solid #414D88;
-  background-color: inherit;
+  background-color: transparent;
   color: #414D88;
+
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   font-weight: 700;
-  text-align: center;
+  white-space: nowrap;     /* 🔑 prevents text breaking */
   cursor: pointer;
+
   transition: all 0.3s ease;
-  width: 164px;
-  height: 46px;
-  margin-bottom: 24px;
 }
+
 
 .programsContainer .btn:hover {
   background-color: #04016C;

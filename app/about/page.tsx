@@ -12,7 +12,6 @@ import { FiThumbsUp, FiHeart, FiShield } from "react-icons/fi";
 import { BiBookOpen } from "react-icons/bi";
 
 
-
 export default function AboutPage() {
   const images: string[] = [
   "/images/madhu-1.jpg",
