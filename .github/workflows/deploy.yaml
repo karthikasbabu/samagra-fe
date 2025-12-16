@@ -48,6 +48,8 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      
+
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
         with:
@@ -92,12 +94,16 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Apply production robots.txt
+      - name: Create and apply beta robots.txt (CI-only test)
         run: |
           set -e
-          test -f ./public/prod.robots.txt
-          cp -f ./public/prod.robots.txt ./public/robots.txt
-          echo "✔ Applied prod.robots.txt"
+
+          cat > ./public/robots.txt << 'EOF'
+          Sitemap: https://www.samagralearning.com//sitemap.xml
+          EOF
+
+          echo "✔ Applied temporary beta robots.txt"
+
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
