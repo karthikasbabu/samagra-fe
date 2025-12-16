@@ -136,7 +136,7 @@ export default function ContactPage() {
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Contact Numbers</h3>
               <p className={styles.detailText}>+91 9288021551</p>
-              <p className={styles.detailText}>0484 3510610</p>
+              <p className={styles.detailText}>+91 0484 3510610</p>
             </div>
             <div className={styles.detailCard}>
               <h3 className={styles.detailTitle}>Email</h3>
