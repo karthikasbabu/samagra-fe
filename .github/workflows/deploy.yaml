@@ -94,15 +94,10 @@ jobs:
 
       - name: Apply production robots.txt
         run: |
-          ENVIRONMENT=prod
-
-          if [ "$ENVIRONMENT" = "prod" ] && [ -f "./public/prod.robots.txt" ]; then
-            cp -f ./public/prod.robots.txt ./public/robots.txt
-            echo "✔ Applied prod.robots.txt"
-          else
-            echo "prod.robots.txt missing or ENVIRONMENT is not prod"
-            exit 1
-          fi
+          set -e
+          test -f ./public/prod.robots.txt
+          cp -f ./public/prod.robots.txt ./public/robots.txt
+          echo "✔ Applied prod.robots.txt"
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
