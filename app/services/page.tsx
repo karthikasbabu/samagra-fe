@@ -21,9 +21,9 @@ export default function ServicesPage() {
     },
     {
       title: "ELH (Entrepreneurial Learning Hub)",
-      slug: "samagra-elh",
+      slug: "samagra-bch",
       desc: "We partner with educators to design impactful, inclusive, and learner-centric curriculums aligned with your goals.",
-      icon: "/images/ELH-logo.png",
+      icon: "/images/BCH-logo.png",
     },
     {
       title: "IPO Readiness",

@@ -12,11 +12,11 @@ export default function LiveSessions() {
       {/* ---- HEADING ---- */}
       <h2 className={styles.sectionHeading}>
         Join Our <br />
-        <span className={styles.boldHeading}>Next Upcoming Program</span>
+        <span className={styles.boldHeading}>Upcoming Program</span>
       </h2>
 
       <p className={styles.sectionSubtext}>
-        Join the session for your company and boosts your <br /> business 10x!
+       Your next level begins with this decision.
       </p>
 
       {/* ---- BACKGROUND WAVE ---- */}
