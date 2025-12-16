@@ -19,6 +19,7 @@ export default function Hero() {
 const [isDesktop, setIsDesktop] = useState(false);
 
 
+
   // Show loader for minimum time (avoid blink)
   useEffect(() => {
   const hasVisited = sessionStorage.getItem("homeLoaded");
@@ -46,14 +47,13 @@ useEffect(() => {
 
 // Desktop-only auto slide rotation
 useEffect(() => {
-  if (!isDesktop) return; // ❗ Stop rotation on mobile
-
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
   }, 5000);
 
   return () => clearInterval(interval);
-}, [isDesktop]);
+}, []);
+
 
 
 
@@ -119,31 +119,32 @@ useEffect(() => {
   </div>
 
   {/* Slide 2 — IMAGE */}
-{/* Slide 2 */}
-{isDesktop && (
-  <div className={`${styles.heroSlide} ${currentSlide === 1 ? styles.activeSlide : ""}`}>
-    <Image
-      src="/images/space-carousel.jpg"
-      alt="Slide 2"
-      fill
-      className={styles.heroMedia}
-      sizes="100vw"
-    />
-  </div>
-)}
+
+<div className={`${styles.heroSlide} ${currentSlide === 1 ? styles.activeSlide : ""}`}>
+  <Image
+    src={isDesktop ? "/images/space-carousel.jpg" : "/images/space-mobile.jpg"}
+    alt="Slide 2"
+    fill
+    className={styles.heroMedia}
+    sizes="100vw"
+    priority={!isDesktop}
+  />
+</div>
+
+
+
 
 {/* Slide 3 */}
-{isDesktop && (
-  <div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
-    <Image
-      src="/images/elh-carousel.jpg"
-      alt="Slide 3"
-      fill
-      className={styles.heroMedia}
-      sizes="100vw"
-    />
-  </div>
-)}
+
+<div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
+  <Image
+    src={isDesktop ? "/images/bch-carousel.jpg" : "/images/bch-mobile.jpg"}
+    alt="Slide 3"
+    fill
+    className={styles.heroMedia}
+    sizes="100vw"
+  />
+</div>
 
 
 
@@ -255,7 +256,7 @@ useEffect(() => {
 )}
         </nav>
 
-        {/* HERO CONTENT */}
+
         {/* HERO CONTENT — ONLY for slide 1 */}
 {currentSlide === 0 && (
   <div
@@ -263,17 +264,6 @@ useEffect(() => {
       transition-all duration-300 absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20`}
   >
 
-    {/* <span className={styles.heroBadge}>
-      <Image src="/images/herobadge-icon.svg" width={20} height={20} alt="icon" />
-
-     <span className={styles.badgeTextAnimated}>
-        {"Leading platform for Business Development".split("").map((char, i) => (
-          <span key={i} className={styles.char} style={{ animationDelay: `${i * 0.06}s` }}>
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
-      </span>
-    </span>*/}
 
     <div className="w-full flex flex-col items-left justify-left text-left px-4 mt-6">
 

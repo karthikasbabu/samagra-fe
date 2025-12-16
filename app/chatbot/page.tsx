@@ -25,6 +25,12 @@ export default function ChatbotPage() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string;}>({});
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [sessionId, setSessionId] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+
+
+  useEffect(() => {
+  setHydrated(true);
+}, []);
 
   // Auto-open chatbot after 5 seconds (only on first page load)
 useEffect(() => {
@@ -56,6 +62,13 @@ useEffect(() => {
     if (savedMessages) setMessages(JSON.parse(savedMessages));
     if (savedUser) setUser(JSON.parse(savedUser));
     if (savedStage) setChatStage(savedStage as "welcome" | "form" | "chat");
+
+    const parsedMessages = savedMessages ? JSON.parse(savedMessages) : [];
+
+  if (!parsedMessages || parsedMessages.length === 0) {
+    // No previous chat → show welcome screen
+    setChatStage("welcome");
+  }
   }, []);
 
   // === Save messages, user, and stage persistently ===
@@ -109,7 +122,7 @@ useEffect(() => {
 
     try {
       const res = await fetch(
-        "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+        process.env.NEXT_PUBLIC_CHAT_WEBHOOK as string,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -207,7 +220,7 @@ const handleSendButton = async (btn: string) => {
 
   try {
     const res = await fetch(
-      "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+      process.env.NEXT_PUBLIC_CHAT_WEBHOOK as string,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -273,7 +286,7 @@ const handleSendButton = async (btn: string) => {
     console.log("Sending user info payload:", payload);
 
     await fetch(
-      "https://n8n-smgr.nerdience.com/webhook/97fe90cf-881a-491a-bd12-4b755bca99ec/chat",
+       process.env.NEXT_PUBLIC_CHAT_WEBHOOK as string,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -281,7 +294,8 @@ const handleSendButton = async (btn: string) => {
       }
     );
 
-    setMessages([
+    setMessages(prev => [
+      ...prev,
   {
     sender: "bot",
     text: "service_buttons", // <-- special identifier
@@ -416,7 +430,7 @@ const handleSendButton = async (btn: string) => {
       if (match) {
         const url = match[0];
         const isInternal =
-          url.startsWith("/") || url.includes("https://beta-samagra.nerdience.com/");
+          url.startsWith("/") || url.includes("https://www.samagralearning.com/");
 
         const cleanedText = para.replace(url, "").trim();
 
@@ -447,7 +461,14 @@ const handleSendButton = async (btn: string) => {
 
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3">
+   <div className="fixed bottom-6 left-6 z-50">
+    {/* Placeholder to prevent CLS */}
+    {!hydrated && (
+      <div style={{ width: 0, height: 0, visibility: "hidden" }}></div>
+    )}
+
+    {/* Actual chatbot (only shown after hydration) */}
+    <div className={`flex flex-col items-start gap-3 ${!hydrated ? "invisible" : "visible"}`}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -725,6 +746,7 @@ const handleSendButton = async (btn: string) => {
         <MessageCircle className="w-5 h-5" />
         <span className="font-medium">Need help?</span>
       </motion.button>
+    </div>
     </div>
   );
 }

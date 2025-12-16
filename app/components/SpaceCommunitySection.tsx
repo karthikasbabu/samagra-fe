@@ -1,27 +1,37 @@
 "use client";
-import React from "react";
-import styles from '../../styles/Home.module.css'
 
+import Image from "next/image";
+import Link from "next/link";
 
-export default function SpaceCommunitySection() {
+export default function WhatsAppBanner() {
   return (
-    <section className={styles.spaceSection}>
-      {/* Background glow */}
-      <div className={styles.spaceBackground}></div>
+    <section className="w-full flex justify-center px-4 py-20 bg-white">
+      <div className="w-full max-w-6xl flex flex-col items-center gap-10">
 
-      {/* Content */}
-      <div className={styles.spaceContent}>
-        <h3 className={styles.spaceHeading}>
-          SPACE- An Ecosystem for global entrepreneurs, leaders
-and innovators</h3>
+        {/* Banner Image */}
+        <Link
+          href="https://wa.me/919288021552"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join our WhatsApp Community"
+          className="w-full"
+        >
+          <div className="relative w-full rounded-[40px] overflow-hidden shadow-xl hover:scale-[1.01] transition-transform duration-300">
+            <Image
+              src="/images/whatsapp-banner.jpg"
+              alt="Join our WhatsApp Community"
+              width={1200}
+              height={420}
+              quality={100}
+              sizes="(max-width: 768px) 100vw, 1200px"
+              className="w-full h-auto object-cover"
+              priority
+            />
+          </div>
+        </Link>
 
-        <p className={styles.spaceParagraph}>
-          Join our Global community of entrepreneurs spanning
-across 8+ countries, build to empower entrepreneurs
-through shared learning and collective growth.
-        </p>
-
-       <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
+        {/* CTA Button */}
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
   {/* Join Us Button */}
 
   <a
@@ -55,6 +65,7 @@ through shared learning and collective growth.
 </a>
 
 </div>
+
       </div>
     </section>
   );

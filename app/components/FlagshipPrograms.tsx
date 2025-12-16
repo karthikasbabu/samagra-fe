@@ -65,14 +65,18 @@ const FlagshipPrograms = () => {
             sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
           <p>Our Global, Premium, Growth-oriented Community of Entrepreneurs.</p>
-          <Link href="/space">
-            <span className={styles.btn}>
-              Learn More
-              <div className={styles.arrowCircle}>
-                <ArrowUpRight className={styles.arrowIcon} />
-              </div>
-            </span>
-          </Link>
+         <Link
+  href="/space"
+  aria-label="Explore SPACE Program at Samagra Learning"
+>
+  <span className={styles.btn}>
+    <span className={styles.btnText}>Explore SPACE Program</span>
+    <span className={styles.arrowCircle}>
+      <ArrowUpRight className={styles.arrowIcon} />
+    </span>
+  </span>
+</Link>
+
         </motion.div>
 
         {/* CARD 2 */}
@@ -87,7 +91,7 @@ const FlagshipPrograms = () => {
         >
           {/*<h3 className={styles.programTitle}>ELH (Entrepreneurial Learning Hub)</h3>*/}
           <Image
-            src="/images/ELH-logo.png"
+            src="/images/BCH-logo.png"
             className={styles.programImage}
             alt="ELH"
             width={200}
@@ -96,9 +100,10 @@ const FlagshipPrograms = () => {
             sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
           <p>The Ultimate Learning Community for All Entrepreneurs.</p>
-          <Link href="/services/samagra-elh">
+          <Link href="/services/samagra-bch"
+          aria-label="Learn more about Business Coaching Hub">
             <span className={styles.btn}>
-              Learn More
+             <span className={styles.btnText}>Explore BCH Program</span>
               <div className={styles.arrowCircle}>
                 <ArrowUpRight className={styles.arrowIcon} />
               </div>
@@ -106,67 +111,6 @@ const FlagshipPrograms = () => {
           </Link>
         </motion.div>
 
-        {/* CARD 3
-        <motion.div
-          className={styles.programCard}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          transition={{ delay: 0.6 }}
-          whileHover={{ scale: 1.03 }}
-        >
-          {/*<h3 className={styles.programTitle}>Business 360</h3> 
-         <Image
-  src="/images/BUSINESS 360 LOGO-01.png"
-  alt="Business 360"
-  width={400}
-  height={250}
-  className={`${styles.programImage} ${styles.business360Img}`}
-  sizes="(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 400px"
-/>
-
-
-          <p>A Mini MBA Program for Entrepreneurs.</p>
-          <Link href="/services/business-360">
-            <span className={styles.btn}>
-              Learn More
-              <div className={styles.arrowCircle}>
-                <ArrowUpRight className={styles.arrowIcon} />
-              </div>
-            </span>
-          </Link>
-        </motion.div> */}
-
-        {/* CARD 4 
-        <motion.div
-          className={styles.programCard}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          transition={{ delay: 0.75 }}
-          whileHover={{ scale: 1.03 }}
-        >
-          {/*<h3 className={styles.programTitle}>Dedicated Business consultation</h3>
-          <Image
-            src="/images/EEP Logo.png"
-            className={styles.programImage}
-            alt="Employee Empowerment Program"
-            width={400}
-            height={250}
-            sizes="(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 400px"
-          />
-          <p>Customized Strategies for Next Level Business Growth.</p>
-          <Link href="/services/EEP">
-            <span className={styles.btn}>
-              Learn More
-              <div className={styles.arrowCircle}>
-                <ArrowUpRight className={styles.arrowIcon} />
-              </div>
-            </span>
-          </Link>
-        </motion.div>*/}
 
       </div>
 

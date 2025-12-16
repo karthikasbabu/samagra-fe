@@ -1,8 +1,6 @@
 /* styles/Home.module.css */
 
 
-
-
 .heroLoader {
   position: fixed;
   inset: 0;
@@ -43,8 +41,8 @@
   transform: scale(2);     /* reduced from 2 to avoid pushing navbar height */
   object-fit: contain;
   margin-left: 10px;
-  margin-bottom: -4px;       /* ✅ pulls logo slightly upward to reduce white space */
-  margin-top: -6px;          /* ✅ balances spacing above */
+  margin-bottom: -4px;       /* pulls logo slightly upward to reduce white space */
+  margin-top: -6px;          /*  balances spacing above */
 }
 
 /* Logo container */
@@ -355,7 +353,6 @@
 }
 
 
-
 /* Hero Heading */
 .heroHeading {
   color: #fff;
@@ -383,74 +380,37 @@
   align-items: left;
 }
 
+/* 📱 Prevent image cropping on small screens */
+/* 📱 Small screens: prevent cropping ONLY for carousel images */
+@media (max-width: 800px) {
+  /* target ONLY images, not video */
+  .heroSlide img.heroMedia {
+    object-fit: contain;
+    background-color: #fafafa; /* optional, for letterbox */
+  }
 
-
-/* Hero Heading Animation with Bounce
-.heroHeading span {
-  display: block;
-  opacity: 0;
-  transform: translateX(-50px) scaleX(0.9) skewX(-10deg);
- animation: heroBounce 0.8s forwards; 
- line-height: 0.3; 
-
+  /* ensure video stays cinematic */
+  .heroSlide video.heroMedia {
+    object-fit: cover;
+  }
 }
 
-.heroHeading span:nth-child(1) { animation-delay: 0.2s; }
-.heroHeading span:nth-child(2) { animation-delay: 0.4s; }
-.heroHeading span:nth-child(3) { animation-delay: 0.6s; }
 
-
-@keyframes heroBounce {
-  0% {
-    opacity: 0;
-    transform: translateX(-50px) scaleX(0.9) skewX(-10deg);
-  }
-  60% {
-    opacity: 1;
-    transform: translateX(10px) scaleX(1.05) skewX(2deg); 
-  }
-  80% {
-    transform: translateX(-5px) scaleX(0.98) skewX(-1deg); 
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scaleX(1) skewX(0);
-  }
-} */
-
-
-/* ===== Dark Mode Fix for Navbar ===== */
-/**@media (prefers-color-scheme: dark) {
-  .homeNav {
-    color: #fff !important; /* light gray text for visibility 
-  }
-
-  .homeNav li:hover {
-    color: #00B0EE !important; /* keep hover white for clarity 
-  }
-  .heroHeading{
-    color: #fff !important;
-  }
-  .bookButton{
-    color: #00B0EE;
-  }
-  .heroSubtext{
-    color: #fff;
-  }
-} */
+/* ✅ ENSURE CAROUSEL SLIDES SWITCH ON MOBILE */
 @media (max-width: 1024px) {
-  .slideTwo,
-  .slideThree {
-    display: none !important;
+  .heroSlide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
   }
-  .heroDots {
-    display: none !important;
+
+  .activeSlide {
+    opacity: 1;
+    z-index: 2;
   }
-   .heroSlide:first-child {
-    opacity: 1 !important;
-    z-index: 2 !important;
-  }
-} 
+}
+
 
 
 
@@ -1016,15 +976,14 @@
 
   /* Session Card */
   .sessionCard {
-    width: 100%;       /* full width within its container */
-    max-width: 320px;  /* restrict card width */
-    height: auto;      /* auto height for content */
-    padding: 20px;     /* slightly smaller padding */
-    gap: 18px;         /* reduce spacing between elements */
+    width: 100%;       
+    max-width: 320px;  
+    height: auto;      
+    padding: 20px;     
+    gap: 18px;         
     align-items: center;
-    margin: 0 auto;    /* center each card */
+    margin: 0 auto;    
   }
-
   /* Session Image */
   .sessionCardImg {
     width: 5.5rem;   /* slightly smaller than desktop */
@@ -1348,7 +1307,6 @@ font-weight: 500;
   background-color: #04016C; /* hover:bg-blue-700 */
 }
 
-/* Center card */
 /* Center card container */
 .centerCard {
   position: relative;       /* needed for absolute positioning inside */
@@ -1566,7 +1524,7 @@ font-weight: 500;
 
 
 
-/* Mobile ≤500px: stacked layout */
+
 /* Mobile ≤500px: vertical stacking */
 @media (max-width: 500px) {
   .wrapper {
@@ -1876,13 +1834,13 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
   font-style: normal;
   font-weight: 600;
   text-align: center; /* optional: match h3 alignment */
-  margin-top: 8px;    /* adjust spacing if needed */
-  margin-bottom: 8px;
+  margin-top: -20px;    /* adjust spacing if needed */
+  margin-bottom: 0px;
 }
 
 .programImage{
   width: 444px;
-  height: 184px;
+  height: 284px;
    object-fit: cover;       /* or "cover" depending on your need */
   object-position: center;   /* center it */
   align-items: center;
@@ -1892,23 +1850,27 @@ border: 1px solid var(--neutral-neutral-50, #EDEEF0);
 }
 
 .programsContainer .btn {
-  display: flex;              
+  display: inline-flex;
   align-items: center;
-  padding: 8px 20px;
-  border-radius: 100px;
+  justify-content: space-between;
+
+  padding: 8px 16px 8px 12px;
+  gap: 8px;
+
+  border-radius: 999px;
   border: 1px solid #414D88;
-  background-color: inherit;
+  background-color: transparent;
   color: #414D88;
+
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   font-weight: 700;
-  text-align: center;
+  white-space: nowrap;     /* 🔑 prevents text breaking */
   cursor: pointer;
+
   transition: all 0.3s ease;
-  width: 164px;
-  height: 46px;
-  margin-bottom: 24px;
 }
+
 
 .programsContainer .btn:hover {
   background-color: #04016C;
