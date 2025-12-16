@@ -22,7 +22,7 @@ export default function ELHPage() {
               transition={{ duration: 0.6 }}
               className="text-4xl md:text-6xl font-extrabold"
             >
-              Entrepreneurial Learning Hub (ELH)
+              Business Coaching Hub (BCH)
             </motion.h1>
 
             <motion.p
@@ -32,7 +32,7 @@ export default function ELHPage() {
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
             >
              The ultimate learning community for all entrepreneurs. <br /> 
-             ELH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
+             BCH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
 
             </motion.p>
           </div>
@@ -95,7 +95,7 @@ export default function ELHPage() {
         {/* ------------------ MEMBERSHIP BENEFITS ------------------ */}
         <section className="max-w-6xl mx-auto py-20 px-6">
           <h2 className="text-3xl font-bold text-[#002b6b] mb-8">
-            What Awaits You in the 1-Year ELH Membership?
+            What Awaits You in the 1-Year BCH Membership?
           </h2>
 
           {/* Weekly Sessions */}
