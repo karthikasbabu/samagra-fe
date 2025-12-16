@@ -570,115 +570,109 @@ const counters: CounterValue[] = [
 {/* =========================
    SPACE QUOTE – FOOTER (CORRECT & FINAL)
 ========================= */}
-<section className="relative w-full bg-gradient-to-b from-[#1a2b6f] to-[#1e3a8a] pt-6 pb-0 overflow-visible max-md:pt-[180px]">
+<section className="relative w-full bg-gradient-to-b from-[#1a2b6f] to-[#1e3a8a] pt-[60px] pb-[60px] overflow-visible  max-[813px]:pt-[-0px]
+    max-[813px]:pb-[24px]">
 
-  {/* CONTENT CONTAINER */}
-  <div className="max-w-7xl mx-auto px-[-16]">
-    <div className="
-      flex items-center justify-between
-      max-md:flex-col
-      max-md:items-start
-      max-md:gap-6
-      
-    ">
+  {/* CONTENT */}
+  <div className="max-w-7xl mx-auto px-4 relative z-10">
+    <div
+      className="
+        flex items-center
+        max-[813px]:flex-col
+        max-[813px]:items-center
+        max-[813px]:gap-3
+      "
+    >
+
+      {/* MADHU IMAGE — MOBILE ONLY (TOP) */}
+      <img
+        src="/images/madhu-placeholder.png"
+        alt="Madhu Bhaskaran"
+        className="
+          hidden
+          max-[813px]:block
+          h-[420px]
+          w-auto
+          object-contain
+        "
+      />
 
       {/* LEFT — CHATBOX */}
-<div
-  className="
-    relative
-    w-[82%]
- 
-    h-[250px]
-    flex
-    items-center
+      <div
+        className="
+          relative
+          w-[62%]
+          px-[20px]
+          pt-[38px] pb-[38px]
+          h-[220px]
+          flex
+          items-center
 
-    max-lg:w-[90%]
-    max-md:w-full
-    max-md:h-[220px]
-    max-md:mt-[16px]
-
-    /* 🔹 Chatbot background via pseudo-element */
-    before:content-['']
-    before:absolute
-    before:inset-0
-    before:bg-[url('/images/chatbox-01.png')]
-    before:bg-no-repeat
-    before:bg-[length:100%_auto]
-    before:bg-left
-    before:bg-center
-
-    /* 📱 Hide ONLY image on ≤640px */
-    max-sm:before:hidden
-  "
->
-
-
-
-        <div className="
-          px-[20%] pt-[18px] pb-[14px] text-white
-
-          max-md:px-[20%]
-          max-sm:px-[18%]
-        ">
-          <p className="
-            text-[17px] leading-relaxed font-light
-
-            max-md:text-[16px]
-            max-sm:text-[12px]
-          ">
+          before:content-['']
+          before:absolute
+          before:inset-0
+          before:bg-[url('/images/chatbox-01.png')]
+          before:bg-no-repeat
+          before:bg-[length:100%_auto]
+          before:bg-center
+max-[813px]:before:hidden 
+          /* 🔽 MOBILE FIX */
+    max-[813px]:mt-[-100px]
+  
+    max-[813px]:mb-[0px]
+    max-[813px]:h-auto
+    max-[813px]:w-full
+        "
+      >
+        <div
+          className="
+            px-[22%] pt-[28px] pb-[28px]
+            max-lg:px-[16%]
+            max-md:px-[12%]
+            max-sm:px-[12%]
+            max-sm:text-[14px]
+            max-sm:py-[8px]
+             max-[813px]:px-[10%]
+    max-[813px]:pt-[8px]
+    max-[813px]:pb-[8px]
+            text-white
+          "
+        >
+          <p className="text-[17px] leading-relaxed font-light">
             “SPACE is a Bridge between Conventional Business and New Age Business
             and has a balanced approach to integrate the Best of both works”
           </p>
 
-          <p className="
-            mt-2 text-[#00A4E4] text-[22px] font-semibold text-right
-
-            max-md:text-[20px]
-            max-sm:text-[18px]
-          ">
+          <p className="mt-1 text-[#00A4E4] text-[22px] font-semibold mr-4 text-right">
             – Madhu Bhaskaran
           </p>
         </div>
       </div>
 
-      {/* EMPTY SPACE FOR DESKTOP IMAGE */}
-      <div className="w-[38%] max-md:hidden" />
-
     </div>
   </div>
 
-  {/* 🔵 HERO IMAGE — DESKTOP / TABLET */}
-<img
-  src="/images/madhu-placeholder.png"
-  alt="Madhu Bhaskaran"
-  className="
-    absolute
-    bottom-0
-    right-0
+  {/* MADHU IMAGE — DESKTOP ONLY */}
+  <img
+    src="/images/madhu-placeholder.png"
+    alt="Madhu Bhaskaran"
+    className="
+      absolute
+      bottom-0
 
-    h-[460px]
-    w-auto
-    object-contain
+      right-[calc((100%-1280px)/2)]
+      max-xl:right-4
+      max-lg:right-0
 
-    max-lg:h-[400px]
+      h-[520px]
+      w-auto
+      object-contain
+      pointer-events-none
 
-
-    /* 📱 MOBILE ONLY */
-    max-md:top-0
-    max-md:bottom-auto
-    max-md:left-1/2
-  
-    max-md:-translate-y-[35%]
-    max-md:h-[300px]
-
-    /* 🖥 FORCE DESKTOP RESET */
-    md:left-auto
-    md:translate-y-0
-    
-  "
-/>
-
-
+      max-lg:h-[460px]
+      max-[813px]:hidden
+    "
+  />
 
 </section>
 

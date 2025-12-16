@@ -126,7 +126,7 @@ function ClientLogos() {
   return (
     <section className={styles.clientLogos} ref={sectionRef}>
       <h3>We are happy to work with incredible clients</h3>
-      <p>Samagra&apos;s Business 360 helped us double our revenue in 1 year.</p>
+    
 
       <div className={styles.sliderOuter}>
         {/* Buttons are OUTSIDE the scroll container so overlays can't block them */}

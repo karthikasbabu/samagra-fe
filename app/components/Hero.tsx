@@ -54,14 +54,13 @@ useEffect(() => {
 
 // Desktop-only auto slide rotation
 useEffect(() => {
-  if (!isDesktop) return; // ❗ Stop rotation on mobile
-
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
   }, 5000);
 
   return () => clearInterval(interval);
-}, [isDesktop]);
+}, []);
+
 
 
 
@@ -127,31 +126,32 @@ useEffect(() => {
   </div>
 
   {/* Slide 2 — IMAGE */}
-{/* Slide 2 */}
-{isDesktop && (
-  <div className={`${styles.heroSlide} ${currentSlide === 1 ? styles.activeSlide : ""}`}>
-    <Image
-      src="/images/space-carousel.jpg"
-      alt="Slide 2"
-      fill
-      className={styles.heroMedia}
-      sizes="100vw"
-    />
-  </div>
-)}
+
+<div className={`${styles.heroSlide} ${currentSlide === 1 ? styles.activeSlide : ""}`}>
+  <Image
+    src={isDesktop ? "/images/space-carousel.jpg" : "/images/space-mobile.jpg"}
+    alt="Slide 2"
+    fill
+    className={styles.heroMedia}
+    sizes="100vw"
+    priority={!isDesktop}
+  />
+</div>
+
+
+
 
 {/* Slide 3 */}
-{isDesktop && (
-  <div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
-    <Image
-      src="/images/bch-carousel.jpg"
-      alt="Slide 3"
-      fill
-      className={styles.heroMedia}
-      sizes="100vw"
-    />
-  </div>
-)}
+
+<div className={`${styles.heroSlide} ${currentSlide === 2 ? styles.activeSlide : ""}`}>
+  <Image
+    src={isDesktop ? "/images/bch-carousel.jpg" : "/images/bch-mobile.jpg"}
+    alt="Slide 3"
+    fill
+    className={styles.heroMedia}
+    sizes="100vw"
+  />
+</div>
 
 
 
