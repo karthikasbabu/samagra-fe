@@ -112,15 +112,15 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Apply robots.txt from prod-robots.txt (CI-only)
+      - name: Apply robots.txt from prod.robots.txt (CI-only)
         run: |
           set -e
 
-          if [ -f "./public/prod-robots.txt" ]; then
-            cp -f ./public/prod-robots.txt ./public/robots.txt
-            echo "✔ robots.txt overwritten from prod-robots.txt"
+          if [ -f "./public/prod.robots.txt" ]; then
+            cp -f ./public/prod.robots.txt ./public/robots.txt
+            echo "✔ robots.txt overwritten from prod.robots.txt"
           else
-            echo "prod-robots.txt not found in public/"
+            echo "prod.robots.txt not found in public/"
             exit 1
           fi
 
