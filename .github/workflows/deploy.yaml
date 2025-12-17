@@ -122,7 +122,7 @@ jobs:
           Sitemap: https://www.samagralearning.com/sitemap.xml
           EOF
 
-          echo "✔ Applied Beta robots.txt"
+          echo "✔ Applied Live robots.txt"
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
