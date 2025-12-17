@@ -48,6 +48,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Create and apply beta robots.txt (CI-only test)
+        run: |
+          set -e
+
+          cat > ./public/robots.txt << 'EOF'
+          User-agent: *
+          Disallow: /
+
+          Sitemap: https://www.beta-samagra.nerdience.com/sitemap.xml
+          EOF
+
+          echo "✔ Applied Beta robots.txt"
+          
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
         with:
@@ -92,19 +105,6 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      
-      - name: Create and apply beta robots.txt (CI-only test)
-        run: |
-          set -e
-
-          cat > ./public/robots.txt << 'EOF'
-          User-agent: *
-          Disallow: /
-
-          Sitemap: https://www.beta-samagra.nerdience.com/sitemap.xml
-          EOF
-
-          echo "✔ Applied Beta robots.txt"
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
