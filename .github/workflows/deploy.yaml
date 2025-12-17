@@ -112,6 +112,17 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Create and apply live robots.txt 
+        run: |
+          set -e
+
+          cat > ./public/robots.txt << 'EOF'
+          User-agent: *
+          Allow: /
+          Sitemap: https://www.samagralearning.com/sitemap.xml
+          EOF
+
+          echo "✔ Applied Live robots.txt"
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
