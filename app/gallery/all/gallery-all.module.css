@@ -1,0 +1,200 @@
+.page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 160px 20px 80px;
+}
+
+/* BIG TITLE */
+.mainTitle {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #1e2f7a;
+  margin-bottom: 30px;
+}
+
+/* SECTION BAR */
+.sectionBar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 28px;
+  margin-top: 40px;
+}
+
+/* LEFT TEXT */
+.sectionLeft {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e2f7a;
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+/* RIGHT BLUE BAR */
+.sectionRight {
+  flex: 1;
+  height: 44px;
+  background: linear-gradient(
+    90deg,
+    #1f3c88 0%,
+    #1e40af 100%
+  );
+  display: flex;
+  align-items: center;
+  padding-left: 18px;
+}
+
+/* Vietnam */
+.location {
+  font-size: 20px;
+  font-weight: 600;
+  color: #22d3ee; /* cyan */
+  margin-right: 6px;
+}
+
+/* (2025) */
+.year {
+  font-size: 20px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  position: relative;
+}
+
+.imageCard {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.imageCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.imageCard:hover img {
+  transform: scale(1.08);
+}
+
+/* subtle overlay */
+.imageCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.imageCard:hover::after {
+  opacity: 1;
+}
+
+
+/* ARROW */
+.arrow {
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: #0ea5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.arrow svg {
+  color: #ffffff;
+}
+
+/* hover polish */
+.arrow:hover {
+  background: #072870;
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxInner {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.lightboxImage {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 6px;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #0ea5e9;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    padding: 140px 16px 70px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 120px 14px 60px;
+  }
+}
+/* Tablet */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .arrow {
+    position: static;
+    margin: 14px auto 0;
+    transform: none;
+    margin-right: 0;
+  }
+}

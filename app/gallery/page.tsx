@@ -9,6 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Filter } from "lucide-react";
 import styles from "./gallery.module.css";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+
 
 
 type MediaItem = {
@@ -47,12 +49,13 @@ export default function GalleryPage() {
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
 
   const [activeTab, setActiveTab] = useState<"pictures" | "videos">("pictures");
-  const [selectedCategory, setSelectedCategory] = useState<number | "all">("all");
+const [selectedCategory, setSelectedCategory] = useState<number | "all" | null>(null);
+
 
   const videoRefs = useRef<HTMLVideoElement[]>([]);
 
 
-  const HERO_IMAGE_PATH = "/images/about.jpg";
+const router = useRouter();
 
   const normalize = useCallback((url: string | null | undefined) => {
   if (!url) return "";
@@ -121,13 +124,25 @@ export default function GalleryPage() {
     return [...map.entries()].map(([id, name]) => ({ id, name }));
   }, [items]);
 
+  useEffect(() => {
+  if (categories.length > 0 && selectedCategory === null) {
+    setSelectedCategory(categories[0].id); // 👈 first option auto-selected
+  }
+}, [categories, selectedCategory]);
+
+
   // ✔ filter
   const filtered = items.filter((i) => {
     if (activeTab === "pictures" && i.type !== "picture") return false;
     if (activeTab === "videos" && i.type !== "video") return false;
-    if (selectedCategory !== "all" && i.categoryId !== selectedCategory) return false;
+ if (selectedCategory !== null && i.categoryId !== selectedCategory) return false;
     return true;
   });
+
+  
+const PREVIEW_COUNT = 15;
+
+const previewItems = filtered.slice(0, PREVIEW_COUNT);
 
    useEffect(() => {
   const observer = new IntersectionObserver(
@@ -160,14 +175,7 @@ export default function GalleryPage() {
       <main className={styles.pageWrap}>
         {/* HERO */}
         <section className={styles.heroSection}>
-          <Image
-  src={HERO_IMAGE_PATH}
-  alt="Gallery Hero"
-  className={styles.heroImage}
-  width={1920}
-  height={1080}
-  priority
-/>
+         <div className={styles.heroGradient} aria-hidden="true" />
 
 
           <div className={styles.heroOverlay} />
@@ -201,76 +209,91 @@ export default function GalleryPage() {
               </div>
             </div>
 
-            {/* categories */}
-            {/* CATEGORY HEADINGS */}
-<div className={styles.categoryPills}>
-  <div
-    className={`${styles.pill} ${
-      selectedCategory === "all" ? styles.activePill : ""
-    }`}
-    onClick={() => setSelectedCategory("all")}
-  >
-    <span>All</span>
-  </div>
-
-  {categories.map((c) => (
-    <div
-      key={c.id}
-      className={`${styles.pill} ${
-        selectedCategory === c.id ? styles.activePill : ""
-      }`}
-      onClick={() => setSelectedCategory(c.id)}
-    >
-         <span>{c.name}</span>
-    </div>
-  ))}
-</div>
+        
 
 
 
           </div>
         </section>
 
+
         {/* GRID */}
-        <section className={styles.gridSection}>
-          {loading ? (
-            <p>Loading...</p>
-          ) : filtered.length === 0 ? (
-            <p>No items found</p>
-          ) : (
-            <div className={styles.grid}>
-              {filtered.map((it, index) => (
-  <div key={it.id} className={styles.card} onClick={() => setSelectedMedia(it)}>
-    {it.type === "picture" ? (
-      <img src={it.src} className={styles.media} loading="lazy" />
-    ) : (
-      <div className={styles.videoWrapper}>
-       <video
-  ref={(el) => {
-    if (el) videoRefs.current[index] = el;
-  }}
-  src={it.src}          // <-- IMPORTANT: load actual video immediately
-  preload="auto"        // <-- IMPORTANT: loads first frame normally
-  muted
-  playsInline
-  className={styles.media}
-  onClick={(e) => {
-    const video = e.currentTarget;
-    video.play();
-    video.parentElement?.classList.add(styles.playing);
-  }}
-/>
-<div className={styles.playButton}></div>
+ <section className={`${styles.gridSection} ${styles.sharedContainer}`}>
 
-        <div className={styles.playButton}></div>
-      </div>
-    )}
+  {/* categories */}
+  <div className={styles.categoryNav}>
+    {categories.map((c) => (
+      <span
+        key={c.id}
+        className={`${styles.categoryItem} ${
+          selectedCategory === c.id ? styles.active : ""
+        }`}
+        onClick={() => setSelectedCategory(c.id)}
+      >
+        <span>{c.name}</span>
+      </span>
+    ))}
   </div>
-))}
 
-            </div>
-          )}
-        </section>
+  {loading ? (
+    <p>Loading...</p>
+  ) : filtered.length === 0 ? (
+    <p>No items found</p>
+  ) : (
+    <>
+      {/* GRID */}
+      <div className={styles.grid}>
+       {previewItems.map((it, index) => (
+          <div
+            key={it.id}
+            className={styles.card}
+            onClick={() => setSelectedMedia(it)}
+          >
+            {it.type === "picture" ? (
+              <img src={it.src} className={styles.media} loading="lazy" />
+            ) : (
+              <div className={styles.videoWrapper}>
+                <video
+                  ref={(el) => {
+                    if (el) videoRefs.current[index] = el;
+                  }}
+                  src={it.src}
+                  preload="auto"
+                  muted
+                  playsInline
+                  className={styles.media}
+                />
+                <div className={styles.playButton}></div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* ✅ VIEW MORE BUTTON — PLACE IT HERE */}
+      <div className={styles.viewMoreWrapper}>
+    <button
+  className={styles.viewMoreBtn}
+  onClick={() => {
+    const category = categories.find(c => c.id === selectedCategory);
+    if (!category) return;
+
+    router.push(
+      `/gallery/all?categoryId=${category.id}&categoryName=${encodeURIComponent(category.name)}`
+    );
+  }}
+>
+  View More
+</button>
+
+
+
+      </div>
+    </>
+  )}
+
+</section>
+
 
         {/* LIGHTBOX */}
         <AnimatePresence>

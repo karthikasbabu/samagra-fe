@@ -16,55 +16,55 @@ export default function ServicesPage() {
     {
       title: "SPACE",
       slug: "space",
-      desc: "Interactive and scalable learning platforms designed to make education engaging and accessible for all.",
+      desc: "Built exclusively for entrepreneurs who are serious about growth, scale, and taking their business to the next level.",
       icon: "/images/Space-logo.png",
     },
     {
       title: "BCH (Buisness Coaching Hub)",
       slug: "samagra-bch",
-      desc: "We partner with educators to design impactful, inclusive, and learner-centric curriculums aligned with your goals.",
+      desc: "BCH is an intensive one-year business coaching experience that builds and strengthens all six core business functions.",
       icon: "/images/BCH-logo.png",
     },
     {
       title: "IPO Readiness",
       slug: "IPO",
-      desc: "We help businesses prepare for a successful public listing through structured financial assessments, compliance support, documentation guidance, and strategic readiness planning to meet regulatory and market expectations.",
+      desc: "Every SME can go for an IPO. The real question is - Is your company ready for the big leap? Think BIG and prepare your company for your IPO dream.",
       icon: "/images/IPO Readiness Logo-01.png",
     },
     {
       title: "Business 360",
       slug: "business-360",
-      desc: "We provide continuous professional development and training programs to help educators thrive in digital learning environments.",
+      desc: "Business 360 is a comprehensive Mini MBA program designed specifically for entrepreneurs, founders, and business leaders who want a complete, 360-degree understanding of how a business truly works.",
       icon: "/images/BUSINESS 360 LOGO-01.png",
     },
     {
-      title: "Business Consultation",
+      title: "Customised Business Consultation",
       slug: "business-consultation",
-      desc: "Focused, action-oriented business advisory to solve your key challenges in strategy, operations, sales, and systems—ensuring clarity, growth, and sustainable business performance.",
+      desc: " Confused about your business direction? Struggling to grow? Get personalised guidance and support to solve challenges and scale faster.",
       icon: "/images/Business To The Next Level Logo-01.png",
     },
     {
       title: "Employee Empowerment Program",
       slug: "EEP",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
+      desc: "Designed to equip your team with skills, confidence, and decision-making authority to drive performance and business growth.",
       icon: "/images/EEP Logo.png",
     },
     {
       title: "People Management Program",
       slug: "PMP",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
+      desc: "Your business grows only as fast as your people. People Management is an essential skill for every entrepreneur. Learn how to effectively manage, engage, and lead your employees.",
       icon: "/images/PMP Logo.png",
     },
     {
       title: "Performance Review Mastery",
       slug: "performance-review-mastery",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
+      desc: "Our two day's program is designed to build a smarter performance review system that boosts employee performance and drives business growth.",
       icon: "/images/Performance Review Mastery Logo-01.png",
     },
     {
       title: "Sales Reengineering",
       slug: "sales-reengineering",
-      desc: "From strategy to execution, we help institutions integrate technology for sustainable educational transformation.",
+      desc: "This program is designed to re-engineer your sales, make your team more productive, and drive higher revenue.",
       icon: "/images/Sales Re-engineering Logo-01.png",
     },
   ];
@@ -72,17 +72,17 @@ export default function ServicesPage() {
   const features = [
   {
     title: "Ethical Business",
-    desc: "We blend pedagogy and technology to deliver next-generation learning experiences.",
+    desc: "We empower entrepreneurs to build businesses that are ethical, sustainable, and future-ready.",
     icon: <Handshake size={60} strokeWidth={1.5} />,
   },
   {
     title: "Implementation Oriented",
-    desc: "Our analytics tools empower educators to make informed, outcome-oriented decisions.",
+    desc: "Our tools and templates are designed to make your learnings easy to implement in your business.",
     icon: <Layers size={60} strokeWidth={1.5} />, 
   },
   {
     title: "Personalized Support",
-    desc: "Our team provides continuous guidance from planning to post-launch optimization.",
+    desc: "Hands-on, customised support to accelerate your business growth through our expert consultation.",
     icon: <Headphones size={60} strokeWidth={1.5} />,
   },
 ];

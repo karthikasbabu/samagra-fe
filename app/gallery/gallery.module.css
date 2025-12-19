@@ -3,46 +3,35 @@
    ------------------------- */
 .heroSection {
   position: relative;
-  height: 580px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 360px;   /* smaller, flexible */
+  padding-top: 120px; /* controls top spacing */
+  padding-bottom: 40px;
   overflow: hidden;
   font-family: "Manrope", sans-serif;
 }
 
-/* Background Image */
-.heroImage {
+.heroGradient {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   z-index: 0;
-}
 
-/* Gradient Overlay */
-.heroSection::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-
-  /* Your gradient overlay — adjust colors as needed */
   background: linear-gradient(
-    135deg,
-    rgba(61, 75, 95, 0.75) 0%,
-    rgba(29, 45, 62, 0.6) 50%,
-    rgba(61, 75, 95, 0.75) 100%
+    to bottom,
+    #e2e2e2 0%,
+    #e2e2e2 18%,
+    #ffffff 45%,
+    #ffffff 100%
   );
 }
+
 
 
 .heroContent {
   position: relative;
   z-index: 2;
   text-align: center;
-  color: white;
+  
+  color: rgb(98, 97, 97);
   padding: 18px 20px;
   font-family: "Manrope", sans-serif;
 
@@ -53,6 +42,7 @@
   font-size: 56px;
   font-weight: 700;
   letter-spacing: -0.6px;
+  color: #002b6b;
 }
 
 .heroSubtitle {
@@ -116,82 +106,110 @@
   z-index: 1;
   box-shadow: 0 8px 24px rgba(2, 8, 23, 0.22);
 }
-
-/* Pill container */
-.categoryPills {
+/* Category nav container */
+.categoryNav {
   display: flex;
-  gap: 10px;
   justify-content: center;
-  margin-top: 25px;
   flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 36px;
+  margin-bottom: 36px;
+  font-family: "Manrope", sans-serif;
+  width: 100%;
 }
 
-/* Base pill style */
-.pill {
+/* ITEM */
+.categoryItem {
   position: relative;
-  padding: 8px 22px;
-  border: 2px solid #3180ff;
-  border-radius: 40px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
+  color: #1f2b7b;
   cursor: pointer;
-  background: #ffff;
-  overflow: hidden;
-  z-index: 1;
-  color: #0f0059;
-  transition: color 0.4s ease;
+  white-space: nowrap;
+  padding: 6px 2px;
 }
 
-/* Background fill animation */
-.pill::before {
+/* TEXT ONLY */
+.categoryItem > span {
+  position: relative;
+  display: inline-block;
+  padding: 2px 0;
+}
+
+/* 🔵 DOT SEPARATOR */
+.categoryItem:not(:last-child)::after {
+  content: "•";
+  margin-left: 14px;
+  color: #2aa7ff;
+  font-weight: 700;
+}
+
+/* 🔥 EXPLOSIVE LINES (TEXT ONLY) */
+.categoryItem > span::before,
+.categoryItem > span::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: #0f0059;
-  border-radius: 40px;
-  transform: translateY(100%); /* start below */
-  transition: transform 0.4s ease;
-  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 2px;
+
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Text animation */
-.pill span {
-  display: inline-block;
-  transition: transform 0.4s ease;
+/* 🔴 TOP LINE — LEFT ➜ RIGHT */
+.categoryItem > span::before {
+  top: -6px;
+  background: linear-gradient(
+    90deg,
+    #1f2b7b 0%,
+    #2aa7ff 50%,
+    #00e5ff 100%
+  );
+  transform-origin: left center;
 }
 
-/* Hover → background rises + text slides up */
-.pill:hover::before {
-  transform: translateY(0);
+
+/* 🔵 BOTTOM LINE — RIGHT ➜ LEFT */
+.categoryItem > span::after {
+  bottom: -6px;
+   background: linear-gradient(
+    90deg,
+    #1f2b7b 0%,
+    #2aa7ff 50%,
+    #00e5ff 100%
+  );
+  transform-origin: right center;
 }
 
-.pill:hover span {
-  transform: translateY(-3px);
-  color: #fff;
+/* HOVER — EXPLODE */
+.categoryItem:hover > span::before,
+.categoryItem:hover > span::after {
+  transform: scaleX(1.08); /* overshoot */
 }
 
-/* ACTIVE pill */
-.activePill {
-  color: #fff;
+/* ACTIVE — SETTLED */
+.active > span::before,
+.active > span::after {
+  transform: scaleX(1);
 }
 
-.activePill::before {
-  transform: translateY(0); /* Already filled */
+.sharedContainer {
+  max-width: 1600px;   /* ← matches your screenshot */
+  margin: 0 auto;
+  padding: 0 10px;     /* same as gridSection side padding */
 }
 
-/* Active pill text stays at default position */
-.activePill span {
-  transform: translateY(0);
-}
+
+
 
 
 
 
 /* GRID SECTION */
 .gridSection {
-  max-width: 100%;      /* ✔ full width */
-  margin: 20px auto;     /* ✔ less outside space */
-  padding: 10px 10px 60px;  /* ✔ reduce left/right padding */
+  margin-top: 20px;
+  margin-bottom: 60px;
 }
 
 
@@ -205,7 +223,6 @@
 /* card */
 .card {
   height: 350px;        /* all equal height */
-  border-radius: 16px;
   overflow: hidden;
 
 }
@@ -395,6 +412,42 @@
 
 .closeBtn:hover {
   background: rgba(0,0,0,0.9);
+}
+
+
+/* View More wrapper */
+.viewMoreWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* View More button */
+.viewMoreBtn {
+  padding: 6px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #012760;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+
+  box-shadow: 0 10px 30px rgba(0, 43, 107, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.viewMoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 43, 107, 0.35);
+   background: #2c8ce7;
+}
+
+/* Active click */
+.viewMoreBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(0, 43, 107, 0.2);
 }
 
 

@@ -46,7 +46,7 @@ export default function BusinessGrowthSection() {
 
         {/* Center Video */}
         <div className={styles.centerCard}>
-          <video src="/videos/home-video.mp4" controls className={styles.centerCardVideo} />
+          <video src="/videos/home-video2.mp4" controls className={styles.centerCardVideo} />
           <p className={styles.centerCardText}>SAMAGRA</p>
         </div>
 
