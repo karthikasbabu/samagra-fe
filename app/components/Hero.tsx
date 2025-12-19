@@ -107,15 +107,17 @@ useEffect(() => {
     }`}
   >
     <video
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      className={styles.heroMedia}
-    >
-      <source src="/videos/home-video1.mp4" type="video/mp4" />
-    </video>
+  autoPlay
+  loop
+  muted
+  playsInline
+  preload="metadata"
+  poster="/images/space-carousel.jpg"
+  className={styles.heroMedia}
+>
+  <source src="/videos/home-video1.mp4" type="video/mp4" />
+</video>
+
   </div>
 
   {/* Slide 2 — IMAGE */}

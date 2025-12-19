@@ -4,7 +4,7 @@ import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight, CalendarDays } from "lucide-react";
+import { X, ArrowRight, CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -213,64 +213,82 @@ export default function WebinarListPage() {
           <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
-        {/* CARDS */}
-        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4 py-10">
-          {webinars.map((w, idx) => (
-            <motion.div
-              key={w.webinar_id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.18 }}
-              whileHover={{ scale: 1.03 }}
-              className={`${styles.presenterCard} p-6 rounded-xl shadow-lg transition-all`}
-            >
-              <h3 className="text-2xl text-white font-semibold mb-3">{w.title}</h3>
-              <p className="text-gray-200 mb-6">{w.description}</p>
+      <section className="container mx-auto px-4 py-10 max-w-5xl">
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-              {/* Upcoming Sessions */}
-              {Array.isArray(w.sessions) && w.sessions.length > 0 && (
-                <div className="mb-5">
-                  <p className="text-gray-300 font-semibold mb-4 flex items-center gap-2 text-center justify-center">
-                    <CalendarDays size={20} /> Upcoming Sessions:
-                  </p>
+    {/* LEFT — IMAGE */}
+    <div className="rounded-2xl overflow-hidden shadow-xl">
+      <img
+        src="/images/webinar-image.jpeg"   // 👈 your image
+        alt="Webinar 2026"
+        className="w-full h-full object-cover"
+      />
+    </div>
 
-                  {w.sessions.slice(0, 4).map((session, index) => {
-                    const formatted = new Date(session.date).toLocaleString("en-IN", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                      hour: "numeric",
-                      minute: "2-digit",
-                      hour12: true,
-                    });
-                    return (
-                      <p key={index} className="text-gray-300 text-sm">
-                        • {formatted}
-                      </p>
-                    );
-                  })}
-                </div>
-              )}
+    {/* RIGHT — CONTENT */}
+    <div className="space-y-6">
+      <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
+        2026 is waiting — Are you ready with a plan?
+      </h2>
 
-              <motion.button
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  setModalStep(1);
-                  setSelectedWebinar(null);
-                  setFormData((p) => ({ ...p, date: "" }));
-                  loadWebinarSessions(w);
-                  setShowModal(true);
-                }}
-                className="mt-4 px-6 py-3 rounded-full bg-white text-[#04016C] font-semibold shadow"
-              >
-                Register Now
-              </motion.button>
-            </motion.div>
-          ))}
-        </div>
+      <p className="text-[#ffff] text-lg">
+        Get clear on your goals, finances & growth path in this power-packed
+        <span className="font-semibold"> LIVE webinar!</span>
+      </p>
 
-        {/* MODAL */}
+    <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
+
+  {/* Title */}
+  <div className="flex items-center gap-2">
+    <Target className="text-[#04016C]" size={20} />
+    <p className="font-semibold text-lg">
+      Goal Setting & Financial Planning 2026
+    </p>
+  </div>
+
+  {/* Date & Time */}
+  <div className="flex items-center gap-4 text-gray-700 text-lg">
+
+    <div className="flex items-center gap-1">
+      <CalendarDays size={18} />
+      <span>29th Dec 2025</span>
+    </div>
+
+    <div className="flex items-center gap-1">
+      <Clock size={18} />
+      <span>7:00 PM</span>
+    </div>
+
+  </div>
+
+  {/* Price */}
+  <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
+    <IndianRupee size={20} />
+    <span>99 Only</span>
+  </div>
+
+</div>
+
+
+     <motion.a
+  href="https://payments.cashfree.com/forms/GoalSettingWeb2026"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Register for Goal Setting Webinar 2026"
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-[#200f77] to-[#2f9dcd] text-white font-semibold shadow-lg text-lg"
+>
+  Register Now
+</motion.a>
+
+
+    </div>
+  </div>
+</section>
+
+
+        {/* MODAL 
         <AnimatePresence>
           {showModal && selectedWebinar && (
             <motion.div
@@ -290,7 +308,7 @@ export default function WebinarListPage() {
                   <X />
                 </button>
 
-                {/* STEP 1 */}
+                {/* STEP 1
                 {modalStep === 1 && (
                   <>
                     <h2 className="text-2xl font-bold text-[#04016C]">{selectedWebinar.title}</h2>
@@ -337,9 +355,9 @@ export default function WebinarListPage() {
                       </form>
                     )}
                   </>
-                )}
+                )} */}
 
-                {/* STEP 2 */}
+                {/* STEP 2
                 {modalStep === 2 && (
                   <>
                     <h2 className="text-2xl font-bold text-[#04016C]">Enter Your Details</h2>
@@ -374,7 +392,7 @@ export default function WebinarListPage() {
               </motion.div>
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence>*/}
       </div>
 
       <WhatsAppButton />

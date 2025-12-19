@@ -119,16 +119,16 @@ const counters: CounterValue[] = [
 
     {/* SPACE LOGO */}
     <Image
-      src="/images/Space-logo.png"
+      src="/images/Space-logo1.png"
       alt="SPACE Logo"
       width={500}
       height={200}
-      className="mx-auto w-[300px] md:w-[380px] lg:w-[440px] object-contain"
+      className="mx-auto w-[400px] md:w-[480px] lg:w-[640px] object-contain"
     />
 
 
     {/* SUB-TAGLINE */}
-   <p className="mt-[-80px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
+   <p className="mt-[-40px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
   <span className="mx-2">Global</span>
   <span className="text-[#00A9FF]">|</span>
 
