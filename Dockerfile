@@ -24,13 +24,6 @@ ENV BASE_URL=${BASE_URL}
 
 ENV RESEND_API_KEY=${RESEND_API_KEY}
 
-ARG ENVIRONMENT
-RUN if [ "$ENVIRONMENT" = "prod" ] && [ -f "./public/prod.robots.txt" ]; then \
-      cp -f ./public/prod.robots.txt ./public/robots.txt && \
-      echo "✔ Applied prod.robots.txt"; \
-    else \
-      echo "prod.robots.txt missing or ENVIRONMENT is not prod"; \
-    fi
 RUN npm run build -- --no-lint
 
 # Stage: production image
