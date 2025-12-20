@@ -255,7 +255,7 @@ const counters: CounterValue[] = [
     {/* PARAGRAPH — aligned perfectly with logo */}
     <div className="mt-6 lg:mt-[-80px] max-w-[80%]">
       <p className="text-[17px] md:text-lg text-[#333] leading-relaxed text-left">
-        SPACE stands as Kerala's finest and most exclusive community of visionary entrepreneurs.
+        SPACE stands as Kerala&apos;s finest and most exclusive community of visionary entrepreneurs.
         Bringing together entrepreneurs leading businesses from ₹10 Cr to ₹2,300 Cr across
         8+ countries, SPACE builds a powerful ecosystem for collaborative learning and growth.
       </p>
