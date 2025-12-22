@@ -382,7 +382,7 @@ purpose and working on it tirelessly brings results.
     {/* ROW 2 — 2 cards */}
     <div className={styles.teamRowBottom}>
       {[
-        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali1.jpg" },
+        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali1.JPG" },
         { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu1.jpg" }
       ].map((member, i) => (
         <motion.div
