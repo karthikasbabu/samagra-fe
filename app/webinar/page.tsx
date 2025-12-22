@@ -3,8 +3,8 @@
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight, CalendarDays } from "lucide-react";
+import { motion } from "framer-motion";
+import { CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -39,8 +39,7 @@ type Webinar = {
 export default function WebinarListPage() {
   const [webinars, setWebinars] = useState<Webinar[]>([]);
   const [selectedWebinar, setSelectedWebinar] = useState<Webinar | null>(null);
-  const [showModal, setShowModal] = useState(false);
-  const [modalStep, setModalStep] = useState(1);
+
   const [cashfree, setCashfree] = useState<CashfreeInstance | null>(null);
   const [loading, setLoading] = useState(true);
   const [sessionsLoading, setSessionsLoading] = useState(false);
@@ -155,10 +154,7 @@ export default function WebinarListPage() {
     setTimeout(() => setSessionsLoading(false), 300);
   };
 
-  // Input
-  const handleChange = (e: any) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+
 
   // Payment
   const handlePayment = async (e: React.FormEvent) => {
@@ -213,168 +209,81 @@ export default function WebinarListPage() {
           <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
-        {/* CARDS */}
-        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4 py-10">
-          {webinars.map((w, idx) => (
-            <motion.div
-              key={w.webinar_id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.18 }}
-              whileHover={{ scale: 1.03 }}
-              className={`${styles.presenterCard} p-6 rounded-xl shadow-lg transition-all`}
-            >
-              <h3 className="text-2xl text-white font-semibold mb-3">{w.title}</h3>
-              <p className="text-gray-200 mb-6">{w.description}</p>
+      <section className="container mx-auto px-4 py-10 max-w-5xl">
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-              {/* Upcoming Sessions */}
-              {Array.isArray(w.sessions) && w.sessions.length > 0 && (
-                <div className="mb-5">
-                  <p className="text-gray-300 font-semibold mb-4 flex items-center gap-2 text-center justify-center">
-                    <CalendarDays size={20} /> Upcoming Sessions:
-                  </p>
+    {/* LEFT — IMAGE */}
+    <div className="rounded-2xl overflow-hidden shadow-xl">
+      <img
+        src="/images/webinar-image.jpeg"   // 👈 your image
+        alt="Webinar 2026"
+        className="w-full h-full object-cover"
+      />
+    </div>
 
-                  {w.sessions.slice(0, 4).map((session, index) => {
-                    const formatted = new Date(session.date).toLocaleString("en-IN", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                      hour: "numeric",
-                      minute: "2-digit",
-                      hour12: true,
-                    });
-                    return (
-                      <p key={index} className="text-gray-300 text-sm">
-                        • {formatted}
-                      </p>
-                    );
-                  })}
-                </div>
-              )}
+    {/* RIGHT — CONTENT */}
+    <div className="space-y-6">
+      <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
+        2026 is waiting — Are you ready with a plan?
+      </h2>
 
-              <motion.button
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  setModalStep(1);
-                  setSelectedWebinar(null);
-                  setFormData((p) => ({ ...p, date: "" }));
-                  loadWebinarSessions(w);
-                  setShowModal(true);
-                }}
-                className="mt-4 px-6 py-3 rounded-full bg-white text-[#04016C] font-semibold shadow"
-              >
-                Register Now
-              </motion.button>
-            </motion.div>
-          ))}
-        </div>
+      <p className="text-[#ffff] text-lg">
+        Get clear on your goals, finances & growth path in this power-packed
+        <span className="font-semibold"> LIVE webinar!</span>
+      </p>
 
-        {/* MODAL */}
-        <AnimatePresence>
-          {showModal && selectedWebinar && (
-            <motion.div
-              className={styles.modalBackdrop}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <motion.div
-                className={styles.modalContent}
-                initial={{ scale: 0.85, opacity: 0, y: 40 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.85, opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <button className={styles.closeBtn} onClick={() => setShowModal(false)}>
-                  <X />
-                </button>
+    <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
 
-                {/* STEP 1 */}
-                {modalStep === 1 && (
-                  <>
-                    <h2 className="text-2xl font-bold text-[#04016C]">{selectedWebinar.title}</h2>
+  {/* Title */}
+  <div className="flex items-center gap-2">
+    <Target className="text-[#04016C]" size={20} />
+    <p className="font-semibold text-lg">
+      Goal Setting & Financial Planning 2026
+    </p>
+  </div>
 
-                    <p className="text-center text-gray-700 mt-2 mb-4 px-4 leading-relaxed">
-                      {selectedWebinar.description}
-                    </p>
+  {/* Date & Time */}
+  <div className="flex items-center gap-4 text-gray-700 text-lg">
 
-                    {sessionsLoading ? (
-                      <p className="py-6">Loading sessions...</p>
-                    ) : (
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          setModalStep(2);
-                        }}
-                        className="flex flex-col items-center w-full"
-                      >
-                        <label className="font-semibold mt-1 mb-2">Select Session</label>
+    <div className="flex items-center gap-1">
+      <CalendarDays size={18} />
+      <span>29th Dec 2025</span>
+    </div>
 
-                        <select
-                          value={formData.date}
-                          name="date"
-                          required
-                          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                          className="border rounded-lg px-4 py-3 w-full shadow-sm"
-                        >
-                          <option value="">Select a session</option>
-                          {selectedWebinar.sessions.map((s, idx) => (
-                            <option key={idx} value={String(s.schedule)}>
-                              {s.date} {s.comment && `— ${s.comment}`}
-                            </option>
-                          ))}
-                        </select>
+    <div className="flex items-center gap-1">
+      <Clock size={18} />
+      <span>7:00 PM</span>
+    </div>
 
-                        <div className="mt-7" />
+  </div>
 
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold flex items-center gap-2"
-                        >
-                          Proceed to Checkout <ArrowRight />
-                        </motion.button>
-                      </form>
-                    )}
-                  </>
-                )}
+  {/* Price */}
+  <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
+    <IndianRupee size={20} />
+    <span>99 Only</span>
+  </div>
 
-                {/* STEP 2 */}
-                {modalStep === 2 && (
-                  <>
-                    <h2 className="text-2xl font-bold text-[#04016C]">Enter Your Details</h2>
+</div>
 
-                    <form className={styles.modalForm} onSubmit={handlePayment}>
-                      <label>Full Name</label>
-                      <input name="name" required value={formData.name} onChange={handleChange} />
 
-                      <label>Email</label>
-                      <input name="email" type="email" required value={formData.email} onChange={handleChange} />
+     <motion.a
+  href="https://payments.cashfree.com/forms/GoalSettingWeb2026"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Register for Goal Setting Webinar 2026"
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-[#200f77] to-[#2f9dcd] text-white font-semibold shadow-lg text-lg"
+>
+  Register Now
+</motion.a>
 
-                      <label>Phone</label>
-                      <input name="phone" required value={formData.phone} onChange={handleChange} />
 
-                      <label>Designation</label>
-                      <input name="designation" value={formData.designation} onChange={handleChange} />
+    </div>
+  </div>
+</section>
 
-                      <label>Company</label>
-                      <input name="company" value={formData.company} onChange={handleChange} />
 
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        className="px-8 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold mt-5"
-                        disabled={paying}
-                        type="submit"
-                      >
-                        {paying ? "Processing..." : `Pay Securely ₹${formData.price}`}
-                      </motion.button>
-                    </form>
-                  </>
-                )}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       <WhatsAppButton />

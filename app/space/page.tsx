@@ -119,16 +119,16 @@ const counters: CounterValue[] = [
 
     {/* SPACE LOGO */}
     <Image
-      src="/images/Space-logo.png"
+      src="/images/Space-logo1.png"
       alt="SPACE Logo"
       width={500}
       height={200}
-      className="mx-auto w-[300px] md:w-[380px] lg:w-[440px] object-contain"
+      className="mx-auto w-[400px] md:w-[480px] lg:w-[640px] object-contain"
     />
 
 
     {/* SUB-TAGLINE */}
-   <p className="mt-[-80px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
+   <p className="mt-[-40px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
   <span className="mx-2">Global</span>
   <span className="text-[#00A9FF]">|</span>
 
@@ -255,7 +255,7 @@ const counters: CounterValue[] = [
     {/* PARAGRAPH — aligned perfectly with logo */}
     <div className="mt-6 lg:mt-[-80px] max-w-[80%]">
       <p className="text-[17px] md:text-lg text-[#333] leading-relaxed text-left">
-        SPACE stands as Kerala's finest and most exclusive community of visionary entrepreneurs.
+        SPACE stands as Kerala&apos;s finest and most exclusive community of visionary entrepreneurs.
         Bringing together entrepreneurs leading businesses from ₹10 Cr to ₹2,300 Cr across
         8+ countries, SPACE builds a powerful ecosystem for collaborative learning and growth.
       </p>

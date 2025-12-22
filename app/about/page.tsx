@@ -358,9 +358,9 @@ purpose and working on it tirelessly brings results.
     {/* ROW 1 — 3 cards */}
     <div className={styles.teamRow}>
       {[
-        { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya.jpg" },
-        { name: "Judy Babychan", role: "Asst.Manager (Finance)", img: "/images/judy.jpg" },
-        { name: "Krishnendu Ramakrishnan", role: "Asst.Manager (Content & Research)", img: "/images/krishnendu.jpg" }
+        { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya1.jpg" },
+        { name: "Judy Babychan", role: "Asst.Manager (Finance)", img: "/images/judy1.jpg" },
+        { name: "Krishnendu Ramakrishnan", role: "Asst.Manager (Content & Research)", img: "/images/krishnendu1.jpg" }
       ].map((member, i) => (
         <motion.div
           key={i}
@@ -382,8 +382,8 @@ purpose and working on it tirelessly brings results.
     {/* ROW 2 — 2 cards */}
     <div className={styles.teamRowBottom}>
       {[
-        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali.jpg" },
-        { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu.jpg" }
+        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali1.JPG" },
+        { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu1.jpg" }
       ].map((member, i) => (
         <motion.div
           key={i}
