@@ -6,9 +6,9 @@ import Footer from "@/app/components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { motion, AnimatePresence } from "framer-motion";
-import { Filter } from "lucide-react";
+
 import styles from "./gallery.module.css";
-import Image from "next/image";
+
 import { useRouter } from "next/navigation";
 
 
@@ -218,81 +218,59 @@ const previewItems = filtered.slice(0, PREVIEW_COUNT);
 
 
         {/* GRID */}
- <section className={`${styles.gridSection} ${styles.sharedContainer}`}>
+<section className={styles.gridSection}>
+  <div className={styles.sharedContainer}>
 
-  {/* categories */}
-  <div className={styles.categoryNav}>
-    {categories.map((c) => (
-      <span
-        key={c.id}
-        className={`${styles.categoryItem} ${
-          selectedCategory === c.id ? styles.active : ""
-        }`}
-        onClick={() => setSelectedCategory(c.id)}
-      >
-        <span>{c.name}</span>
-      </span>
-    ))}
+    {/* categories */}
+    <div className={styles.categoryNav}>
+      {categories.map((c) => (
+        <span
+          key={c.id}
+          className={`${styles.categoryItem} ${
+            selectedCategory === c.id ? styles.active : ""
+          }`}
+          onClick={() => setSelectedCategory(c.id)}
+        >
+          <span>{c.name}</span>
+        </span>
+      ))}
+    </div>
+
+    {/* GRID */}
+    <div className={styles.grid}>
+      {previewItems.map((it, index) => (
+        <div
+          key={it.id}
+          className={styles.card}
+          onClick={() => setSelectedMedia(it)}
+        >
+          {it.type === "picture" ? (
+            <img src={it.src} className={styles.media} loading="lazy" />
+          ) : (
+            <div className={styles.videoWrapper}>
+              <video
+                ref={(el) => {
+                  if (el) videoRefs.current[index] = el;
+                }}
+                src={it.src}
+                muted
+                playsInline
+                className={styles.media}
+              />
+              <div className={styles.playButton}></div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div className={styles.viewMoreWrapper}>
+      <button className={styles.viewMoreBtn}>View More</button>
+    </div>
+
   </div>
-
-  {loading ? (
-    <p>Loading...</p>
-  ) : filtered.length === 0 ? (
-    <p>No items found</p>
-  ) : (
-    <>
-      {/* GRID */}
-      <div className={styles.grid}>
-       {previewItems.map((it, index) => (
-          <div
-            key={it.id}
-            className={styles.card}
-            onClick={() => setSelectedMedia(it)}
-          >
-            {it.type === "picture" ? (
-              <img src={it.src} className={styles.media} loading="lazy" />
-            ) : (
-              <div className={styles.videoWrapper}>
-                <video
-                  ref={(el) => {
-                    if (el) videoRefs.current[index] = el;
-                  }}
-                  src={it.src}
-                  preload="auto"
-                  muted
-                  playsInline
-                  className={styles.media}
-                />
-                <div className={styles.playButton}></div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* ✅ VIEW MORE BUTTON — PLACE IT HERE */}
-      <div className={styles.viewMoreWrapper}>
-    <button
-  className={styles.viewMoreBtn}
-  onClick={() => {
-    const category = categories.find(c => c.id === selectedCategory);
-    if (!category) return;
-
-    router.push(
-      `/gallery/all?categoryId=${category.id}&categoryName=${encodeURIComponent(category.name)}`
-    );
-  }}
->
-  View More
-</button>
-
-
-
-      </div>
-    </>
-  )}
-
 </section>
+
 
 
         {/* LIGHTBOX */}
