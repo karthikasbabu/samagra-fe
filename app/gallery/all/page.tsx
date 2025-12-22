@@ -16,6 +16,25 @@ type MediaItem = {
   year: number | null;
 };
 
+type StrapiGalleryEntry = {
+  id: number;
+  sub_title?: string | null;
+  year?: number | null;
+  media?: {
+    url: string;
+    formats?: {
+      large?: { url: string };
+      medium?: { url: string };
+      small?: { url: string };
+      thumbnail?: { url: string };
+    };
+  };
+  category?: {
+    id: number;
+    name?: string;
+  };
+};
+
 
 export default function GalleryAllPage() {
   const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -48,7 +67,7 @@ export default function GalleryAllPage() {
 
       const out: MediaItem[] = [];
 
-      json.data?.forEach((entry: any) => {
+      json.data?.forEach((entry: StrapiGalleryEntry) => {
         if (!entry.media) return;
         if (entry.category?.id !== categoryId) return;
 

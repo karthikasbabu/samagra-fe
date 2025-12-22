@@ -3,8 +3,8 @@
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight, CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
+import { motion } from "framer-motion";
+import { X, CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
