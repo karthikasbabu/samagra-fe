@@ -434,24 +434,83 @@ const counters: CounterValue[] = [
 
 
 {/* GROUP PHOTO OVERLAP SECTION */}
-<div className="relative w-full overflow-hidden z-[5]">
+{/* =========================
+   SPACE LOGO + GROUP PHOTO
+========================= */}
+<section className="relative w-full bg-white overflow-hidden">
 
-  <div className="sticky top-0 z-[5] pointer-events-none">
+  {/* BACKGROUND SPACE LOGO WITH SHADOW */}
+  <div
+    className="
+      absolute
+      left-[-560px]
+      top-[-420px]
+      w-[1100px] h-[1100px]
+      pointer-events-none
+      select-none
+      z-0
+
+      max-[520px]:w-[720px]
+      max-[520px]:h-[720px]
+      max-[520px]:left-[-340px]
+      max-[520px]:top-[-260px]
+    "
+  >
+    {/* SHADOW */}
     <img
-      src="/images/space-group-photo.png"
-      alt="SPACE Group"
+      src="/images/space-logo-shadow.png"
+      alt=""
       className="
-        w-full 
-        h-auto 
-        object-cover 
-        max-h-[650px]
-        -mt-[260px]
+        absolute
+        inset-0
+        w-[1200px] h-[1100px]
+        object-contain
+        scale-[1.15]
+        translate-x-[14px]
+        translate-y-[15px]
+        opacity-100
+        blur-[3px]
+
+        max-[520px]:w-[800px]
+        max-[520px]:h-[760px]
+        max-[520px]:scale-[1.05]
+        max-[520px]:translate-x-[10px]
+        max-[520px]:translate-y-[10px]
+        max-[520px]:blur-[2px]
+      "
+    />
+
+    {/* MAIN LOGO */}
+    <img
+      src="/images/Space-logo.png"
+      alt="SPACE Background Logo"
+      className="
+        absolute
+        inset-0
+        w-full
+        h-full
+        object-contain
       "
     />
   </div>
 
-  <div className="h-[420px]"></div>
-</div>
+  {/* GROUP PHOTO */}
+  <div className="relative z-10">
+    <img
+      src="/images/space-group-photo.png"
+      alt="SPACE Group"
+      className="
+        w-full
+        max-h-[650px]
+        object-cover
+      "
+    />
+  </div>
+
+</section>
+
+
+
 
 
 
