@@ -4,7 +4,7 @@ import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { X, CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
+import { CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -39,8 +39,7 @@ type Webinar = {
 export default function WebinarListPage() {
   const [webinars, setWebinars] = useState<Webinar[]>([]);
   const [selectedWebinar, setSelectedWebinar] = useState<Webinar | null>(null);
-  const [showModal, setShowModal] = useState(false);
-  const [modalStep, setModalStep] = useState(1);
+
   const [cashfree, setCashfree] = useState<CashfreeInstance | null>(null);
   const [loading, setLoading] = useState(true);
   const [sessionsLoading, setSessionsLoading] = useState(false);
@@ -155,10 +154,7 @@ export default function WebinarListPage() {
     setTimeout(() => setSessionsLoading(false), 300);
   };
 
-  // Input
-  const handleChange = (e: any) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+
 
   // Payment
   const handlePayment = async (e: React.FormEvent) => {
@@ -288,111 +284,6 @@ export default function WebinarListPage() {
 </section>
 
 
-        {/* MODAL 
-        <AnimatePresence>
-          {showModal && selectedWebinar && (
-            <motion.div
-              className={styles.modalBackdrop}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <motion.div
-                className={styles.modalContent}
-                initial={{ scale: 0.85, opacity: 0, y: 40 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.85, opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <button className={styles.closeBtn} onClick={() => setShowModal(false)}>
-                  <X />
-                </button>
-
-                {/* STEP 1
-                {modalStep === 1 && (
-                  <>
-                    <h2 className="text-2xl font-bold text-[#04016C]">{selectedWebinar.title}</h2>
-
-                    <p className="text-center text-gray-700 mt-2 mb-4 px-4 leading-relaxed">
-                      {selectedWebinar.description}
-                    </p>
-
-                    {sessionsLoading ? (
-                      <p className="py-6">Loading sessions...</p>
-                    ) : (
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          setModalStep(2);
-                        }}
-                        className="flex flex-col items-center w-full"
-                      >
-                        <label className="font-semibold mt-1 mb-2">Select Session</label>
-
-                        <select
-                          value={formData.date}
-                          name="date"
-                          required
-                          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                          className="border rounded-lg px-4 py-3 w-full shadow-sm"
-                        >
-                          <option value="">Select a session</option>
-                          {selectedWebinar.sessions.map((s, idx) => (
-                            <option key={idx} value={String(s.schedule)}>
-                              {s.date} {s.comment && `— ${s.comment}`}
-                            </option>
-                          ))}
-                        </select>
-
-                        <div className="mt-7" />
-
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold flex items-center gap-2"
-                        >
-                          Proceed to Checkout <ArrowRight />
-                        </motion.button>
-                      </form>
-                    )}
-                  </>
-                )} */}
-
-                {/* STEP 2
-                {modalStep === 2 && (
-                  <>
-                    <h2 className="text-2xl font-bold text-[#04016C]">Enter Your Details</h2>
-
-                    <form className={styles.modalForm} onSubmit={handlePayment}>
-                      <label>Full Name</label>
-                      <input name="name" required value={formData.name} onChange={handleChange} />
-
-                      <label>Email</label>
-                      <input name="email" type="email" required value={formData.email} onChange={handleChange} />
-
-                      <label>Phone</label>
-                      <input name="phone" required value={formData.phone} onChange={handleChange} />
-
-                      <label>Designation</label>
-                      <input name="designation" value={formData.designation} onChange={handleChange} />
-
-                      <label>Company</label>
-                      <input name="company" value={formData.company} onChange={handleChange} />
-
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        className="px-8 py-3 rounded-full bg-gradient-to-r from-[#0b1241] to-[#4ab1dd] text-[#fff] shadow font-semibold mt-5"
-                        disabled={paying}
-                        type="submit"
-                      >
-                        {paying ? "Processing..." : `Pay Securely ₹${formData.price}`}
-                      </motion.button>
-                    </form>
-                  </>
-                )}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>*/}
       </div>
 
       <WhatsAppButton />
