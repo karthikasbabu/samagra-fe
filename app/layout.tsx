@@ -15,7 +15,7 @@ const manrope = Manrope({
 
 export const metadata = {
   title: {
-    default: "Samagra - Business Training and Coaching Kerala",
+    default: "Samagra - Business Training and Coaching",
     template: "%s | Samagra",
   },
   icons: {

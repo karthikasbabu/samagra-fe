@@ -41,7 +41,7 @@ export default function ServicesPage() {
       title: "Customised Business Consultation",
       slug: "business-consultation",
       desc: " Confused about your business direction? Struggling to grow? Get personalised guidance and support to solve challenges and scale faster.",
-      icon: "/images/Business To The Next Level Logo-01.png",
+      icon: "/images/Customised Business Consultation Logo-01.png",
     },
     {
       title: "Employee Empowerment Program",
