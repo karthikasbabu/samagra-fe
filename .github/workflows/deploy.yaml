@@ -37,10 +37,43 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+  url-validation:
+    name: URL Validator
+    runs-on: ubuntu-latest
+    needs: sonar
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install URL validator dependencies
+        working-directory: urlvalidation
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run URL validator
+        working-directory: urlvalidation
+        run: |
+          python url_validator.py
+
+      - name: Upload URL validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: url-validation-junit
+          path: urlvalidation/results.xml
+
   build-and-push-beta:
     name: Build & Push Docker Image (beta)
     runs-on: ubuntu-latest
-    needs: sonar
+    needs: url-validation
     if: github.ref == 'refs/heads/develop'
     environment: beta
 
