@@ -73,7 +73,7 @@ def looks_like_not_found(html_text: str, title: str) -> bool:
         return True
 
     # Very small content
-    if len(html_text) < 30:
+    if len(html_text) < 20:
         return True
 
     # Strong visible text indicators
