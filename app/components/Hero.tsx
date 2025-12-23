@@ -112,7 +112,7 @@ useEffect(() => {
   muted
   playsInline
   preload="metadata"
-  poster="/images/space-carousel.jpg"
+  poster="/images/poster-image.png"
   className={styles.heroMedia}
 >
   <source src="/videos/home-video1.mp4" type="video/mp4" />
