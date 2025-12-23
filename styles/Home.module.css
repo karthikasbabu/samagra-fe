@@ -1754,6 +1754,7 @@ padding-right: 10px;
 
 .flagshipPrograms {
   position: relative;
+  isolation: isolate;
   padding: 120px 20px 100px;
  background: linear-gradient(
   135deg,
@@ -1763,6 +1764,12 @@ padding-right: 10px;
 
   overflow: hidden;
   text-align: center;
+}
+
+.flagshipPrograms::before,
+.flagshipPrograms::after {
+  pointer-events: none; /* ✅ clicks pass through */
+  z-index: 1;           /* ⬅ NOT 999 */
 }
 
 .flagshipPrograms::before {
