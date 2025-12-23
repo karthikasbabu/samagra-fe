@@ -367,7 +367,7 @@
 
   .activeImage {
     width: 100% !important;         /* Full width card */
-    max-width: 480px !important;    /* Looks good on mobile */
+    max-width: 680px !important;    /* Looks good on mobile */
     height: auto !important;        /* Full height visible */
     display: block;
     margin: 0 auto;
