@@ -15,7 +15,7 @@ export async function POST(req) {
     // 1️⃣ Send to admin
     const { error: adminError } = await resend.emails.send({
       from: "Samagra Contact Form <info@samagralearning.com>",
-      to: ["info@samagralearning.com", "hr@samagralearning.com" ], // admin email
+      to: ["info@samagralearning.com", "hr@samagralearning.com", "sonali@samagralearning.com"], // admin email
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
