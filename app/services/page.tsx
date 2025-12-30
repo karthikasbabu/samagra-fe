@@ -151,9 +151,7 @@ export default function ServicesPage() {
 
                   <p className={styles.cardText}>{service.desc}</p>
 
-                  {["coaching-consulting", "sales-reengineering"].includes(
-  service.slug
-) ? (
+  {service.slug === "coaching-consulting" ? (
   <div className={`${styles.learnMoreBtn} opacity-50 cursor-not-allowed`}>
     <span>Learn More</span>
     <span className={styles.iconCircle}>
@@ -162,7 +160,8 @@ export default function ServicesPage() {
   </div>
 ) : (
   <Link
-    href={service.slug === "space" ? "/space" : `/services/${service.slug}`}
+    href={service.slug === "space" ? "/space"  : service.slug === "sales-reengineering"? 
+      "services/sales-reengineering" : `/services/${service.slug}`}
     className={styles.learnMoreBtn}
   >
     <span>Learn More</span>

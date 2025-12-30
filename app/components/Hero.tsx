@@ -49,7 +49,7 @@ useEffect(() => {
 useEffect(() => {
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
-  }, 5000);
+  }, 3000);
 
   return () => clearInterval(interval);
 }, []);
