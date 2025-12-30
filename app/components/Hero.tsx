@@ -17,8 +17,6 @@ export default function Hero() {
   const pathname = usePathname();
 
 const [isDesktop, setIsDesktop] = useState(false);
-const SLIDE_INTERVAL = [5000,5000,10000]; 
-
 
 
 
@@ -49,14 +47,14 @@ useEffect(() => {
 
 // Desktop-only auto slide rotation
 useEffect(() => {
-  if (!isDesktop) return;
-
-  const timeout = setTimeout(() => {
+  const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
-  }, SLIDE_INTERVAL[currentSlide]);
+  }, 3000);
 
-  return () => clearTimeout(timeout);
-}, [currentSlide, isDesktop]);
+  return () => clearInterval(interval);
+}, []);
+
+
 
 
   const links = [
