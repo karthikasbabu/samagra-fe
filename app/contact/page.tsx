@@ -94,6 +94,7 @@ export default function ContactPage() {
     console.error(error);
     alert("Something went wrong!");
   }
+
 };
 
   return (
@@ -258,6 +259,16 @@ export default function ContactPage() {
       </motion.div>
       <WhatsAppButton />
       <ChatbotPage />
+      { submitted && (
+        <div className={styles.popupOverlay}>
+          <div className={styles.popupBox}>
+            <p> Team Samagra will be in touch with you shortly</p>
+            <button className={styles.popupButton} onClick={()=> setSubmitted(false)}>
+              OK
+            </button>
+          </div>
+        </div>
+      )}
       <Footer />
     </>
   );
