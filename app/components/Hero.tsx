@@ -49,7 +49,7 @@ useEffect(() => {
 useEffect(() => {
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
-  }, 3000);
+  }, 5000);
 
   return () => clearInterval(interval);
 }, []);
@@ -100,25 +100,44 @@ useEffect(() => {
 
       {/* BACKGROUND CAROUSEL */}
 <div className={styles.heroCarousel}>
-  {/* Slide 1 — VIDEO */}
-  <div
-    className={`${styles.heroSlide} ${
-      currentSlide === 0 ? styles.activeSlide : ""
-    }`}
-  >
-    <video
-  autoPlay
-  loop
-  muted
-  playsInline
-  preload="metadata"
-  poster="/images/poster-image.png"
-  className={styles.heroMedia}
+{/* Slide 1 — VIDEO */}
+<div
+  className={`${styles.heroSlide} ${
+    currentSlide === 0 ? styles.activeSlide : ""
+  }`}
 >
-  <source src="/videos/home-video1.mp4" type="video/mp4" />
-</video>
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="auto"
+    poster="/images/poster-image.webp"
+    className={styles.heroMedia}
+  >
+    {/* DESKTOP */}
+    <source
+      src="/videos/home-video1.mp4"
+      type="video/mp4"
+      media="(min-width: 1024px)"
+    />
 
-  </div>
+    {/* MOBILE */}
+    <source
+      src="/videos/hero-video-mobile.mp4"
+      type="video/mp4"
+      media="(max-width: 1023px)"
+    />
+
+    {/* SAFETY FALLBACK */}
+    <source
+      src="/videos/hero-video-mobile.mp4"
+      type="video/mp4"
+    />
+  </video>
+</div>
+
+
 
   {/* Slide 2 — IMAGE */}
 
