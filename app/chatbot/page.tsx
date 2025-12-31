@@ -477,7 +477,15 @@ const handleSendButton = async (btn: string) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="w-[350px] h-[500px] bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl flex flex-col border border-gray-200 overflow-hidden"
+            className="
+  w-[90vw] max-w-[360px]
+  h-[70vh] max-h-[560px]
+  bg-white/95 backdrop-blur-md
+  shadow-2xl rounded-2xl
+  flex flex-col border border-gray-200
+  overflow-hidden
+"
+
           >
             {/* Header */}
             <motion.div

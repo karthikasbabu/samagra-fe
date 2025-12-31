@@ -291,6 +291,7 @@
   object-fit: cover;
 }
 
+
 /* DOT INDICATORS */
 .heroDots {
   position: absolute;
@@ -385,7 +386,7 @@
 @media (max-width: 800px) {
   /* target ONLY images, not video */
   .heroSlide img.heroMedia {
-    object-fit: contain;
+    object-fit: cover;
     background-color: #fafafa; /* optional, for letterbox */
   }
 
@@ -2519,7 +2520,7 @@ background: linear-gradient(
   padding: 10px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   cursor: pointer;
-  z-index: 9999 !important; /* ← FIX */
+  z-index: 1 !important; /* ← FIX */
   
 }
 
