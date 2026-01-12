@@ -8,6 +8,7 @@ import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { useEffect, useState } from "react";
 import ChatbotPage from "../chatbot/page";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 export interface Blog {
   id: number;
@@ -249,7 +250,7 @@ export default function BlogPage() {
           )}
         </section>
       </div>
-
+          <FloatingAssessmentCTA  />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

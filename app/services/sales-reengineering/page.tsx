@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import { motion } from "framer-motion";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
+import FloatingAssessmentCTA from "@/app/components/FloatingAssessmentCTA";
 
 export default function SalesReengineeringPage() {
   return (
@@ -152,7 +153,7 @@ export default function SalesReengineeringPage() {
 
         </section>
       </main>
-
+            <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

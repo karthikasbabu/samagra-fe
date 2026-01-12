@@ -25,7 +25,7 @@
 }
 
 .assessmentIcon::after {
-  content: "Business Assessment";
+  content: "Take Your Assessment";
   position: absolute;
   right: 64px;
   white-space: nowrap;
