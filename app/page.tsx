@@ -14,6 +14,7 @@ import Footer from "./components/Footer"
 import WhatsAppButton from "./components/WhatsAppButton"
 import ScrollToTopButton from "./components/ScrollToTopButton"
 import ChatbotPage from "./chatbot/page"
+import FloatingAssessmentCTA from "./components/FloatingAssessmentCTA"
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       <YoutubeVideos />
       <FaqAndCommunity />
       <SpaceCommunitySection />
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ScrollToTopButton />
     <ChatbotPage/>

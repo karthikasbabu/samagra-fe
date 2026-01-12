@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import styles from "./gallery.module.css";
 
 import { useRouter } from "next/navigation";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 
 
@@ -64,6 +65,19 @@ const router = useRouter();
 }, [API_URL]);
 
 
+const handleViewMore = () => {
+  if (!selectedCategory) return;
+
+  const category = categories.find(c => c.id === selectedCategory);
+  if (!category) return;
+
+  const query = new URLSearchParams({
+    categoryId: String(category.id),
+    categoryName: category.name,
+  }).toString();
+
+  router.push(`/gallery/all?${query}`);
+};
 
   // ✔ FETCH STRAPI v5 GALLERY
   useEffect(() => {
@@ -264,9 +278,15 @@ const previewItems = filtered.slice(0, PREVIEW_COUNT);
       ))}
     </div>
 
-    <div className={styles.viewMoreWrapper}>
-      <button className={styles.viewMoreBtn}>View More</button>
-    </div>
+   <div className={styles.viewMoreWrapper}>
+  <button
+    className={styles.viewMoreBtn}
+    onClick={handleViewMore}
+  >
+    View More
+  </button>
+</div>
+
 
   </div>
 </section>
@@ -323,7 +343,7 @@ const previewItems = filtered.slice(0, PREVIEW_COUNT);
           )}
         </AnimatePresence>
       </main>
-
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

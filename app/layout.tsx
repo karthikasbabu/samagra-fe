@@ -3,7 +3,7 @@ import "../app/globals.css";
 import Script from "next/script";
 import ChatbotPage from "./chatbot/page";
 import {  Manrope } from "next/font/google";
-import FloatingAssessmentCTA from "./components/FloatingAssessmentCTA";
+
 
 
 
@@ -61,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
       <body className="bg-white text-gray-900">
         {children}
-<FloatingAssessmentCTA />
         {/* Global Chatbot */}
         <ChatbotPage />
       </body>

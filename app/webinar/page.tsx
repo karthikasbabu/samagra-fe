@@ -8,6 +8,7 @@ import { CalendarDays, IndianRupee, Clock, Target } from "lucide-react";
 import styles from "./webinar.module.css";
 import ChatbotPage from "../chatbot/page";
 import WhatsAppButton from "../components/WhatsAppButton";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 declare global {
   interface Window {
@@ -285,7 +286,7 @@ export default function WebinarListPage() {
 
 
       </div>
-
+<FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

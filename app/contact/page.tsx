@@ -7,6 +7,7 @@ import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 interface FormData {
   firstName: string;
@@ -257,6 +258,7 @@ export default function ContactPage() {
           title="Samagra Location"
         ></iframe>
       </motion.div>
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       { submitted && (
