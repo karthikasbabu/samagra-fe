@@ -7,8 +7,7 @@ import { usePathname } from "next/navigation";
 import styles from "../../styles/Home.module.css";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import BlurText from "@/components/ui/shadcn-io/blur-text";
-
-const assessmentUrl = process.env.NEXT_PUBLIC_ASSESSMENT_URL!;
+import { getAssessmentUrl } from "@/app/config";
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,6 +18,7 @@ export default function Hero() {
 
 
 const [isDesktop, setIsDesktop] = useState(false);
+const [assessmentUrl, setAssessmentUrl] = useState("");
 
 
 
@@ -39,6 +39,9 @@ const [isDesktop, setIsDesktop] = useState(false);
 
     return () => clearTimeout(timer);
   }
+}, []);
+useEffect(() => {
+  setAssessmentUrl(getAssessmentUrl());
 }, []);
 
 useEffect(() => {
@@ -135,15 +138,18 @@ useEffect(() => {
       </p>
 
       {/* CTA */}
-      <a
-        href={assessmentUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center w-full rounded-lg bg-[#04016C] text-white py-3 font-medium hover:bg-[#03014f] transition"
-      >
-        Start Free Assessment
-        <ArrowUpRight className="ml-2" size={18} />
-      </a>
+      {assessmentUrl && (
+  <a
+    href={assessmentUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center justify-center w-full rounded-lg bg-[#04016C] text-white py-3 font-medium hover:bg-[#03014f] transition"
+  >
+    Start Free Assessment
+    <ArrowUpRight className="ml-2" size={18} />
+  </a>
+)}
+
     </div>
   </div>
 )}
