@@ -268,7 +268,7 @@ export default function WebinarListPage() {
 
 
      <motion.a
-  href="https://payments.cashfree.com/forms/GoalSettingWeb2026"
+  href="https://payments.cashfree.com/forms/FundamentalsWebsite"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Register for Goal Setting Webinar 2026"
@@ -278,13 +278,9 @@ export default function WebinarListPage() {
 >
   Register Now
 </motion.a>
-
-
     </div>
   </div>
 </section>
-
-
       </div>
 <FloatingAssessmentCTA />
       <WhatsAppButton />
