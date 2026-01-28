@@ -54,7 +54,6 @@ const FlagshipPrograms = () => {
           transition={{ delay: 0.3 }}
           whileHover={{ scale: 1.03 }}
         >
-          {/*<h3 className={styles.programTitle}>SPACE Community</h3>*/}
           <Image
             src="/images/Space-logo.png"
             className={styles.programImage}

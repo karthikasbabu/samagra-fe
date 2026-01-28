@@ -31,6 +31,20 @@
     opacity: 0.6;
   }
 }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
 
 
 /* Logo */
@@ -291,6 +305,7 @@
   object-fit: cover;
 }
 
+
 /* DOT INDICATORS */
 .heroDots {
   position: absolute;
@@ -385,7 +400,7 @@
 @media (max-width: 800px) {
   /* target ONLY images, not video */
   .heroSlide img.heroMedia {
-    object-fit: contain;
+    object-fit: cover;
     background-color: #fafafa; /* optional, for letterbox */
   }
 
@@ -2519,7 +2534,7 @@ background: linear-gradient(
   padding: 10px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   cursor: pointer;
-  z-index: 9999 !important; /* ← FIX */
+  z-index: 1 !important; /* ← FIX */
   
 }
 

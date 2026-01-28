@@ -10,6 +10,7 @@ import { useState, useEffect } from "react";
 import { GiFist } from "react-icons/gi";
 import { FiThumbsUp, FiHeart, FiShield } from "react-icons/fi";
 import { BiBookOpen } from "react-icons/bi";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 
 export default function AboutPage() {
@@ -405,7 +406,7 @@ purpose and working on it tirelessly brings results.
   </div>
 </section>
 
-
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

@@ -9,6 +9,7 @@ import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { Handshake, Layers, Headphones } from "lucide-react";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 
 export default function ServicesPage() {
@@ -209,6 +210,7 @@ export default function ServicesPage() {
 
 
       </main>
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

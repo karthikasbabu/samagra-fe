@@ -7,6 +7,8 @@ import { ArrowRight } from "lucide-react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import Link from "next/link";
+import WhatsAppButton from "../components/WhatsAppButton";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 
 
@@ -737,7 +739,8 @@ max-[813px]:before:hidden
 
 
       </div>
-
+      <FloatingAssessmentCTA />
+<WhatsAppButton />
       <Footer />
     </>
   );

@@ -7,16 +7,18 @@ import { usePathname } from "next/navigation";
 import styles from "../../styles/Home.module.css";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import BlurText from "@/components/ui/shadcn-io/blur-text";
-
-
+import { getAssessmentUrl } from "@/app/config";
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const pathname = usePathname();
+  const [showAssessmentPopup, setShowAssessmentPopup] = useState(false);
+
 
 const [isDesktop, setIsDesktop] = useState(false);
+const [assessmentUrl, setAssessmentUrl] = useState("");
 
 
 
@@ -38,6 +40,21 @@ const [isDesktop, setIsDesktop] = useState(false);
     return () => clearTimeout(timer);
   }
 }, []);
+useEffect(() => {
+  setAssessmentUrl(getAssessmentUrl());
+}, []);
+
+useEffect(() => {
+  if (!loading) {
+    const hasSeenPopup = sessionStorage.getItem("assessmentPopupSeen");
+
+    if (!hasSeenPopup) {
+      setShowAssessmentPopup(true);
+      sessionStorage.setItem("assessmentPopupSeen", "true");
+    }
+  }
+}, [loading]);
+
 
 useEffect(() => {
   if (window.innerWidth >= 1024) {
@@ -49,7 +66,7 @@ useEffect(() => {
 useEffect(() => {
   const interval = setInterval(() => {
     setCurrentSlide((prev) => (prev + 1) % 3);
-  }, 3000);
+  }, 5000);
 
   return () => clearInterval(interval);
 }, []);
@@ -97,28 +114,87 @@ useEffect(() => {
 
       <header className="relative h-screen w-full overflow-hidden">
 
+{showAssessmentPopup && (
+  <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/60 px-4">
+    <div className="bg-white max-w-md w-full rounded-2xl p-6 relative shadow-xl animate-fadeIn">
+
+      {/* Close button */}
+      <button
+        onClick={() => setShowAssessmentPopup(false)}
+        className="absolute top-3 right-3 text-gray-500 hover:text-black"
+        aria-label="Close popup"
+      >
+        ✕
+      </button>
+
+      {/* Content */}
+      <h2 className="text-xl font-semibold text-[#04016C] mb-3">
+        Assess Your Business Health Now!
+      </h2>
+
+      <p className="text-gray-600 mb-6">
+        Take our <strong>SME Business Diagnosis Assessment</strong> and get
+        a detailed report with insights, strengths, and improvement areas.
+      </p>
+
+      {/* CTA */}
+      {assessmentUrl && (
+  <a
+    href={assessmentUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center justify-center w-full rounded-lg bg-[#04016C] text-white py-3 font-medium hover:bg-[#03014f] transition"
+  >
+    Start Free Assessment
+    <ArrowUpRight className="ml-2" size={18} />
+  </a>
+)}
+
+    </div>
+  </div>
+)}
+
 
       {/* BACKGROUND CAROUSEL */}
 <div className={styles.heroCarousel}>
-  {/* Slide 1 — VIDEO */}
-  <div
-    className={`${styles.heroSlide} ${
-      currentSlide === 0 ? styles.activeSlide : ""
-    }`}
-  >
-    <video
-  autoPlay
-  loop
-  muted
-  playsInline
-  preload="metadata"
-  poster="/images/poster-image.png"
-  className={styles.heroMedia}
+{/* Slide 1 — VIDEO */}
+<div
+  className={`${styles.heroSlide} ${
+    currentSlide === 0 ? styles.activeSlide : ""
+  }`}
 >
-  <source src="/videos/home-video1.mp4" type="video/mp4" />
-</video>
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="auto"
+    poster="/images/poster-image.webp"
+    className={styles.heroMedia}
+  >
+    {/* DESKTOP */}
+    <source
+      src="/videos/home-video1.mp4"
+      type="video/mp4"
+      media="(min-width: 1024px)"
+    />
 
-  </div>
+    {/* MOBILE */}
+    <source
+      src="/videos/hero-video-mobile.mp4"
+      type="video/mp4"
+      media="(max-width: 1023px)"
+    />
+
+    {/* SAFETY FALLBACK */}
+    <source
+      src="/videos/hero-video-mobile.mp4"
+      type="video/mp4"
+    />
+  </video>
+</div>
+
+
 
   {/* Slide 2 — IMAGE */}
 

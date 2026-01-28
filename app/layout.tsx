@@ -6,6 +6,7 @@ import {  Manrope } from "next/font/google";
 
 
 
+
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -60,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
       <body className="bg-white text-gray-900">
         {children}
-
         {/* Global Chatbot */}
         <ChatbotPage />
       </body>
