@@ -3,20 +3,76 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// 🔐 Verify reCAPTCHA token
+async function verifyRecaptcha(token) {
+  const res = await fetch(
+    "https://www.google.com/recaptcha/api/siteverify",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${token}`,
+    }
+  );
+
+  return res.json();
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
     console.log("CONTACT FORM PAYLOAD:", body);
-    const { firstName, lastName, email, phone, message } = body;
 
-    if (!firstName || !lastName || !email || !message) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    const {
+      firstName,
+      lastName,
+      email,
+      phone,
+      message,
+      recaptchaToken,
+    } = body;
+
+    // ❌ Missing reCAPTCHA token
+    if (!recaptchaToken) {
+      return NextResponse.json(
+        { error: "Missing reCAPTCHA token" },
+        { status: 400 }
+      );
     }
 
-    // 1️⃣ Send to admin
+    // 🔐 Verify reCAPTCHA with Google
+    const recaptchaResult = await verifyRecaptcha(recaptchaToken);
+
+    console.log("RECAPTCHA RESULT:", recaptchaResult);
+
+    if (
+      !recaptchaResult.success ||
+      recaptchaResult.score < 0.5 || // adjust to 0.6–0.7 if needed
+      recaptchaResult.action !== "contact_form"
+    ) {
+      return NextResponse.json(
+        { error: "Spam detected" },
+        { status: 403 }
+      );
+    }
+
+    // ❌ Validate required fields
+    if (!firstName || !lastName || !email || !message) {
+      return NextResponse.json(
+        { error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
+
+    // 1️⃣ Send email to admin
     const { error: adminError } = await resend.emails.send({
       from: "Samagra Contact Form <info@samagralearning.com>",
-      to: ["info@samagralearning.com", "hr@samagralearning.com", "sonali@samagralearning.com"], // admin email
+      to: [
+        "info@samagralearning.com",
+        "hr@samagralearning.com",
+        "sonali@samagralearning.com",
+      ],
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
@@ -30,16 +86,19 @@ export async function POST(req) {
 
     if (adminError) {
       console.error("Admin email error:", adminError);
-      return NextResponse.json({ error: adminError }, { status: 500 });
+      return NextResponse.json(
+        { error: "Admin email failed" },
+        { status: 500 }
+      );
     }
 
-    // 2️⃣ Send confirmation to user
+    // 2️⃣ Send confirmation email to user
     const { error: userError } = await resend.emails.send({
       from: "Samagra Learning <info@samagralearning.com>",
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `
-        <h2>Hi ${firstName} !,</h2>
+        <h2>Hi ${firstName}!</h2>
         <p>Thank you for reaching out to <strong>Samagra Progressive Learning Solutions Pvt. Ltd.</strong>.</p>
         <p>We’ve received your message and our team will get back to you shortly.</p>
         <p style="margin-top:16px;">Here’s a copy of your message:</p>
@@ -51,20 +110,24 @@ export async function POST(req) {
     });
 
     if (userError) {
-      console.error("User confirmation email error:", userError);
-      return NextResponse.json({ error: userError }, { status: 500 });
+      console.error("User email error:", userError);
+      return NextResponse.json(
+        { error: "User email failed" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Contact API error:", err);
-   return NextResponse.json(
-    {
-      error: "Email failed",
-      debug: err?.message || "Unknown error",   // This goes to browser
-      stack: err?.stack || ""
-    },
-    { status: 500 }
-  );
+
+    return NextResponse.json(
+      {
+        error: "Email failed",
+        debug: err?.message || "Unknown error",
+        stack: err?.stack || "",
+      },
+      { status: 500 }
+    );
   }
 }
