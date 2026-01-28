@@ -44,18 +44,35 @@ export async function POST(req) {
     // 🔐 Verify reCAPTCHA with Google
     const recaptchaResult = await verifyRecaptcha(recaptchaToken);
 
-    console.log("RECAPTCHA RESULT:", recaptchaResult);
+    console.log(
+  "RECAPTCHA FULL RESULT:",
+  JSON.stringify(recaptchaResult, null, 2)
+);
 
-    if (
-      !recaptchaResult.success ||
-      recaptchaResult.score < 0.5 || // adjust to 0.6–0.7 if needed
-      recaptchaResult.action !== "contact_form"
-    ) {
-      return NextResponse.json(
-        { error: "Spam detected" },
-        { status: 403 }
-      );
-    }
+    if (!recaptchaResult.success) {
+  return NextResponse.json(
+    { error: "Spam detected" },
+    { status: 403 }
+  );
+}
+
+if (recaptchaResult.score < 0.5) {
+  return NextResponse.json(
+    { error: "Low trust score" },
+    { status: 403 }
+  );
+}
+
+if (
+  recaptchaResult.action &&
+  recaptchaResult.action !== "contact_form"
+) {
+  return NextResponse.json(
+    { error: "Invalid reCAPTCHA action" },
+    { status: 403 }
+  );
+}
+
 
     // ❌ Validate required fields
     if (!firstName || !lastName || !email || !message) {
