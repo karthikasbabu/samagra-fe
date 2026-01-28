@@ -78,6 +78,7 @@ const videos = [
   { id: 3, url: "/videos/Sales Feedback Reels 2.mp4" },
   { id: 4, url: "/videos/BTTNL feedback video.1.mp4" },
   { id: 5, url: "/videos/E-Self Mastery- feedback video.mp4" },
+  { id: 6, url: "/videos/testimonials-video.mp4" },
  
 ];
 
