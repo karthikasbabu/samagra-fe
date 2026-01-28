@@ -9,6 +9,7 @@ import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { Handshake, Layers, Headphones } from "lucide-react";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 
 export default function ServicesPage() {
@@ -66,6 +67,12 @@ export default function ServicesPage() {
       slug: "sales-reengineering",
       desc: "This program is designed to re-engineer your sales, make your team more productive, and drive higher revenue.",
       icon: "/images/Sales Re-engineering Logo-01.png",
+    },
+    {
+      title: "Customised Dashboard",
+      slug: "customised-dashboard",
+      desc: "Design and development of customised dashboards that provide real-time insights, KPIs, and actionable analytics tailored to your business needs.",
+      icon: "", 
     },
   ];
 
@@ -203,6 +210,7 @@ export default function ServicesPage() {
 
 
       </main>
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

@@ -5,6 +5,7 @@ import Footer from "@/app/components/Footer";
 import { motion } from "framer-motion";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
+import FloatingAssessmentCTA from "@/app/components/FloatingAssessmentCTA";
 
 export default function BusinessConsultationPage() {
   return (
@@ -153,7 +154,7 @@ Systems make employees grow. Employees make businesses grow.
           </motion.p>
         </section>
       </main>
-
+<FloatingAssessmentCTA  />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

@@ -6,6 +6,7 @@ import {  Manrope } from "next/font/google";
 
 
 
+
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -56,11 +57,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://sdk.cashfree.com/js/ui/2.0.0/cashfree.sandbox.js"
           strategy="beforeInteractive"
         />
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`}
+          strategy="afterInteractive"
+        />
       </head>
 
       <body className="bg-white text-gray-900">
         {children}
-
         {/* Global Chatbot */}
         <ChatbotPage />
       </body>

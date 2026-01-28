@@ -7,6 +7,7 @@ import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
+import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
 interface FormData {
   firstName: string;
@@ -40,6 +41,21 @@ export default function ContactPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const getRecaptchaToken = async () => {
+  return new Promise<string>((resolve, reject) => {
+    if (!window.grecaptcha) return reject("reCAPTCHA not loaded");
+
+    window.grecaptcha.ready(() => {
+      window.grecaptcha
+        .execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, {
+          action: "contact_form",
+        })
+        .then(resolve)
+        .catch(reject);
+    });
+  });
+};
+
   const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
     if (!formData.firstName.trim()) newErrors.firstName = "First name is required";
@@ -60,8 +76,8 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
-  const validationErrors = validate();
 
+  const validationErrors = validate();
   if (Object.keys(validationErrors).length > 0) {
     setErrors(validationErrors);
     return;
@@ -71,31 +87,36 @@ export default function ContactPage() {
   setSubmitted(false);
 
   try {
+    const token = await getRecaptchaToken();
+
     const res = await fetch("/api/send-email", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
+      body: JSON.stringify({
+        ...formData,
+        recaptchaToken: token,
+      }),
     });
 
     if (res.ok) {
       setSubmitted(true);
-      setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
     } else {
       const err = await res.json();
-
-  // SHOW SERVER LOGS IN BROWSER CONSOLE
-  console.error("SERVER ERROR:", err.debug);
-  console.error("SERVER STACK:", err.stack);
-
-
       alert(err.error || "Failed to send email");
     }
   } catch (error) {
     console.error(error);
-    alert("Something went wrong!");
+    alert("Spam protection failed. Please try again.");
   }
-
 };
+
 
   return (
     <>
@@ -257,6 +278,7 @@ export default function ContactPage() {
           title="Samagra Location"
         ></iframe>
       </motion.div>
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       { submitted && (
