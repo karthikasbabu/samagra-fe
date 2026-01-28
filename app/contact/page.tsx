@@ -41,20 +41,39 @@ export default function ContactPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const getRecaptchaToken = async () => {
-  return new Promise<string>((resolve, reject) => {
-    if (!window.grecaptcha) return reject("reCAPTCHA not loaded");
+const getRecaptchaToken = async (): Promise<string> => {
+  if (typeof window === "undefined") {
+    throw new Error("Not in browser");
+  }
 
-    window.grecaptcha.ready(() => {
-      window.grecaptcha
-        .execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, {
-          action: "contact_form",
-        })
-        .then(resolve)
-        .catch(reject);
-    });
+  // Wait until grecaptcha exists
+  await new Promise<void>((resolve, reject) => {
+    const start = Date.now();
+    const interval = setInterval(() => {
+      if (window.grecaptcha) {
+        clearInterval(interval);
+        resolve();
+      }
+      if (Date.now() - start > 5000) {
+        clearInterval(interval);
+        reject(new Error("reCAPTCHA failed to load"));
+      }
+    }, 50);
   });
+
+  // Ensure client is ready
+  await new Promise<void>((resolve) =>
+    window.grecaptcha.ready(resolve)
+  );
+
+  // 🔥 Generate token JUST-IN-TIME
+  return window.grecaptcha.execute(
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!,
+    { action: "contact_form" }
+  );
 };
+
+
 
   const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
