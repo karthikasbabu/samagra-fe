@@ -210,6 +210,81 @@ export default function WebinarListPage() {
           <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
+        <section className="container mx-auto px-4 py-10 max-w-5xl">
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+    {/* LEFT — IMAGE */}
+    <div className="rounded-2xl overflow-hidden shadow-xl">
+      <img
+        src="/images/webinar-image2.jpeg"
+        alt="Webinar Learning Outcomes"
+        className="w-full h-full object-cover"
+      />
+    </div>
+
+    {/* RIGHT — CONTENT */}
+    <div className="space-y-6">
+      <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
+        Hidden Reasons Behind Low Sales in Business
+      </h2>
+
+      <p className="text-[#ffff] text-lg">
+       Uncover the real reasons your sales are low and learn proven ways to fix them in this live business webinar.
+      </p>
+
+      <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
+
+  {/* Title */}
+  <div className="flex items-center gap-2">
+    <Target className="text-[#04016C]" size={20} />
+    <p className="font-semibold text-lg">
+      Webinar Details
+    </p>
+  </div>
+
+  {/* Date & Time */}
+  <div className="flex items-center gap-4 text-gray-700 text-lg">
+
+    <div className="flex items-center gap-1">
+      <CalendarDays size={18} />
+      <span>5th Feb 2026</span>
+    </div>
+
+    <div className="flex items-center gap-1">
+      <Clock size={18} />
+      <span>7:00 PM - 9:00 PM</span>
+    </div>
+
+  </div>
+
+  {/* Price */}
+  <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
+    <IndianRupee size={20} />
+    <span>99 Only</span>
+  </div>
+
+</div>
+
+
+      {/* REGISTER BUTTON */}
+      <motion.a
+        href="https://payments.cashfree.com/forms/BCHWebinarWebsite"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Register for Goal Setting Webinar 2026"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="inline-flex items-center justify-center px-8 py-4 rounded-full
+                   bg-gradient-to-r from-[#200f77] to-[#2f9dcd]
+                   text-white font-semibold shadow-lg text-lg"
+      >
+        Register Now
+      </motion.a>
+    </div>
+
+  </div>
+</section>
+
       <section className="container mx-auto px-4 py-10 max-w-5xl">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
@@ -225,7 +300,7 @@ export default function WebinarListPage() {
     {/* RIGHT — CONTENT */}
     <div className="space-y-6">
       <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
-        2026 is waiting — Are you ready with a plan?
+        Fundamentals of BUSINESS — LIVE WEBINAR in TAMIL
       </h2>
 
       <p className="text-[#ffff] text-lg">
@@ -239,7 +314,7 @@ export default function WebinarListPage() {
   <div className="flex items-center gap-2">
     <Target className="text-[#04016C]" size={20} />
     <p className="font-semibold text-lg">
-      Goal Setting & Financial Planning 2026
+      Webinar Details
     </p>
   </div>
 
@@ -248,12 +323,12 @@ export default function WebinarListPage() {
 
     <div className="flex items-center gap-1">
       <CalendarDays size={18} />
-      <span>29th Dec 2025</span>
+      <span>19th Feb 2026</span>
     </div>
 
     <div className="flex items-center gap-1">
       <Clock size={18} />
-      <span>7:00 PM</span>
+      <span>7:00 PM - 9:30 PM</span>
     </div>
 
   </div>
@@ -281,6 +356,9 @@ export default function WebinarListPage() {
     </div>
   </div>
 </section>
+
+
+
       </div>
 <FloatingAssessmentCTA />
       <WhatsAppButton />
