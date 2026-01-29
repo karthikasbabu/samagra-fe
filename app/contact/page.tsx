@@ -2,7 +2,7 @@
 
 import Navbar from "../../app/components/Navbar";
 import Footer from "../../app/components/Footer";
-import { useState, ChangeEvent, FormEvent } from "react";
+import { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { motion } from "framer-motion"; // 👈 Import framer-motion
 import styles from "./contact.module.css";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -40,6 +40,26 @@ export default function ContactPage() {
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  useEffect(() => {
+  const scriptId = "recaptcha-script";
+
+  // Avoid loading twice
+  if (document.getElementById(scriptId)) return;
+
+  const script = document.createElement("script");
+  script.id = scriptId;
+  script.src = `https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`;
+  script.async = true;
+  script.defer = true;
+
+  document.head.appendChild(script);
+
+  return () => {
+    // Optional: remove script on unmount
+    document.getElementById(scriptId)?.remove();
+  };
+}, []);
 
 const getRecaptchaToken = async (): Promise<string> => {
   if (typeof window === "undefined") {
