@@ -68,12 +68,12 @@ export default function ServicesPage() {
       desc: "This program is designed to re-engineer your sales, make your team more productive, and drive higher revenue.",
       icon: "/images/Sales Re-engineering Logo-01.png",
     },
-    {
+    /*{
       title: "Customised Dashboard",
       slug: "customised-dashboard",
       desc: "Design and development of customised dashboards that provide real-time insights, KPIs, and actionable analytics tailored to your business needs.",
       icon: "", 
-    },
+    },*/
   ];
 
   const features = [
