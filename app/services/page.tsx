@@ -10,6 +10,7 @@ import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { Handshake, Layers, Headphones } from "lucide-react";
 import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
+import { link } from "fs";
 
 
 export default function ServicesPage() {
@@ -78,7 +79,15 @@ export default function ServicesPage() {
     {
       title: "Psychometric Assessment",
       slug: "psychometric",
-      desc: "This program is designed to ",
+      desc: "We assess candidates on personality traits, cognitive abilities, behavioral patterns, emotional intelligence, and role fit, giving clear insights beyond surface-level evaluations.",
+      icon: "/images/PT card Logo.png",
+    },
+
+    {
+      title: "Business Assessment",
+      type: "external",
+      link: "https://beta-samagra.nerdience.com/sme-tool/", //external link
+      desc: "Evaluate your SME across 6 critical business functions and receive actionable insights to drive growth",
       icon: "/images/",
     }
   ];
@@ -175,7 +184,9 @@ export default function ServicesPage() {
 ) : (
   <Link
     href={service.slug === "space" ? "/space"  : service.slug === "sales-reengineering"? 
-      "services/sales-reengineering" : `/services/${service.slug}`}
+      "services/sales-reengineering" :  service.type === "external"? service.link :`/services/${service.slug}`}
+      target={service.type === "external" ? "_blank" : ""}
+      rel={service.type === "external" ? "noopener noreferrer" : undefined}
     className={styles.learnMoreBtn}
   >
     <span>Learn More</span>
@@ -183,7 +194,8 @@ export default function ServicesPage() {
       <ArrowUpRight size={16} />
     </span>
   </Link>
-)}
+)
+}
 
 
 

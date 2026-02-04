@@ -114,46 +114,6 @@ useEffect(() => {
 
       <header className="relative h-screen w-full overflow-hidden">
 
-{showAssessmentPopup && (
-  <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/60 px-4">
-    <div className="bg-white max-w-md w-full rounded-2xl p-6 relative shadow-xl animate-fadeIn">
-
-      {/* Close button */}
-      <button
-        onClick={() => setShowAssessmentPopup(false)}
-        className="absolute top-3 right-3 text-gray-500 hover:text-black"
-        aria-label="Close popup"
-      >
-        ✕
-      </button>
-
-      {/* Content */}
-      <h2 className="text-xl font-semibold text-[#04016C] mb-3">
-        Assess Your Business Health Now!
-      </h2>
-
-      <p className="text-gray-600 mb-6">
-        Take our <strong>SME Business Diagnosis Assessment</strong> and get
-        a detailed report with insights, strengths, and improvement areas.
-      </p>
-
-      {/* CTA */}
-      {assessmentUrl && (
-  <a
-    href={assessmentUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center justify-center w-full rounded-lg bg-[#04016C] text-white py-3 font-medium hover:bg-[#03014f] transition"
-  >
-    Start Free Assessment
-    <ArrowUpRight className="ml-2" size={18} />
-  </a>
-)}
-
-    </div>
-  </div>
-)}
-
 
       {/* BACKGROUND CAROUSEL */}
 <div className={styles.heroCarousel}>
