@@ -45,6 +45,17 @@ export default function PsychometricTest() {
     if (!jobInput) newErrors.push("Job function is required");
     if (!jdFile) newErrors.push("Job description file is required");
 
+    const phoneInput = document.getElementById(
+  "contactNumber"
+) as HTMLInputElement;
+
+if (!phoneInput.value) {
+  newErrors.push("Contact number is required");
+} else if (!/^[6-9]\d{9}$/.test(phoneInput.value)) {
+  newErrors.push("Enter a valid 10-digit contact number");
+}
+
+
     const emailInput = document.getElementById(
       "candidateEmail"
     ) as HTMLInputElement;
@@ -153,7 +164,7 @@ export default function PsychometricTest() {
               </div>
 
               <div className="flex flex-col gap-4">
-                <input className="input-field" placeholder="Contact Number" />
+                <input className="input-field" placeholder="Contact Number" id="contactNumber"/>
                 <input className="input-field" placeholder="Email ID" />
 
                 {/* Upload Job Description */}

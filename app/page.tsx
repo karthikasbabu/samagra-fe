@@ -29,7 +29,7 @@ export default function Home() {
       <YoutubeVideos />
       <FaqAndCommunity />
       <SpaceCommunitySection />
-      <FloatingAssessmentCTA />
+      <FloatingAssessmentCTA/>
       <WhatsAppButton />
       <ScrollToTopButton />
     <ChatbotPage/>
