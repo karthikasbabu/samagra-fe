@@ -68,10 +68,67 @@ if (!phoneInput.value) {
 
     setErrors(newErrors);
 
-    if (newErrors.length === 0) {
-      setShowPopup(true);
-    }
+   if (newErrors.length === 0) {
+  submitPsychometricForm();
+}
   };
+
+
+const submitPsychometricForm = async () => {
+  const emailInput = document.getElementById(
+    "candidateEmail"
+  ) as HTMLInputElement | null;
+
+  if (!emailInput || !jdFile) {
+    alert("Missing required fields");
+    return;
+  }
+
+  const getValue = (name: string) =>
+    document.querySelector<HTMLInputElement>(`input[name="${name}"]`)
+      ?.value || "";
+
+  const formData = new FormData();
+
+  formData.append("candidate_mode", "single");
+  formData.append("job_function", jobInput);
+
+  formData.append("client_name", getValue("client_name"));
+  formData.append("company_name", getValue("company_name"));
+  formData.append("designation", getValue("designation"));
+  formData.append("location", getValue("location"));
+  formData.append("contact_number", getValue("contact_number"));
+  formData.append("email", getValue("email"));
+  formData.append(
+    "number_of_employees",
+    getValue("number_of_employees")
+  );
+
+  // MUST be JSON array
+  formData.append(
+    "candidate_emails",
+    JSON.stringify(
+      emailInput.value.split(",").map((e) => e.trim())
+    )
+  );
+
+  formData.append("jd_file", jdFile);
+
+  const res = await fetch("/api/send-email", {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    console.error(err);
+    alert("Submission failed");
+    return;
+  }
+
+  setShowPopup(true);
+};
+
 
   const resetForm = () => {
     setSelectedJob("");
@@ -156,16 +213,16 @@ if (!phoneInput.value) {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-4">
-                <input className="input-field" placeholder="Client name" />
-                <input className="input-field" placeholder="Company Name" />
-                <input className="input-field" placeholder="Designation" />
-                <input className="input-field" placeholder="Location" />
-                <input className="input-field" placeholder="Number of Employees" />
+                <input className="input-field" name="client_name" placeholder="Client name" />
+                <input className="input-field" name="company_name" placeholder="Company Name" />
+                <input className="input-field" name="designation" placeholder="Designation" />
+                <input className="input-field" name="location" placeholder="Location" />
+                <input className="input-field" name="number_of_employees" placeholder="Number of Employees" />
               </div>
 
               <div className="flex flex-col gap-4">
-                <input className="input-field" placeholder="Contact Number" id="contactNumber"/>
-                <input className="input-field" placeholder="Email ID" />
+                <input className="input-field" name="contact_number" placeholder="Contact Number" />
+                <input className="input-field" name="email" placeholder="Email ID" />
 
                 {/* Upload Job Description */}
                 <div>

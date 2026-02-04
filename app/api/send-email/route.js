@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+//const testResend = new Resend(process.env.TEST_RESEND_API_KEY);
 // 🔐 Verify reCAPTCHA token
 async function verifyRecaptcha(token) {
   const res = await fetch(
@@ -19,8 +20,213 @@ async function verifyRecaptcha(token) {
   return res.json();
 }
 
+async function uploadJDToStrapi(file) {
+  const fd = new FormData();
+  fd.append("files", file);
+
+  const res = await fetch(
+    `${process.env.STRAPI_URL}/api/upload`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: fd,
+    }
+  );
+
+  if (!res.ok) {
+    const err = await res.json();
+    console.error("Strapi upload failed:", err);
+    throw new Error("JD upload failed");
+  }
+
+  const uploaded = await res.json();
+  return uploaded[0].id; // media ID
+}
+
+async function createPsychometricRequest(payload) {
+  const res = await fetch(
+    `${process.env.STRAPI_URL}/api/psychometric-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: payload,
+      }),
+    }
+  );
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw err;
+  }
+
+  return res.json();
+}
+
+
+async function handlePsychometricEmail(req) {
+  const formData = await req.formData();
+
+  // -----------------------------
+  // 1️⃣ Extract fields
+  // -----------------------------
+  const jobFunction = formData.get("job_function");
+  const candidateEmailsRaw = formData.get("candidate_emails");
+const candidateEmails = candidateEmailsRaw
+  ? JSON.parse(candidateEmailsRaw)
+  : [];
+  const clientName = formData.get("client_name");
+  const companyName = formData.get("company_name");
+  const designation = formData.get("designation");
+  const location = formData.get("location");
+  const contactNumber = formData.get("contact_number");
+  const email = formData.get("email");
+  const numberOfEmployees = Number(formData.get("number_of_employees"));
+
+  // -----------------------------
+  // 2️⃣ JD file (required)
+  // -----------------------------
+  const jdFile = formData.get("jd_file");
+  if (!jdFile) {
+    return NextResponse.json({ error: "JD file missing" }, { status: 400 });
+  }
+
+  // -----------------------------
+  // 3️⃣ Upload JD to Strapi (Media)
+  // -----------------------------
+  const uploadForm = new FormData();
+  uploadForm.append("files", jdFile);
+
+  const uploadRes = await fetch(
+    `${process.env.STRAPI_URL}/api/upload`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: uploadForm,
+    }
+  );
+
+  if (!uploadRes.ok) {
+    const err = await uploadRes.text();
+    throw new Error("JD upload failed: " + err);
+  }
+
+  const uploadedFiles = await uploadRes.json();
+  const jdMediaId = uploadedFiles[0].id;
+
+  // -----------------------------
+  // 4️⃣ Create PsychometricRequest in Strapi
+  // -----------------------------
+  const createRes = await fetch(
+    `${process.env.STRAPI_URL}/api/psychometric-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          candidate_mode: "single",
+          job_function: jobFunction,
+          client_name: clientName,
+          company_name: companyName,
+          designation,
+          location,
+          contact_number: contactNumber,
+          number_of_employees: numberOfEmployees,
+          email,
+          candidate_emails: candidateEmails,
+          request_status: "submitted",
+          jd_file: jdMediaId,
+        },
+      }),
+    }
+  );
+
+  if (!createRes.ok) {
+    const err = await createRes.json();
+    console.error("Strapi create error:", err);
+    throw new Error("Failed to create psychometric request");
+  }
+
+  // -----------------------------
+  // 5️⃣ Send email to HR (existing logic)
+  // -----------------------------
+  const buffer = Buffer.from(await jdFile.arrayBuffer());
+const fromEmail = process.env.RESEND_FROM_EMAIL;
+const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+
+  
+if (!fromEmail || !adminEmails) {
+  throw new Error("Missing email environment variables");
+}
+
+await resend.emails.send({
+  from: fromEmail,
+  to: adminEmails.split(","),
+  subject: "New Psychometric Assessment Request",
+    html: `
+      <h2>New Psychometric Assessment Request</h2>
+
+      <h3>Job Details</h3>
+      <p><strong>Job Function:</strong> ${jobFunction}</p>
+
+      <h3>Client Details</h3>
+      <p><strong>Client Name:</strong> ${clientName}</p>
+      <p><strong>Company Name:</strong> ${companyName}</p>
+      <p><strong>Designation:</strong> ${designation}</p>
+      <p><strong>Location:</strong> ${location}</p>
+      <p><strong>Contact Number:</strong> ${contactNumber}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Number of Employees:</strong> ${numberOfEmployees}</p>
+
+      <h3>Candidate Details</h3>
+      <p>${candidateEmails}</p>
+
+      <p style="margin-top:16px;">
+        📎 Job Description attached
+      </p>
+
+      <p style="color:#b91c1c; font-weight:600;">
+        ⏰ Please acknowledge this request within <strong>24 hours</strong>.
+      </p>
+    `,
+    attachments: [
+      {
+        filename: jdFile.name,
+        content: buffer,
+      },
+    ],
+  });
+
+  return NextResponse.json({ success: true });
+}
+
+
+
 export async function POST(req) {
   try {
+        // 🔍 DEBUG ENV VARIABLES (TEMPORARY)
+    console.log("STRAPI_URL:", process.env.STRAPI_URL);
+    console.log(
+      "STRAPI_API_TOKEN exists:",
+      !!process.env.STRAPI_API_TOKEN
+    );
+
+    const contentType = req.headers.get("content-type") || "";
+
+    // 🔹 Psychometric form (multipart/form-data)
+    if (contentType.includes("multipart/form-data")) {
+      return handlePsychometricEmail(req);
+    } 
     const body = await req.json();
     console.log("CONTACT FORM PAYLOAD:", body);
 
@@ -84,7 +290,7 @@ if (
 
     // 1️⃣ Send email to admin
     const { error: adminError } = await resend.emails.send({
-      from: "Samagra Contact Form <info@samagralearning.com>",
+      from: fromEmail,
       to: [
         "info@samagralearning.com",
         "hr@samagralearning.com",
@@ -111,7 +317,7 @@ if (
 
     // 2️⃣ Send confirmation email to user
     const { error: userError } = await resend.emails.send({
-      from: "Samagra Learning <info@samagralearning.com>",
+      from: fromEmail,
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `
