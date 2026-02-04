@@ -79,7 +79,7 @@ export default function ServicesPage() {
       title: "Psychometric Assessment",
       slug: "psychometric",
       desc: "This program is designed to ",
-      icon: "/images/",
+      icon: "/images/PT card Logo.png",
     }
   ];
 
