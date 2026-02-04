@@ -74,6 +74,13 @@ export default function ServicesPage() {
       desc: "Design and development of customised dashboards that provide real-time insights, KPIs, and actionable analytics tailored to your business needs.",
       icon: "", 
     },*/
+
+    {
+      title: "Psychometric Assessment",
+      slug: "psychometric",
+      desc: "This program is designed to ",
+      icon: "/images/",
+    }
   ];
 
   const features = [
