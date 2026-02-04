@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
+
 const JOB_FUNCTIONS = [
   "Sales",
   "Operations",
@@ -20,6 +21,8 @@ export default function PsychometricTest() {
   const [fileError, setFileError] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const [showPopup, setShowPopup] = useState(false);
+  const [candidateEmail, setCandidateEmail] = useState("");
+
 
   const handleJobSelect = (job: string) => {
     setSelectedJob(job);
@@ -39,27 +42,29 @@ export default function PsychometricTest() {
     setJdFile(file);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const newErrors: string[] = [];
 
     if (!jobInput) newErrors.push("Job function is required");
     if (!jdFile) newErrors.push("Job description file is required");
 
-    const emailInput = document.getElementById(
-      "candidateEmail"
-    ) as HTMLInputElement;
-
-    if (!emailInput.value) {
-      newErrors.push("Candidate email is required");
-    } else if (!/\S+@\S+\.\S+/.test(emailInput.value)) {
-      newErrors.push("Enter a valid email address");
-    }
+    if (!candidateEmail) {
+  newErrors.push("Candidate email is required");
+} else if (!/\S+@\S+\.\S+/.test(candidateEmail)) {
+  newErrors.push("Enter a valid email address");
+}
 
     setErrors(newErrors);
 
-   if (newErrors.length === 0) {
-  submitPsychometricForm();
+  if (newErrors.length === 0) {
+  try {
+    await submitPsychometricForm();
+  } catch (err) {
+    console.error("Submit failed:", err);
+    alert("Something went wrong. Please try again.");
+  }
 }
+
   };
 
 
@@ -95,11 +100,12 @@ const submitPsychometricForm = async () => {
 
   // MUST be JSON array
   formData.append(
-    "candidate_emails",
-    JSON.stringify(
-      emailInput.value.split(",").map((e) => e.trim())
-    )
-  );
+  "candidate_emails",
+  JSON.stringify(
+    candidateEmail.split(",").map((e) => e.trim())
+  )
+);
+
 
   formData.append("jd_file", jdFile);
 
@@ -275,10 +281,12 @@ const submitPsychometricForm = async () => {
             </p>
 
             <input
-              id="candidateEmail"
-              className="input-field w-full"
-              placeholder="Enter Candidate email"
-            />
+  id="candidateEmail"
+  className="input-field w-full"
+  placeholder="Enter Candidate email"
+  value={candidateEmail}
+  onChange={(e) => setCandidateEmail(e.target.value)}
+/>
           </div>
 
           {/* Errors */}
