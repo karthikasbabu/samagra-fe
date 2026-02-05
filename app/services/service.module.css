@@ -76,7 +76,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  background: #001F4D;
+  background: linear-gradient(to bottom, #003580 0%, #001440 100%);
   border-radius: 28px;
   padding: 18px;
   text-align: center;
@@ -174,6 +174,17 @@
   }
 }
 
+@media (min-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  
+  .serviceCardLink {
+    max-width: 230px;
+  }
+}
+
 @media (min-width: 1024px) {
   .servicesGrid {
     grid-template-columns: repeat(4, 1fr);
@@ -189,7 +200,7 @@
 
 @media (min-width: 1280px) {
   .servicesGrid {
-    max-width: 1150px;
+    max-width: 1200px;
     gap: 1.5rem;
   }
   
@@ -242,7 +253,7 @@
 
 .cardTitle {
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   margin: 0;
   line-height: 1.3;
