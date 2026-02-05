@@ -36,31 +36,67 @@ export default function ServicesPage() {
       icon: "/images/BUSINESS 360 LOGO-01.png",
     },
     {
-      title: "Customised Business Consultation",
-      slug: "business-consultation",
-      icon: "/images/Customised Business Consultation Logo-01.png",
+      title: "Sales Reengineering",
+      slug: "sales-reengineering",
+      icon: "/images/Sales Re-engineering Logo-01.png",
     },
+    
     {
       title: "Performance Review Mastery",
       slug: "performance-review-mastery",
       icon: "/images/Performance Review Mastery Logo-01.png",
     },
+    
     {
-      title: "Sales Reengineering",
-      slug: "sales-reengineering",
-      icon: "/images/Sales Re-engineering Logo-01.png",
+      title: " Business Consultation",
+      slug: "business-consultation",
+      icon: "/images/Customised Business Consultation Logo-01.png",
     },
     {
-      title: "Psychometric Assessment",
+      title: " HR Consultations",
+      slug: "business-consultation",
+      icon: "/images/Customised Business Consultation Logo-01.png",
+    },{
+      title: " Financial Consultations",
+      slug: "business-consultation",
+      icon: "/images/Customised Business Consultation Logo-01.png",
+    },{
+      title: " Accounting Consultations",
+      slug: "business-consultation",
+      icon: "/images/Customised Business Consultation Logo-01.png",
+    },{
+      title: " Branding Consultations",
+      slug: "business-consultation",
+      icon: "/images/Customised Business Consultation Logo-01.png",
+    },
+    {
+      title: "Psychometric Test",
       slug: "psychometric",
       icon: "/images/PT card Logo.png",
     },
     {
-      title: "Business Assessment",
+      title: "Business Performance Dashboards",
+      slug: "psychometric",
+      icon: "/images/PT card Logo.png",
+    },
+    {
+      title: " Smart Tech Support",
+      slug: "psychometric",
+      icon: "/images/PT card Logo.png",
+    },
+
+    {
+      title: " SME Business Health Checkup",
       type: "external",
       link: "https://beta-samagra.nerdience.com/sme-tool/",
       icon: "/images/",
+    },
+    {
+      title: "Property Consultations",
+      slug: "psychometric",
+      icon: "/images/PT card Logo.png",
     }
+
   ];
 
   const features = [
