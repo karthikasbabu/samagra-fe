@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 
-
 const JOB_FUNCTIONS = [
   "Sales",
   "Operations",
@@ -14,6 +13,10 @@ const JOB_FUNCTIONS = [
   "Others (Specify)",
 ];
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const alphaRegex = /^[A-Za-z\s\-'.]+$/; // Allow hyphens, apostrophes, periods
+const numberRegex = /^[0-9]+$/;
+
 export default function PsychometricTest() {
   const [selectedJob, setSelectedJob] = useState("");
   const [jobInput, setJobInput] = useState("");
@@ -22,7 +25,18 @@ export default function PsychometricTest() {
   const [errors, setErrors] = useState<string[]>([]);
   const [showPopup, setShowPopup] = useState(false);
   const [candidateEmail, setCandidateEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // BUG FIX: Controlled components for all client details
+  const [clientDetails, setClientDetails] = useState({
+    client_name: "",
+    company_name: "",
+    designation: "",
+    location: "",
+    contact_number: "",
+    email: "",
+    number_of_employees: "",
+  });
 
   const handleJobSelect = (job: string) => {
     setSelectedJob(job);
@@ -42,98 +56,156 @@ export default function PsychometricTest() {
     setJdFile(file);
   };
 
+  // BUG FIX: Handle client details changes
+  const handleClientDetailsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setClientDetails((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const handleSubmit = async () => {
     const newErrors: string[] = [];
 
-    if (!jobInput) newErrors.push("Job function is required");
-    if (!jdFile) newErrors.push("Job description file is required");
+    // BUG FIX: Individual field validation with specific error messages
+    if (!jobInput) {
+      newErrors.push("Job function is required");
+    }
+
+    if (!clientDetails.client_name) {
+      newErrors.push("Client name is required");
+    } else if (!alphaRegex.test(clientDetails.client_name)) {
+      newErrors.push("Client name must contain only alphabets");
+    }
+
+    if (!clientDetails.company_name) {
+      newErrors.push("Company name is required");
+    }
+
+    if (!clientDetails.designation) {
+      newErrors.push("Designation is required");
+    } else if (!alphaRegex.test(clientDetails.designation)) {
+      newErrors.push("Designation must contain only alphabets");
+    }
+
+    if (!clientDetails.location) {
+      newErrors.push("Location is required");
+    } else if (!alphaRegex.test(clientDetails.location)) {
+      newErrors.push("Location must contain only alphabets");
+    }
+
+    if (!clientDetails.contact_number) {
+      newErrors.push("Contact number is required");
+    } else if (
+      !numberRegex.test(clientDetails.contact_number) ||
+      clientDetails.contact_number.length !== 10
+    ) {
+      newErrors.push("Contact number must be exactly 10 digits");
+    }
+
+    if (!clientDetails.email) {
+      newErrors.push("Client email is required");
+    } else if (!emailRegex.test(clientDetails.email)) {
+      newErrors.push("Enter a valid client email address");
+    }
+
+    if (!clientDetails.number_of_employees) {
+      newErrors.push("Number of employees is required");
+    } else if (!numberRegex.test(clientDetails.number_of_employees)) {
+      newErrors.push("Number of employees must be numeric");
+    }
 
     if (!candidateEmail) {
-  newErrors.push("Candidate email is required");
-} else if (!/\S+@\S+\.\S+/.test(candidateEmail)) {
-  newErrors.push("Enter a valid email address");
-}
+      newErrors.push("Candidate email is required");
+    } else {
+      const candidateEmails = candidateEmail.split(",").map((e) => e.trim());
+      const invalidEmails = candidateEmails.filter((e) => !emailRegex.test(e));
+      if (invalidEmails.length > 0) {
+        newErrors.push("Enter valid candidate email address(es)");
+      }
+    }
+
+    if (!jdFile) {
+      newErrors.push("Job description file is required");
+    }
 
     setErrors(newErrors);
 
-  if (newErrors.length === 0) {
-  try {
-    await submitPsychometricForm();
-  } catch (err) {
-    console.error("Submit failed:", err);
-    alert("Something went wrong. Please try again.");
-  }
-}
+    // BUG FIX: Only proceed if no errors
+    if (newErrors.length > 0) return;
 
+    await submitPsychometricForm();
   };
 
+  const submitPsychometricForm = async () => {
+    setIsSubmitting(true);
 
-const submitPsychometricForm = async () => {
-  const emailInput = document.getElementById(
-    "candidateEmail"
-  ) as HTMLInputElement | null;
+    try {
+      const formData = new FormData();
 
-  if (!emailInput || !jdFile) {
-    alert("Missing required fields");
-    return;
-  }
+      formData.append("candidate_mode", "single");
+      formData.append("job_function", jobInput);
+      
+      // BUG FIX: Use state values instead of DOM queries
+      formData.append("client_name", clientDetails.client_name);
+      formData.append("company_name", clientDetails.company_name);
+      formData.append("designation", clientDetails.designation);
+      formData.append("location", clientDetails.location);
+      formData.append("contact_number", clientDetails.contact_number);
+      formData.append("email", clientDetails.email);
+      formData.append("number_of_employees", clientDetails.number_of_employees);
+      
+      // BUG FIX: Properly format candidate emails
+      formData.append(
+        "candidate_emails",
+        JSON.stringify(candidateEmail.split(",").map((e) => e.trim()))
+      );
+      formData.append("jd_file", jdFile as File);
 
-  const getValue = (name: string) =>
-    document.querySelector<HTMLInputElement>(`input[name="${name}"]`)
-      ?.value || "";
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        body: formData,
+      });
 
-  const formData = new FormData();
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error("Submission error:", errorText);
+        alert("Submission failed. Please try again later.");
+        return;
+      }
 
-  formData.append("candidate_mode", "single");
-  formData.append("job_function", jobInput);
-
-  formData.append("client_name", getValue("client_name"));
-  formData.append("company_name", getValue("company_name"));
-  formData.append("designation", getValue("designation"));
-  formData.append("location", getValue("location"));
-  formData.append("contact_number", getValue("contact_number"));
-  formData.append("email", getValue("email"));
-  formData.append(
-    "number_of_employees",
-    getValue("number_of_employees")
-  );
-
-  // MUST be JSON array
-  formData.append(
-  "candidate_emails",
-  JSON.stringify(
-    candidateEmail.split(",").map((e) => e.trim())
-  )
-);
-
-
-  formData.append("jd_file", jdFile);
-
-  const res = await fetch("/api/send-email", {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    console.error(err);
-    alert("Submission failed");
-    return;
-  }
-
-  setShowPopup(true);
-};
-
+      // BUG FIX: Only show popup on successful submission
+      const responseData = await res.json();
+      console.log("Submission successful:", responseData);
+      setShowPopup(true);
+    } catch (error) {
+      console.error("Network error:", error);
+      alert("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const resetForm = () => {
+    // BUG FIX: Reset all state variables
     setSelectedJob("");
     setJobInput("");
+    setCandidateEmail("");
     setJdFile(null);
-    setFileError("");
     setErrors([]);
-
-    const inputs = document.querySelectorAll("input");
-    inputs.forEach((input) => (input.value = ""));
+    setFileError("");
+    
+    // BUG FIX: Reset client details state
+    setClientDetails({
+      client_name: "",
+      company_name: "",
+      designation: "",
+      location: "",
+      contact_number: "",
+      email: "",
+      number_of_employees: "",
+    });
   };
 
   return (
@@ -208,64 +280,105 @@ const submitPsychometricForm = async () => {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-4">
-                <input className="input-field" name="client_name" placeholder="Client name" />
-                <input className="input-field" name="company_name" placeholder="Company Name" />
-                <input className="input-field" name="designation" placeholder="Designation" />
-                <input className="input-field" name="location" placeholder="Location" />
-                <input className="input-field" name="number_of_employees" placeholder="Number of Employees" />
+                <input
+                  className="input-field"
+                  name="client_name"
+                  placeholder="Client name"
+                  value={clientDetails.client_name}
+                  onChange={handleClientDetailsChange}
+                />
+                <input
+                  className="input-field"
+                  name="company_name"
+                  placeholder="Company Name"
+                  value={clientDetails.company_name}
+                  onChange={handleClientDetailsChange}
+                />
+                <input
+                  className="input-field"
+                  name="designation"
+                  placeholder="Designation"
+                  value={clientDetails.designation}
+                  onChange={handleClientDetailsChange}
+                />
+                <input
+                  className="input-field"
+                  name="location"
+                  placeholder="Location"
+                  value={clientDetails.location}
+                  onChange={handleClientDetailsChange}
+                />
+                <input
+                  className="input-field"
+                  name="number_of_employees"
+                  placeholder="Number of Employees"
+                  value={clientDetails.number_of_employees}
+                  onChange={handleClientDetailsChange}
+                />
               </div>
 
               <div className="flex flex-col gap-4">
-                <input className="input-field" name="contact_number" placeholder="Contact Number" />
-                <input className="input-field" name="email" placeholder="Email ID" />
+                <input
+                  className="input-field"
+                  name="contact_number"
+                  placeholder="Contact Number"
+                  value={clientDetails.contact_number}
+                  onChange={handleClientDetailsChange}
+                />
+                <input
+                  className="input-field"
+                  name="email"
+                  placeholder="Email ID"
+                  value={clientDetails.email}
+                  onChange={handleClientDetailsChange}
+                />
 
                 {/* Upload Job Description */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-[#111827]">
-                        Upload Job Description (JD) <span className="text-red-500">*</span>
-                        </label>
-                        <label
-                        htmlFor="jdUpload"
-                        className="flex items-center flex-col sm:flex-row  break-words gap-10  cursor-pointer rounded-lg border border-blue-800 px-6  py-6 min-h-[140px]"
-                        >
-                {/* Icon */}
+                  <label className="mb-2 block text-sm font-medium text-[#111827]">
+                    Upload Job Description (JD){" "}
+                    <span className="text-red-500">*</span>
+                  </label>
+                  <label
+                    htmlFor="jdUpload"
+                    className="flex items-center flex-col sm:flex-row  break-words gap-10  cursor-pointer rounded-lg border border-blue-800 px-6  py-6 min-h-[140px]"
+                  >
+                    {/* Icon */}
                     <img
-                        src="/images/cloud-upload.svg"
-                        alt="Upload"
-                        className="h-10 w-10"
-                        />
-                {/* Text */}
-                <div className="text-left">
-                    <p className="text-sm text-gray-600">
+                      src="/images/cloud-upload.svg"
+                      alt="Upload"
+                      className="h-10 w-10"
+                    />
+                    {/* Text */}
+                    <div className="text-left">
+                      <p className="text-sm text-gray-600">
                         Supported formats: PDF / DOC
-                    </p>
-                    <p className="text-sm text-gray-600">
-                        Max 5MB
-                    </p>
-                {jdFile && (
-                 <p className="mt-1 text-sm text-green-600">
-                 Selected: {jdFile.name}
-                 </p>
-                )}
-                </div>
-                
-                <input
-                id="jdUpload"
-                type="file"
-                className="hidden"
-                accept=".pdf,.doc,.docx"
-                onChange={handleFileChange}
-                />
-                </label>
-                <p className="mt-1 text-xs italic text-gray-400">
+                      </p>
+                      <p className="text-sm text-gray-600">Max 5MB</p>
+                      {jdFile && (
+                        <p className="mt-1 text-sm text-green-600">
+                          Selected: {jdFile.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <input
+                      id="jdUpload"
+                      type="file"
+                      className="hidden"
+                      accept=".pdf,.doc,.docx"
+                      onChange={handleFileChange}
+                    />
+                  </label>
+                  <p className="mt-1 text-xs italic text-gray-400">
                     *Mandatory for test customization
-                    </p>
-                    {fileError && (
-                         <p className="mt-1 text-xs text-red-500">{fileError}</p>
-                         )}
-                   </div>
-                 </div>
+                  </p>
+                  {fileError && (
+                    <p className="mt-1 text-xs text-red-500">{fileError}</p>
+                  )}
                 </div>
+              </div>
+            </div>
           </div>
 
           {/* Candidate Email */}
@@ -274,19 +387,20 @@ const submitPsychometricForm = async () => {
               Candidate Email Submission <span className="text-red-500">*</span>
             </label>
             <p className="mt-1 text-xs text-gray-500">
-              Enter the Email ID to which the psychometric test link will be sent
+              Enter the Email ID to which the psychometric test link will be
+              sent
             </p>
             <p className="mb-3 text-xs italic text-gray-400">
               *For multiple candidates, separate email IDs with commas
             </p>
 
             <input
-  id="candidateEmail"
-  className="input-field w-full"
-  placeholder="Enter Candidate email"
-  value={candidateEmail}
-  onChange={(e) => setCandidateEmail(e.target.value)}
-/>
+              id="candidateEmail"
+              className="input-field w-full"
+              placeholder="Enter Candidate email"
+              value={candidateEmail}
+              onChange={(e) => setCandidateEmail(e.target.value)}
+            />
           </div>
 
           {/* Errors */}
@@ -301,9 +415,10 @@ const submitPsychometricForm = async () => {
           {/* Submit */}
           <button
             onClick={handleSubmit}
-            className="rounded-full bg-[#0A1B6F] px-10 py-3 text-sm font-semibold text-white hover:bg-[#122b9c]"
+            disabled={isSubmitting}
+            className="rounded-full bg-[#0A1B6F] px-10 py-3 text-sm font-semibold text-white hover:bg-[#122b9c] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            SUBMIT
+            {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
           </button>
         </div>
       </div>
