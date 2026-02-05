@@ -226,7 +226,7 @@ const submitPsychometricForm = async () => {
                         </label>
                         <label
                         htmlFor="jdUpload"
-                        className="flex items-center gap-10 cursor-pointer rounded-lg border border-blue-800 px-6 py-6 min-h-[140px]"
+                        className="flex items-center flex-col sm:flex-row  break-words gap-10  cursor-pointer rounded-lg border border-blue-800 px-6  py-6 min-h-[140px]"
                         >
                 {/* Icon */}
                     <img
