@@ -78,7 +78,7 @@ export default function ServicesPage() {
 
     {
       title: "Psychometric Assessment",
-      slug: "psychometric",
+      slug: "psychometric-test",
       desc: "We assess candidates on personality traits, cognitive abilities, behavioral patterns, emotional intelligence, and role fit, giving clear insights beyond surface-level evaluations.",
       icon: "/images/PT card Logo.png",
     },
