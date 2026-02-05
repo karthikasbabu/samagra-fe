@@ -23,7 +23,7 @@ export default function BusinessConsultationPage() {
               transition={{ duration: 0.6 }}
               className="text-4xl md:text-6xl font-extrabold"
             >
-              Customised Business Consultation
+              Business Consultation Services 
             </motion.h1>
 
             <motion.p
@@ -32,7 +32,7 @@ export default function BusinessConsultationPage() {
               transition={{ duration: 0.8 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto italic text-slate-200"
             >
-              Every business is unique. Your solutions should be too.
+              Strategic consulting solutions to strengthen business models, streamline operations, and prepare organizations for sustainable growth—(Kerala & GCC) 
             </motion.p>
           </div>
         </section>
@@ -46,8 +46,10 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="text-lg leading-relaxed text-black"
           >
-            At Samagra, we offer customised consulting support across every critical area of business growth. Whether you are preparing to go public, improving operations, strengthening financial discipline, or shaping a performance-driven culture our expert-led consultation helps you achieve measurable results.
-
+            Our Business Consultation Services are designed to support entrepreneurs and organizations 
+            through critical growth, transition, and expansion phases. We work closely with leadership 
+            teams to diagnose challenges, optimize structures, and implement practical solutions that 
+            drive measurable outcomes. 
           </motion.p>
 
           <motion.h2
@@ -57,7 +59,7 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="text-3xl font-bold text-[#002b6b] mt-10 mb-6"
           >
-            Our Offerings
+            Core Business Consultation Services 
           </motion.h2>
 
           {/* OFFERING 1 - IPO READINESS */}
@@ -68,11 +70,9 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">1. IPO Readiness</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">Business Model Evaluation</h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-             Preparing for IPO is more than compliance it&apos;s a mindset, a strategy, and a transformation.
- We guide SMEs through the entire journey of going public by helping them structure, systemize, and future-proof their business to meet listing requirements.
-
+             Comprehensive evaluation of your existing business model to assess scalability, profitability, and long-term sustainability.
             </p>
           </motion.div>
 

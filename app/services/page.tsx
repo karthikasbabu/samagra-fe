@@ -41,7 +41,7 @@ export default function ServicesPage() {
     },
     {
       title: "Customised Business Consultation",
-      slug: "business-consultation",
+      slug: "business-consultations",
       desc: " Confused about your business direction? Struggling to grow? Get personalised guidance and support to solve challenges and scale faster.",
       icon: "/images/Customised Business Consultation Logo-01.png",
     },
