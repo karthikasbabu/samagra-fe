@@ -66,7 +66,7 @@ export default function PsychometricPage() {
             emotional intelligence, and role fit, </strong> giving clear insights beyond surface-level evaluations.
           </motion.p>
 
-          {/* QUESTIONS SECTION */}
+          {/* SECTION 1 */}
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -99,7 +99,7 @@ export default function PsychometricPage() {
           </ul>
 
 
-          {/* LEARN SECTION */}
+          {/*  SECTION 2*/}
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ export default function PsychometricPage() {
 
           <div className="mt-8">
       <Link
-        href="\psychometric-test"
+        href="\psychometric-assessment"
         className="
           group inline-flex  items-center gap-3
           bg-[#00A9FF] hover:bg-[#00BFFF] 
