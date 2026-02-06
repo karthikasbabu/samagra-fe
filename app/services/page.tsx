@@ -151,9 +151,9 @@ export default function ServicesPage() {
               <Link
                 key={i}
                 href={service.slug === "space" ? "/space" : service.slug === "sales-reengineering" ? 
-                  "services/sales-reengineering" : service.type === "external" ? service.link : `/services/${service.slug}`}
-                target={service.type === "external" ? "_blank" : ""}
-                rel={service.type === "external" ? "noopener noreferrer" : undefined}
+                  "services/sales-reengineering" : (service as any).type === "external" ? (service as any).link : `/services/${service.slug}`}
+                target={(service as any).type === "external" ? "_blank" : ""}
+                rel={(service as any).type === "external" ? "noopener noreferrer" : undefined}
                 className={styles.serviceCardLink}
               >
                 <motion.div
