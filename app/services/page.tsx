@@ -88,9 +88,8 @@ export default function ServicesPage() {
 
     {
       title: " SME Business Health Checkup",
-      type: "external",
-      link: "https://beta-samagra.nerdience.com/sme-tool/",
-      icon: "/images/",
+      slug: "SME-business-health-checkup",
+      icon: "/images/grid.png",
     },
     {
       title: "Property Consultations",
