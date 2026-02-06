@@ -32,7 +32,8 @@ export default function ServicesPage() {
     },
     {
       title: "Business 360",
-      slug: "business-360",
+      slug: "samagra-360",
+      desc: "Business 360 is a comprehensive Mini MBA program designed specifically for entrepreneurs, founders, and business leaders who want a complete, 360-degree understanding of how a business truly works.",
       icon: "/images/BUSINESS 360 LOGO-01.png",
     },
     {

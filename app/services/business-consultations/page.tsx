@@ -57,12 +57,12 @@ export default function BusinessConsultationPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-[#002b6b] mt-10 mb-6"
+            className="text-3xl font-extrabold text-[#002b6b] mt-10 mb-6"
           >
             Core Business Consultation Services 
           </motion.h2>
 
-          {/* OFFERING 1 - IPO READINESS */}
+          {/* Consultation Services */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export default function BusinessConsultationPage() {
             </p>
           </motion.div>
 
-          {/* OFFERING 2 - BUSINESS CONSULTATION */}
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -84,15 +84,14 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">2. Business Consultation</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">Preliminary Study Analysis & Implementation Support</h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-              Our business consultation identifies bottlenecks, redesigns processes, builds clarity in strategy, and strengthens business execution.
-We work closely with founders to achieve stability, growth & scalability.
-
+              In-depth analysis of business performance, challenges, and opportunities, followed by 
+              structured implementation support to drive results. 
             </p>
           </motion.div>
 
-          {/* OFFERING 3 - FINANCIAL AUDITING */}
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -100,16 +99,14 @@ We work closely with founders to achieve stability, growth & scalability.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">3. Financial Auditing</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">Change Management</h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-              Financial clarity is business clarity.
- Our auditing solutions help organizations identify financial leaks, reduce losses, strengthen controls, and ensure complete compliance and transparency.
- We help you understand your numbers so you can make decisions with confidence.
-
+              Strategic guidance to manage organizational change, align teams, and ensure smooth 
+              adoption of new processes, systems, or structures.
             </p>
           </motion.div>
 
-          {/* OFFERING 4 - HR CONSULTING */}
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,15 +114,14 @@ We work closely with founders to achieve stability, growth & scalability.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">4. HR Consulting</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">SME IPO Readiness Program</h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-Systems make employees grow. Employees make businesses grow.
- Our HR consulting framework helps businesses create a performance-driven culture with structured hiring, training, evaluation, and development processes.
-
+              End-to-end advisory support to prepare SMEs for IPO readiness, including process 
+              alignment, governance structuring, and compliance preparedness. 
             </p>
           </motion.div>
 
-          {/* OFFERING 5 - BRANDING */}
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -133,25 +129,126 @@ Systems make employees grow. Employees make businesses grow.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">5. Branding</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">Business, Process & Organization Structuring & Streamlining</h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-             A great product without branding is like a story never told.
- We build brand assets and identity that not only differentiate you in the market but also establish credibility and trust.
-
+             Assessment and optimization of business processes, organizational structure, and workflows 
+             to improve efficiency, accountability, and performance. 
             </p>
           </motion.div>
 
-          {/* FINAL STATEMENT */}
-          <motion.p
+          {/* GCC Service */}
+
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
-            className="mt-10 text-xl font-semibold text-[#002b6b] text-center"
+            className="text-3xl font-extrabold text-[#002b6b] mt-10 mb-6"
           >
-            Your business needs direction, clarity, and results.  
-            With expert guidance, our team solves your challenges and drives your business to the next level.
-          </motion.p>
+            GCC (Dubai & Middle East) Business Support Services 
+          </motion.h1>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="text-xl font-bold text-[#002b6b] mt-10 mb-6"
+          >
+            Specialized advisory and operational support for businesses operating in 
+            or expanding to GCC markets.  
+          </motion.h2>
+
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="text-2xl font-extrabold text-[#002b6b] mt-10 mb-6"
+          >
+              GCC-Specific Services 
+          </motion.h3>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h3 className="text-2xl font-semibold text-[#003071]">Audits & Taxation</h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+             Professional support for audits, taxation, and regulatory compliance in line with GCC 
+             statutory and reporting requirements. 
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h3 className="text-2xl font-semibold text-[#003071]">Business, Process & Organization Structuring & Streamlining</h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+             Tailored structuring solutions to align operations with regional regulations, cultural dynamics, and business practices.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h3 className="text-2xl font-semibold text-[#003071]">ERP Implementation Services</h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+              Advisory and implementation support for ERP systems to enhance operational visibility, control, and efficiency. 
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h3 className="text-2xl font-semibold text-[#003071]">Company Formation & Visa-Related Services</h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+             End-to-end support for company setup, licensing, documentation, and visa-related processes in GCC countries.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h3 className="text-2xl font-semibold text-[#003071]">Recruitment Services (Dubai-Based Firms)</h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+             Specialized recruitment support for Dubai-based organizations, focusing on professional and senior-level hiring aligned with regional market needs.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <h4 className="text-3xl font-extrabold text-[#003071]">Outcome You Can Expect </h4>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+              Clear business insights, optimized structures, regulatory readiness, and strategic support—enabling confident decision-making and sustainable growth across markets. 
+              </p>
+          </motion.div>
+
+          
         </section>
       </main>
 <FloatingAssessmentCTA  />
