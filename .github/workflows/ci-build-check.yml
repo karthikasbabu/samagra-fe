@@ -5,12 +5,14 @@ on:
     branches-ignore:
       - main
       - develop
+      - feature/deployment
       
 
   pull_request:
     branches-ignore:
       - main
       - develop
+      - feature/deployment
       
 
 jobs:
