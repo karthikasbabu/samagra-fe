@@ -46,7 +46,7 @@ export default function BrandingConsultationPage() {
             viewport={{ once: true }}
             className="text-lg leading-relaxed text-black"
           >
-            Our Branding Consultation Services offer customised branding packages
+            Our Branding Consultation Services offer <strong>customised branding packages </strong>
             aligned with your business goals and market positioning. We combine
             strategic brand thinking with creative execution while ensuring your
             brand assets are well-organized, secure, and consistently supported.
@@ -60,7 +60,7 @@ export default function BrandingConsultationPage() {
             viewport={{ once: true }}
             className="mt-10 mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">
+            <h3 className="text-2xl font-extrabold text-[#003071]">
               Scope of Work
             </h3>
           </motion.div>
@@ -166,7 +166,7 @@ export default function BrandingConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">
+            <h3 className="text-2xl font-extrabold text-[#003071]">
               Outcome You Can Expect
             </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">

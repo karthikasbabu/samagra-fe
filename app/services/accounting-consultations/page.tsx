@@ -105,8 +105,7 @@ export default function AccountingConsultationPage() {
               Confidential & Professional Approach
             </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-              All accounting reviews, discussions, and reports are handled with
-              strict confidentiality, ensuring trust, data security, and
+              All accounting reviews, discussions, and reports are handled with <strong>strict confidentiality,</strong> ensuring trust, data security, and
               professional integrity.
             </p>
           </motion.div>
@@ -119,7 +118,7 @@ export default function AccountingConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">
+            <h3 className="text-2xl font-extrabold text-[#003071]">
               Outcome You Can Expect
             </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
