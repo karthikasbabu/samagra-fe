@@ -50,39 +50,39 @@ export default function ServicesPage() {
     
     {
       title: " Business Consultation",
-      slug: "business-consultation",
+      slug: "business-consultations",
       icon: "/images/Customised Business Consultation Logo-01.png",
     },
     {
       title: " HR Consultations",
-      slug: "business-consultation",
+      slug: "hr-consultations",
       icon: "/images/grid.png",
     },{
       title: " Financial Consultations",
-      slug: "business-consultation",
+      slug: "financial-consultations",
       icon: "/images/grid.png",
     },{
       title: " Accounting Consultations",
-      slug: "business-consultation",
+      slug: "accounting-consultations",
       icon: "/images/grid.png",
     },{
       title: " Branding Consultations",
-      slug: "business-consultation",
+      slug: "branding-consultations",
       icon: "/images/grid.png",
     },
     {
       title: "Psychometric Test",
-      slug: "psychometric",
+      slug: "psychometric-test",
       icon: "/images/PT card Logo.png",
     },
     {
       title: "Business Performance Dashboards",
-      slug: "psychometric",
+      slug: "business-performance-dashboards",
       icon: "/images/grid.png",
     },
     {
       title: " Smart Tech Support",
-      slug: "psychometric",
+      slug: "smart-tech-support",
       icon: "/images/grid.png",
     },
 
@@ -94,7 +94,7 @@ export default function ServicesPage() {
     },
     {
       title: "Property Consultations",
-      slug: "psychometric",
+      slug: "property-consultations",
       icon: "/images/grid.png",
     }
 
