@@ -14,7 +14,16 @@ import { link } from "fs";
 
 
 export default function ServicesPage() {
-  const services = [
+  type Service = {
+    title: string;
+    slug: string;
+    icon: string;
+    desc?: string;
+    type?: string;
+    link?: string;
+  };
+
+  const services: Service[] = [
     {
       title: "SPACE",
       slug: "space",
@@ -151,7 +160,7 @@ export default function ServicesPage() {
               <Link
                 key={i}
                 href={service.slug === "space" ? "/space" : service.slug === "sales-reengineering" ? 
-                  "services/sales-reengineering" : service.type === "external" ? service.link : `/services/${service.slug}`}
+                  "services/sales-reengineering" : service.type === "external" ? service.link || "" : `/services/${service.slug}`}
                 target={service.type === "external" ? "_blank" : ""}
                 rel={service.type === "external" ? "noopener noreferrer" : undefined}
                 className={styles.serviceCardLink}
