@@ -675,7 +675,7 @@ const handleSendButton = async (btn: string) => {
                           </div>
                         )}
                         <div
-  className={`px-4 py-3 rounded-2xl shadow-sm text-[15px] leading-relaxed whitespace-pre-line max-w-[75%] ${
+  className={`px-4 py-3 rounded-2xl shadow-sm text-[15px] leading-relaxed whitespace-pre-line max-w-[75%] text-sm break-words overflow-hidden ${
     msg.sender === "user"
       ? "bg-indigo-600 text-white rounded-br-none"
       : "bg-gray-200 text-gray-800 rounded-bl-none"
