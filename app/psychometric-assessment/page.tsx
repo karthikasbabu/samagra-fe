@@ -10,7 +10,7 @@ const JOB_FUNCTIONS = [
   "Finance",
   "Technology",
   "Digital Marketing",
-  "Others (Specify)",
+  "Others",
 ];
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -71,6 +71,10 @@ export default function PsychometricTest() {
     // BUG FIX: Individual field validation with specific error messages
     if (!jobInput) {
       newErrors.push("Job function is required");
+    }
+
+    if (selectedJob === "Others" && !jobInput.trim()) {
+  newErrors.push("Please specify the job function");
     }
 
     if (!clientDetails.client_name) {
@@ -145,7 +149,13 @@ export default function PsychometricTest() {
       const formData = new FormData();
 
       formData.append("candidate_mode", "single");
-      formData.append("job_function", jobInput);
+      if (selectedJob === "Others") {
+  formData.append("job_function", "Others");
+  formData.append("other_job_function", jobInput.trim());
+} else {
+  formData.append("job_function", jobInput);
+}
+
       
       // BUG FIX: Use state values instead of DOM queries
       formData.append("client_name", clientDetails.client_name);
@@ -243,34 +253,51 @@ export default function PsychometricTest() {
           </div>
 
           {/* Job Function */}
-          <div className="mb-8">
-            <label className="text-sm font-medium text-[#111827] ">
-              Select Job Function <span className="text-red-500">*</span>
-            </label>
-            <p className="mb-3 text-xs italic text-gray-500">
-              Select the role for which the assessment is required
-            </p>
+          {/* Job Function */}
+<div className="mb-8">
+  <label className="text-sm font-medium text-[#111827]">
+    Select Job Function <span className="text-red-500">*</span>
+  </label>
+  <p className="mb-3 text-xs italic text-gray-500">
+    Select the role for which the assessment is required
+  </p>
 
-            <div className="flex flex-wrap gap-3">
-              {JOB_FUNCTIONS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => handleJobSelect(item)}
-                  className="rounded-full bg-[#0A1B6F] px-4 py-2 text-xs font-medium text-white hover:bg-[#122b9c]"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+  <div className="flex flex-wrap gap-3">
+    {JOB_FUNCTIONS.map((item) => (
+      <button
+        key={item}
+        type="button"
+        onClick={() => {
+          setSelectedJob(item);
+          if (item !== "Others") {
+            setJobInput(item); // auto-set for normal options
+          } else {
+            setJobInput(""); // clear for Others
+          }
+        }}
+        className={`rounded-full px-4 py-2 text-xs font-medium text-white
+          ${
+            selectedJob === item
+              ? "bg-[#122b9c]"
+              : "bg-[#0A1B6F] hover:bg-[#122b9c]"
+          }`}
+      >
+        {item}
+      </button>
+    ))}
+  </div>
 
-            <input
-              className="input-field mt-4 w-full"
-              value={jobInput}
-              onChange={(e) => setJobInput(e.target.value)}
-              placeholder="Selected job function"
-            />
-          </div>
+  {/* Show only when Others is selected */}
+  {selectedJob === "Others" && (
+    <input
+      className="input-field mt-4 w-full"
+      placeholder="Specify job function"
+      value={jobInput}
+      onChange={(e) => setJobInput(e.target.value)}
+    />
+  )}
+</div>
+
 
           {/* Client Details */}
           <div className="mb-10">

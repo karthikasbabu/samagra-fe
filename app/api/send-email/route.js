@@ -69,6 +69,137 @@ async function createPsychometricRequest(payload) {
 }
 
 
+function psychometricHrEmailTemplate({
+  jobFunction,
+  otherJobFunction,
+  clientName,
+  companyName,
+  designation,
+  location,
+  contactNumber,
+  email,
+  numberOfEmployees,
+  candidateEmails,
+  jdFileName,
+}) {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Psychometric Assessment Request</title>
+</head>
+
+<body style="margin:0;padding:0;font-family:Arial,sans-serif;background-color:#f5f5f5;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f5;padding:100px 20px;">
+<tr>
+<td align="center">
+
+<table width="800" style="max-width:800px;background:#ffffff;">
+  
+  <!-- Header -->
+  <tr>
+    <td style="padding:20px;">
+      <div style="background:#1a1a5e;border-radius:8px;padding:20px 30px;">
+        <h1 style="margin:0;color:#fff;font-size:18px;">New Psychometric Assessment Request</h1>
+        <p style="margin:4px 0 0;color:#b8b8d4;font-size:12px;">
+          Request details are provided below
+        </p>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Job Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Job Details
+        </h3>
+        <div style="background:#6b7280;color:#fff;padding:15px;border-radius:6px;font-size:14px;">
+          ${
+            jobFunction === "Others"
+              ? `Others – ${otherJobFunction || "Not specified"}`
+              : jobFunction
+          }
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Client Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Client Details
+        </h3>
+
+        ${[
+          ["Client Name", clientName],
+          ["Company Name", companyName],
+          ["Designation", designation],
+          ["Location", location],
+          ["Contact Number", contactNumber],
+          ["Email", email],
+          ["No. of Employees", numberOfEmployees],
+        ]
+          .map(
+            ([label, value]) => `
+          <p style="font-size:14px;margin:8px 0;">
+            <strong style="display:inline-block;width:160px;">${label}:</strong>
+            <span style="color:#666;">${value}</span>
+          </p>`
+          )
+          .join("")}
+      </div>
+    </td>
+  </tr>
+
+  <!-- Candidate Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Candidate Details
+        </h3>
+        <div style="background:#1a1a5e;color:#fff;padding:15px;border-radius:6px;font-size:14px;">
+          ${candidateEmails.map(e => `• ${e}`).join("<br/>")}
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Attachment -->
+  <tr>
+    <td style="padding:0 20px 10px;">
+      <div style="border:2px dashed #1a1a5e;border-radius:8px;padding:20px;">
+        <strong>Job Description Attached</strong><br/>
+        <span style="display:inline-block;margin-top:10px;background:#6b7280;color:#fff;padding:10px 14px;border-radius:6px;">
+          ${jdFileName}
+        </span>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Footer -->
+  <tr>
+    <td style="padding:0 20px 20px;color:#e74c3c;font-size:12px;">
+      *Please acknowledge this request within 24 hours
+    </td>
+  </tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>
+`;
+}
+
+
 async function handlePsychometricEmail(req) {
   const formData = await req.formData();
 
@@ -76,6 +207,7 @@ async function handlePsychometricEmail(req) {
   // 1️⃣ Extract fields
   // -----------------------------
   const jobFunction = formData.get("job_function");
+  const otherJobFunction = formData.get("other_job_function");
   const candidateEmailsRaw = formData.get("candidate_emails");
 const candidateEmails = candidateEmailsRaw
   ? JSON.parse(candidateEmailsRaw)
@@ -136,6 +268,7 @@ const candidateEmails = candidateEmailsRaw
         data: {
           candidate_mode: "single",
           job_function: jobFunction,
+          other_job_function: jobFunction === "Others" ? otherJobFunction : null,
           client_name: clientName,
           company_name: companyName,
           designation,
@@ -173,39 +306,27 @@ await resend.emails.send({
   from: fromEmail,
   to: adminEmails.split(","),
   subject: "New Psychometric Assessment Request",
-    html: `
-      <h2>New Psychometric Assessment Request</h2>
+  html: psychometricHrEmailTemplate({
+    jobFunction,
+    otherJobFunction,
+    clientName,
+    companyName,
+    designation,
+    location,
+    contactNumber,
+    email,
+    numberOfEmployees,
+    candidateEmails,
+    jdFileName: jdFile.name,
+  }),
+  attachments: [
+    {
+      filename: jdFile.name,
+      content: buffer,
+    },
+  ],
+});
 
-      <h3>Job Details</h3>
-      <p><strong>Job Function:</strong> ${jobFunction}</p>
-
-      <h3>Client Details</h3>
-      <p><strong>Client Name:</strong> ${clientName}</p>
-      <p><strong>Company Name:</strong> ${companyName}</p>
-      <p><strong>Designation:</strong> ${designation}</p>
-      <p><strong>Location:</strong> ${location}</p>
-      <p><strong>Contact Number:</strong> ${contactNumber}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Number of Employees:</strong> ${numberOfEmployees}</p>
-
-      <h3>Candidate Details</h3>
-      <p>${candidateEmails}</p>
-
-      <p style="margin-top:16px;">
-        📎 Job Description attached
-      </p>
-
-      <p style="color:#b91c1c; font-weight:600;">
-        ⏰ Please acknowledge this request within <strong>24 hours</strong>.
-      </p>
-    `,
-    attachments: [
-      {
-        filename: jdFile.name,
-        content: buffer,
-      },
-    ],
-  });
 
   return NextResponse.json({ success: true });
 }

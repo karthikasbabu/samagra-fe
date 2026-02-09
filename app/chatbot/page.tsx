@@ -15,6 +15,7 @@ type ChatMessage = {
 
 
 export default function ChatbotPage() {
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [chatStage, setChatStage] = useState<"welcome" | "form" | "chat">("welcome");
@@ -262,64 +263,61 @@ const handleSendButton = async (btn: string) => {
   // ✅ SEND USER INFO TO N8N (Correct Working Format)
   // -----------------------------------------------------
   const handleFormSubmit = async () => {
-    if (!validateForm()) return;
+  // 🚫 Prevent multiple clicks
+  if (formSubmitting) return;
 
-    const newSession = crypto.randomUUID();
-    setSessionId(newSession);
-    localStorage.setItem("samagra_chat_session", newSession);
+  if (!validateForm()) return;
 
-    const userInfoMessage = `Name: ${user.name}\nEmail: ${user.email}\nPhone: ${user.phone}\nCompany: ${user.company}`;
+  setFormSubmitting(true); // 🔒 lock immediately
 
-    const payload = {
-      action: "sendMessage",
-      sessionId: newSession,
-      chatInput: userInfoMessage,
-      metadata: {
-        userId: user.email,
-        userName: user.name,
-        userPhone: user.phone,
-        userCompany: user.company,
-        isUserInfo: true,
-      },
-    };
+  const newSession = crypto.randomUUID();
+  setSessionId(newSession);
+  localStorage.setItem("samagra_chat_session", newSession);
 
-    console.log("Sending user info payload:", payload);
+  const userInfoMessage = `Name: ${user.name}\nEmail: ${user.email}\nPhone: ${user.phone}\nCompany: ${user.company}`;
 
-    await fetch(
-       process.env.NEXT_PUBLIC_CHAT_WEBHOOK as string,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    );
-
-    setMessages(prev => [
-      ...prev,
-  {
-    sender: "bot",
-    text: "service_buttons", // <-- special identifier
-    buttons: [
-      "SPACE Premium",
-      "Entrepreneurial Learning Hub (Malayalam)",
-      "Business Coaching Community (Tamil)",
-      "1 Day Offline Training Programs",
-      "Business Consultations",
-      "Employee Training Programs",
-      "1 Hour Consultations",
-    ],
-    message:
-      "Hi " +
-      user.name +
-      "! Welcome to Samagra Progressive Learning Solutions. Are you an entrepreneur interested in joining a premium community or exploring structured business coaching.\nPlease choose a service below:",
-  },
-]);
-
-
-    setChatStage("chat");
+  const payload = {
+    action: "sendMessage",
+    sessionId: newSession,
+    chatInput: userInfoMessage,
+    metadata: {
+      userId: user.email,
+      userName: user.name,
+      userPhone: user.phone,
+      userCompany: user.company,
+      isUserInfo: true,
+    },
   };
 
+  await fetch(process.env.NEXT_PUBLIC_CHAT_WEBHOOK as string, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
 
+  setMessages((prev) => [
+    ...prev,
+    {
+      sender: "bot",
+      text: "service_buttons",
+      buttons: [
+        "SPACE Premium",
+        "Entrepreneurial Learning Hub (Malayalam)",
+        "Business Coaching Community (Tamil)",
+        "1 Day Offline Training Programs",
+        "Business Consultations",
+        "Employee Training Programs",
+        "1 Hour Consultations",
+      ],
+      message:
+        "Hi " +
+        user.name +
+        "! Welcome to Samagra Progressive Learning Solutions. Are you an entrepreneur interested in joining a premium community or exploring structured business coaching.\nPlease choose a service below:",
+    },
+  ]);
+
+  setChatStage("chat");
+};
 
 
   const handleClose = () => {
@@ -642,13 +640,21 @@ const handleSendButton = async (btn: string) => {
 
       {/* Continue Button */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={handleFormSubmit}
-        className="w-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-white px-4 py-2 rounded-md text-sm shadow-md hover:opacity-90 transition"
-      >
-        Continue to chat →
-      </motion.button>
+  whileHover={!formSubmitting ? { scale: 1.05 } : {}}
+  whileTap={!formSubmitting ? { scale: 0.95 } : {}}
+  onClick={handleFormSubmit}
+  disabled={formSubmitting}
+  className={`w-full px-4 py-2 rounded-md text-sm shadow-md transition
+    ${
+      formSubmitting
+        ? "bg-gray-400 cursor-not-allowed"
+        : "bg-gradient-to-r from-cyan-400 to-indigo-500 hover:opacity-90 text-white"
+    }
+  `}
+>
+  {formSubmitting ? "Starting chat..." : "Continue to chat →"}
+</motion.button>
+
 
     </div>
   </motion.div>
