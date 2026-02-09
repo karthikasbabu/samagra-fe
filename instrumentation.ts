@@ -13,9 +13,9 @@ export async function register() {
 
   console.log("🕒 Initializing node-cron");
 
-  // ⏱ Run every 1 minutes (recommended)
-  cron.schedule("* * * * *", async () => {
-    console.log("⏰ Cron triggered");
+  // ⏱ Run every 10 minutes (recommended)
+cron.schedule("*/10 * * * *", async () => {
+  console.log("⏰ Cron triggered (every 10 minutes)");
 
     try {
       await runCronTask();

@@ -8,14 +8,14 @@ export async function runCronTask() {
 
   // after 24 hours
   //const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const cutoff = new Date(Date.now() - 1 * 60 * 1000).toISOString();  // 🔥 FOR TESTING, USING 2 MINUTES INSTEAD OF 24 HOURS
+  const cutoff = new Date(Date.now() - 1 * 60 * 1000).toISOString();  // 🔥 FOR TESTING, USING 1 MINUTES INSTEAD OF 24 HOURS
 
   console.log("⏱ Cutoff time:", cutoff);
 
-  const url =
+const url =
   `${STRAPI_URL}/api/psychometric-requests?` +
   `populate=jd_file&` +
-  `filters[request_status][$ne]=acknowledged&` +
+  `filters[acknowledged_at][$null]=true&` +
   `filters[createdAt][$lte]=${cutoff}&` +
   `filters[vp_notified_at][$null]=true`;
 
