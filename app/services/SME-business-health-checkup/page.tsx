@@ -171,7 +171,7 @@ export default function SMEBusinessHealthCheckupPage() {
           {/* Assessment Button */}
           <div className="mt-10">
             <Link
-              href="https://beta-samagra.nerdience.com/sme-tool/"
+              href="https://www.samagralearning.com/sme-tool/"
               target="_blank"
               rel="noopener noreferrer"
               className="
