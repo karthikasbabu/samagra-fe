@@ -54,6 +54,7 @@ export async function runCronTask() {
 
     await sendVPEmail({
       jobFunction: request.job_function,
+      otherJobFunction: request.other_job_function || null, // Handle "Others" case
       clientName: request.client_name,
       companyName: request.company_name,
       designation: request.designation,
