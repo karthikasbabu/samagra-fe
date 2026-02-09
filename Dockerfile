@@ -36,12 +36,6 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-# set IST Timezone
-RUN apk add --no-cache tzdata \
-    && cp /usr/share/zoneinfo/Asia/Kolkata /etc/localtime \
-    && echo "Asia/Kolkata" > /etc/timezone \
-    && apk del tzdata
-
 # Copy only necessary files from builder
 COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/.next ./.next
