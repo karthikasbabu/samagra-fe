@@ -14,7 +14,7 @@ export async function register() {
   console.log("🕒 Initializing node-cron");
 
   // ⏱ Run every 24 hours 
-cron.schedule("0 0 * * *", async () => {
+cron.schedule("*/1 * * * *", async () => {
   console.log("⏰ Cron triggered (once every 24 hours)");
 
     try {
