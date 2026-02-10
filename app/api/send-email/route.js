@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+//const testResend = new Resend(process.env.TEST_RESEND_API_KEY);
 // 🔐 Verify reCAPTCHA token
 async function verifyRecaptcha(token) {
   const res = await fetch(
@@ -19,8 +20,334 @@ async function verifyRecaptcha(token) {
   return res.json();
 }
 
+async function uploadJDToStrapi(file) {
+  const fd = new FormData();
+  fd.append("files", file);
+
+  const res = await fetch(
+    `${process.env.STRAPI_URL}/api/upload`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: fd,
+    }
+  );
+
+  if (!res.ok) {
+    const err = await res.json();
+    console.error("Strapi upload failed:", err);
+    throw new Error("JD upload failed");
+  }
+
+  const uploaded = await res.json();
+  return uploaded[0].id; // media ID
+}
+
+async function createPsychometricRequest(payload) {
+  const res = await fetch(
+    `${process.env.STRAPI_URL}/api/psychometric-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: payload,
+      }),
+    }
+  );
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw err;
+  }
+
+  return res.json();
+}
+
+
+function psychometricHrEmailTemplate({
+  jobFunction,
+  otherJobFunction,
+  clientName,
+  companyName,
+  designation,
+  location,
+  contactNumber,
+  email,
+  numberOfEmployees,
+  candidateEmails,
+  jdFileName,
+}) {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Psychometric Assessment Request</title>
+</head>
+
+<body style="margin:0;padding:0;font-family:Arial,sans-serif;background-color:#f5f5f5;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f5;padding:100px 20px;">
+<tr>
+<td align="center">
+
+<table width="800" style="max-width:800px;background:#ffffff;">
+  
+  <!-- Header -->
+  <tr>
+    <td style="padding:20px;">
+      <div style="background:#1a1a5e;border-radius:8px;padding:20px 30px;">
+        <h1 style="margin:0;color:#fff;font-size:18px;">New Psychometric Assessment Request</h1>
+        <p style="margin:4px 0 0;color:#b8b8d4;font-size:12px;">
+          Request details are provided below
+        </p>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Job Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Job Details
+        </h3>
+        <div style="background:#6b7280;color:#fff;padding:15px;border-radius:6px;font-size:14px;">
+          ${
+            jobFunction === "Others"
+              ? `Others – ${otherJobFunction || "Not specified"}`
+              : jobFunction
+          }
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Client Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Client Details
+        </h3>
+
+        ${[
+          ["Client Name", clientName],
+          ["Company Name", companyName],
+          ["Designation", designation],
+          ["Location", location],
+          ["Contact Number", contactNumber],
+          ["Email", email],
+          ["No. of Employees", numberOfEmployees],
+        ]
+          .map(
+            ([label, value]) => `
+          <p style="font-size:14px;margin:8px 0;">
+            <strong style="display:inline-block;width:160px;">${label}:</strong>
+            <span style="color:#666;">${value}</span>
+          </p>`
+          )
+          .join("")}
+      </div>
+    </td>
+  </tr>
+
+  <!-- Candidate Details -->
+  <tr>
+    <td style="padding:0 20px 20px;">
+      <div style="border:2px solid #1a1a5e;border-radius:8px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
+          Candidate Details
+        </h3>
+        <div style="background:#1a1a5e;color:#fff;padding:15px;border-radius:6px;font-size:14px;">
+          ${candidateEmails.map(e => `• ${e}`).join("<br/>")}
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Attachment -->
+  <tr>
+    <td style="padding:0 20px 10px;">
+      <div style="border:2px dashed #1a1a5e;border-radius:8px;padding:20px;">
+        <strong>Job Description Attached</strong><br/>
+        <span style="display:inline-block;margin-top:10px;background:#6b7280;color:#fff;padding:10px 14px;border-radius:6px;">
+          ${jdFileName}
+        </span>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Footer -->
+  <tr>
+    <td style="padding:0 20px 20px;color:#e74c3c;font-size:12px;">
+      *Please acknowledge this request within 24 hours
+    </td>
+  </tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>
+`;
+}
+
+
+async function handlePsychometricEmail(req) {
+  const formData = await req.formData();
+
+  // -----------------------------
+  // 1️⃣ Extract fields
+  // -----------------------------
+  const jobFunction = formData.get("job_function");
+  const otherJobFunction = formData.get("other_job_function");
+  const candidateEmailsRaw = formData.get("candidate_emails");
+const candidateEmails = candidateEmailsRaw
+  ? JSON.parse(candidateEmailsRaw)
+  : [];
+  const clientName = formData.get("client_name");
+  const companyName = formData.get("company_name");
+  const designation = formData.get("designation");
+  const location = formData.get("location");
+  const contactNumber = formData.get("contact_number");
+  const email = formData.get("email");
+  const numberOfEmployees = Number(formData.get("number_of_employees"));
+
+  // -----------------------------
+  // 2️⃣ JD file (required)
+  // -----------------------------
+  const jdFile = formData.get("jd_file");
+  if (!jdFile) {
+    return NextResponse.json({ error: "JD file missing" }, { status: 400 });
+  }
+
+  // -----------------------------
+  // 3️⃣ Upload JD to Strapi (Media)
+  // -----------------------------
+  const uploadForm = new FormData();
+  uploadForm.append("files", jdFile);
+
+  const uploadRes = await fetch(
+    `${process.env.STRAPI_URL}/api/upload`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: uploadForm,
+    }
+  );
+
+  if (!uploadRes.ok) {
+    const err = await uploadRes.text();
+    throw new Error("JD upload failed: " + err);
+  }
+
+  const uploadedFiles = await uploadRes.json();
+  const jdMediaId = uploadedFiles[0].id;
+
+  // -----------------------------
+  // 4️⃣ Create PsychometricRequest in Strapi
+  // -----------------------------
+  const createRes = await fetch(
+    `${process.env.STRAPI_URL}/api/psychometric-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          candidate_mode: "single",
+          job_function: jobFunction,
+          other_job_function: jobFunction === "Others" ? otherJobFunction : null,
+          client_name: clientName,
+          company_name: companyName,
+          designation,
+          location,
+          contact_number: contactNumber,
+          number_of_employees: numberOfEmployees,
+          email,
+          candidate_emails: candidateEmails,
+          request_status: "submitted",
+          jd_file: jdMediaId,
+        },
+      }),
+    }
+  );
+
+  if (!createRes.ok) {
+    const err = await createRes.json();
+    console.error("Strapi create error:", err);
+    throw new Error("Failed to create psychometric request");
+  }
+
+  // -----------------------------
+  // 5️⃣ Send email to HR (existing logic)
+  // -----------------------------
+  const buffer = Buffer.from(await jdFile.arrayBuffer());
+const fromEmail = process.env.RESEND_FROM_EMAIL;
+const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+
+  
+if (!fromEmail || !adminEmails) {
+  throw new Error("Missing email environment variables");
+}
+
+await resend.emails.send({
+  from: fromEmail,
+  to: adminEmails.split(","),
+  subject: "New Psychometric Assessment Request",
+  html: psychometricHrEmailTemplate({
+    jobFunction,
+    otherJobFunction,
+    clientName,
+    companyName,
+    designation,
+    location,
+    contactNumber,
+    email,
+    numberOfEmployees,
+    candidateEmails,
+    jdFileName: jdFile.name,
+  }),
+  attachments: [
+    {
+      filename: jdFile.name,
+      content: buffer,
+    },
+  ],
+});
+
+
+  return NextResponse.json({ success: true });
+}
+
+
+
 export async function POST(req) {
   try {
+        // 🔍 DEBUG ENV VARIABLES (TEMPORARY)
+    console.log("STRAPI_URL:", process.env.STRAPI_URL);
+    console.log(
+      "STRAPI_API_TOKEN exists:",
+      !!process.env.STRAPI_API_TOKEN
+    );
+
+    const contentType = req.headers.get("content-type") || "";
+
+    // 🔹 Psychometric form (multipart/form-data)
+    if (contentType.includes("multipart/form-data")) {
+      return handlePsychometricEmail(req);
+    } 
     const body = await req.json();
     console.log("CONTACT FORM PAYLOAD:", body);
 
@@ -84,7 +411,7 @@ if (
 
     // 1️⃣ Send email to admin
     const { error: adminError } = await resend.emails.send({
-      from: "Samagra Contact Form <info@samagralearning.com>",
+      from: fromEmail,
       to: [
         "info@samagralearning.com",
         "hr@samagralearning.com",
@@ -111,7 +438,7 @@ if (
 
     // 2️⃣ Send confirmation email to user
     const { error: userError } = await resend.emails.send({
-      from: "Samagra Learning <info@samagralearning.com>",
+      from: fromEmail,
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `

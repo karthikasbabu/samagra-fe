@@ -7,13 +7,12 @@ import WhatsAppButton from "@/app/components/WhatsAppButton";
 import ChatbotPage from "@/app/chatbot/page";
 import FloatingAssessmentCTA from "@/app/components/FloatingAssessmentCTA";
 
-export default function BusinessConsultationPage() {
+export default function BuildersDevelopersPropertyConsultationPage() {
   return (
     <>
       <Navbar />
 
       <main className="bg-white text-slate-900">
-
         {/* HERO SECTION */}
         <section className="w-full bg-gradient-to-r from-[#0a1a3a] to-[#003071] text-white py-20 px-6">
           <div className="max-w-6xl mx-auto text-center mt-30">
@@ -23,7 +22,7 @@ export default function BusinessConsultationPage() {
               transition={{ duration: 0.6 }}
               className="text-4xl md:text-6xl font-extrabold"
             >
-              Customised Business Consultation
+              Builders/Developers(Property Consultation)
             </motion.h1>
 
             <motion.p
@@ -32,7 +31,8 @@ export default function BusinessConsultationPage() {
               transition={{ duration: 0.8 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto italic text-slate-200"
             >
-              Every business is unique. Your solutions should be too.
+              Strategic property support through trusted builder partnerships,
+              offered as a value-added consultation service.
             </motion.p>
           </div>
         </section>
@@ -46,21 +46,34 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="text-lg leading-relaxed text-black"
           >
-            At Samagra, we offer customised consulting support across every critical area of business growth. Whether you are preparing to go public, improving operations, strengthening financial discipline, or shaping a performance-driven culture our expert-led consultation helps you achieve measurable results.
-
+            As part of our consultation services, we collaborate with{" "}
+            <strong>genuine and active builders and developers</strong> to provide
+            our clients access to <strong>verified residential and commercial projects.</strong>
+            This service helps entrepreneurs make informed property decisions
+            that align with their business, investment, or expansion goals.
           </motion.p>
 
-          <motion.h2
+          {/* HOW THE SERVICE WORKS */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-[#002b6b] mt-10 mb-6"
+            className="mt-10 mb-10"
           >
-            Our Offerings
-          </motion.h2>
+            <h3 className="text-3xl font-extrabold text-[#003071]">
+              How the Service Works
+            </h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+              We identify and onboard credible builders and developers and
+              present relevant project options to our clients based on their
+              requirements, objectives, and long-term plans. Property sharing is
+              done strictly as a <strong>supportive advisory service,</strong> ensuring clarity,
+              transparency, and alignment.
+            </p>
+          </motion.div>
 
-          {/* OFFERING 1 - IPO READINESS */}
+          {/* SCOPE OF SUPPORT */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -68,15 +81,12 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">1. IPO Readiness</h3>
-            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-             Preparing for IPO is more than compliance it&apos;s a mindset, a strategy, and a transformation.
- We guide SMEs through the entire journey of going public by helping them structure, systemize, and future-proof their business to meet listing requirements.
-
-            </p>
+            <h3 className="text-2xl font-extrabold text-[#003071]">
+              Scope of Support
+            </h3>
           </motion.div>
 
-          {/* OFFERING 2 - BUSINESS CONSULTATION */}
+          {/* VERIFIED BUILDER & DEVELOPER PARTNERSHIPS */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -84,15 +94,16 @@ export default function BusinessConsultationPage() {
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">2. Business Consultation</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">
+              Verified Builder & Developer Partnerships
+            </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-              Our business consultation identifies bottlenecks, redesigns processes, builds clarity in strategy, and strengthens business execution.
-We work closely with founders to achieve stability, growth & scalability.
-
+              Collaboration with reliable, compliant, and active builders and
+              developers.
             </p>
           </motion.div>
 
-          {/* OFFERING 3 - FINANCIAL AUDITING */}
+          {/* CURATED PROJECT SHARING */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -100,16 +111,16 @@ We work closely with founders to achieve stability, growth & scalability.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">3. Financial Auditing</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">
+              Curated Project Sharing
+            </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-              Financial clarity is business clarity.
- Our auditing solutions help organizations identify financial leaks, reduce losses, strengthen controls, and ensure complete compliance and transparency.
- We help you understand your numbers so you can make decisions with confidence.
-
+              Sharing of suitable residential and commercial projects aligned
+              with client needs as part of ongoing consultation.
             </p>
           </motion.div>
 
-          {/* OFFERING 4 - HR CONSULTING */}
+          {/* ADVISORY-LED PROPERTY SUPPORT */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,15 +128,16 @@ We work closely with founders to achieve stability, growth & scalability.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">4. HR Consulting</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">
+              Advisory-Led Property Support
+            </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-Systems make employees grow. Employees make businesses grow.
- Our HR consulting framework helps businesses create a performance-driven culture with structured hiring, training, evaluation, and development processes.
-
+              Guidance to help clients evaluate options, understand project
+              positioning, and make informed decisions.
             </p>
           </motion.div>
 
-          {/* OFFERING 5 - BRANDING */}
+          {/* CLIENT-FIRST & TRANSPARENT APPROACH */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -133,28 +145,35 @@ Systems make employees grow. Employees make businesses grow.
             viewport={{ once: true }}
             className="mb-10"
           >
-            <h3 className="text-2xl font-semibold text-[#003071]">5. Branding</h3>
+            <h3 className="text-2xl font-semibold text-[#003071]">
+              Client-First & Transparent Approach
+            </h3>
             <p className="text-lg text-slate-700 mt-3 leading-relaxed">
-             A great product without branding is like a story never told.
- We build brand assets and identity that not only differentiate you in the market but also establish credibility and trust.
-
+              Project information is shared objectively, keeping the client’s
+              interests and business goals at the center.
             </p>
           </motion.div>
 
-          {/* FINAL STATEMENT */}
-          <motion.p
+          {/* OUTCOME YOU CAN EXPECT */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="mt-10 text-xl font-semibold text-[#002b6b] text-center"
+            className="mb-10"
           >
-            Your business needs direction, clarity, and results.  
-            With expert guidance, our team solves your challenges and drives your business to the next level.
-          </motion.p>
+            <h3 className="text-3xl font-extrabold text-[#003071]">
+              Outcome You Can Expect
+            </h3>
+            <p className="text-lg text-slate-700 mt-3 leading-relaxed">
+              Access to trusted real estate opportunities, clarity in property decision-making, and strategic 
+support without sales pressure-integrated seamlessly into our consultation services. 
+            </p>
+          </motion.div>
         </section>
       </main>
-<FloatingAssessmentCTA  />
+
+      <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
       <Footer />

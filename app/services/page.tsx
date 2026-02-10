@@ -10,70 +10,100 @@ import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { Handshake, Layers, Headphones } from "lucide-react";
 import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
+import { link } from "fs";
 
 
 export default function ServicesPage() {
-  const services = [
+  type Service = {
+    title: string;
+    slug: string;
+    icon: string;
+    desc?: string;
+  };
+
+  const services: Service[] = [
     {
       title: "SPACE",
       slug: "space",
-      desc: "Built exclusively for entrepreneurs who are serious about growth, scale, and taking their business to the next level.",
       icon: "/images/Space-logo.png",
     },
     {
       title: "BCH (Buisness Coaching Hub)",
       slug: "samagra-bch",
-      desc: "BCH is an intensive one-year business coaching experience that builds and strengthens all six core business functions.",
       icon: "/images/BCH-logo.png",
     },
     {
       title: "IPO Readiness",
       slug: "IPO",
-      desc: "Every SME can go for an IPO. The real question is - Is your company ready for the big leap? Think BIG and prepare your company for your IPO dream.",
       icon: "/images/IPO Readiness Logo-01.png",
     },
     {
       title: "Business 360",
-      slug: "business-360",
+      slug: "samagra-360",
       desc: "Business 360 is a comprehensive Mini MBA program designed specifically for entrepreneurs, founders, and business leaders who want a complete, 360-degree understanding of how a business truly works.",
       icon: "/images/BUSINESS 360 LOGO-01.png",
     },
     {
-      title: "Customised Business Consultation",
-      slug: "business-consultation",
-      desc: " Confused about your business direction? Struggling to grow? Get personalised guidance and support to solve challenges and scale faster.",
-      icon: "/images/Customised Business Consultation Logo-01.png",
+      title: "Sales Reengineering",
+      slug: "sales-reengineering",
+      icon: "/images/Sales Re-engineering Logo-01.png",
     },
-    {
-      title: "Employee Empowerment Program",
-      slug: "EEP",
-      desc: "Designed to equip your team with skills, confidence, and decision-making authority to drive performance and business growth.",
-      icon: "/images/EEP Logo.png",
-    },
-    {
-      title: "People Management Program",
-      slug: "PMP",
-      desc: "Your business grows only as fast as your people. People Management is an essential skill for every entrepreneur. Learn how to effectively manage, engage, and lead your employees.",
-      icon: "/images/PMP Logo.png",
-    },
+    
     {
       title: "Performance Review Mastery",
       slug: "performance-review-mastery",
-      desc: "Our two day's program is designed to build a smarter performance review system that boosts employee performance and drives business growth.",
       icon: "/images/Performance Review Mastery Logo-01.png",
     },
+    
     {
-      title: "Sales Reengineering",
-      slug: "sales-reengineering",
-      desc: "This program is designed to re-engineer your sales, make your team more productive, and drive higher revenue.",
-      icon: "/images/Sales Re-engineering Logo-01.png",
+      title: " Business Consultation",
+      slug: "business-consultations",
+      icon: "/images/Customised Business Consultation Logo-01.png",
     },
-    /*{
-      title: "Customised Dashboard",
-      slug: "customised-dashboard",
-      desc: "Design and development of customised dashboards that provide real-time insights, KPIs, and actionable analytics tailored to your business needs.",
-      icon: "", 
-    },*/
+    {
+      title: " HR Consultations",
+      slug: "hr-consultations",
+      icon: "/images/HR Consultations-01.png",
+    },{
+      title: " Financial Consultations",
+      slug: "financial-consultations",
+      icon: "/images/Financial Consultation Logo.png",
+    },{
+      title: " Accounting Consultations",
+      slug: "accounting-consultations",
+      icon: "/images/Accounting Consultations-01.png",
+    },{
+      title: " Branding Consultations",
+      slug: "branding-consultations",
+      icon: "/images/Branding Logo.png",
+    },
+    {
+      title: "Psychometric Test",
+      slug: "psychometric-test",
+      icon: "/images/PT card Logo.png",
+    },
+    {
+      title: "Business Performance Dashboards",
+      slug: "business-performance-dashboards",
+      icon: "/images/Business Performance Dashboards-01.png",
+    },
+    {
+      title: " Smart Tech Support",
+      slug: "smart-tech-support",
+      icon: "/images/Smart Tech Support Logo.png",
+    },
+
+    {
+      title: " SME Business Health Checkup",
+      slug: "SME-business-health-checkup",
+      icon: "/images/SME Business Health Checkup Logo.png",
+    },
+    {
+      title: "Property Consultations",
+      slug: "property-consultations",
+      icon: "/images/Property Consultations-01.png",
+    }
+
   ];
 
   const features = [
@@ -125,63 +155,43 @@ export default function ServicesPage() {
         
           <div className={styles.servicesGrid}>
             {services.map((service, i) => (
-              <motion.div
+              <Link
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className={styles.serviceCard}
+                href={service.slug === "space" ? "/space" : `/services/${service.slug}`}
+                className={styles.serviceCardLink}
               >
-                {/* Service Image (Full Image instead of small icon) */}
-                <div className={styles.serviceImageWrapper}>
-                  <Image
-                    src={service.icon}
-                    alt={service.title}
-                    width={400}
-                    height={250}
-                    className={styles.serviceImage}
-                  />
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className={styles.serviceCard}
+                >
+                  {/* Service Image (Full Image instead of small icon) */}
+                  <div className={styles.serviceImageWrapper}>
+                    <Image
+                      src={service.icon}
+                      alt={service.title}
+                      width={400}
+                      height={250}
+                      className={styles.serviceImage}
+                    />
+                  </div>
 
-                <div className={styles.serviceContent}>
-                  <h3 className={styles.cardTitle}>
-  {service.title.includes("(")
-    ? (
-        <>
-          {service.title.split("(")[0].trim()}
-          <br />
-          ({service.title.split("(")[1]}
-        </>
-      )
-    : service.title}
-</h3>
-
-                  <p className={styles.cardText}>{service.desc}</p>
-
-  {service.slug === "coaching-consulting" ? (
-  <div className={`${styles.learnMoreBtn} opacity-50 cursor-not-allowed`}>
-    <span>Learn More</span>
-    <span className={styles.iconCircle}>
-      <ArrowUpRight size={16} />
-    </span>
-  </div>
-) : (
-  <Link
-    href={service.slug === "space" ? "/space"  : service.slug === "sales-reengineering"? 
-      "services/sales-reengineering" : `/services/${service.slug}`}
-    className={styles.learnMoreBtn}
-  >
-    <span>Learn More</span>
-    <span className={styles.iconCircle}>
-      <ArrowUpRight size={16} />
-    </span>
-  </Link>
-)}
-
-
-
-                </div>
-              </motion.div>
+                  <div className={styles.serviceContent}>
+                    <h3 className={styles.cardTitle}>
+                      {service.title.includes("(")
+                        ? (
+                            <>
+                              {service.title.split("(")[0].trim()}
+                              <br />
+                              ({service.title.split("(")[1]}
+                            </>
+                          )
+                        : service.title}
+                    </h3>
+                  </div>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </section>
