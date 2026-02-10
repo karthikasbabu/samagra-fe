@@ -7,8 +7,8 @@ export async function runCronTask() {
   console.log("⏰ Cron task started");
 
   // after 24 hours
-  //const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const cutoff = new Date(Date.now() - 1 * 60 * 1000).toISOString();  // 🔥 FOR TESTING, USING 1 MINUTES INSTEAD OF 24 HOURS
+  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  //const cutoff = new Date(Date.now() - 1 * 60 * 1000).toISOString();  // 🔥 FOR TESTING, USING 1 MINUTES INSTEAD OF 24 HOURS
 
   console.log("⏱ Cutoff time:", cutoff);
 
