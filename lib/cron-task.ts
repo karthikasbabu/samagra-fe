@@ -7,23 +7,20 @@ export async function runCronTask() {
   console.log("⏰ Cron task started");
 
   // after 24 hours
-  //const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-const SLA_MINUTES = 10;          // 🔥 TESTING SLA
-const CRON_INTERVAL_MINUTES = 1; // cron runs every minute
+const SLA_HOURS = 24;
+  const CRON_INTERVAL_MINUTES = 1; // cron runs every minute
 
-const now = Date.now();
+  const now = Date.now();
 
-const upperBound = new Date(
-  now - SLA_MINUTES * 60 * 1000
-).toISOString();
+  const upperBound = new Date(
+    now - SLA_HOURS * 60 * 60 * 1000
+  ).toISOString();
 
-const lowerBound = new Date(
-  now - (SLA_MINUTES * 60 * 1000 + CRON_INTERVAL_MINUTES * 60 * 1000)
-).toISOString();
+  const lowerBound = new Date(
+    now - (SLA_HOURS * 60 * 60 * 1000 + CRON_INTERVAL_MINUTES * 60 * 1000)
+  ).toISOString();
 
-console.log("⏱ Escalation window:", lowerBound, "→", upperBound);
-
-
+  console.log("⏱ Escalation window:", lowerBound, "→", upperBound);
 
 
 const url =
