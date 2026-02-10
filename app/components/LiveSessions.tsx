@@ -48,7 +48,7 @@ export default function LiveSessions() {
   {/* Actual Banner Image */}
   <div className={styles.mainBannerWrapper}>
     <Image
-      src="/images/upcoming-program-banner.jpg"
+      src="/images/upcoming-program-banner.jpeg"
       alt="Upcoming Program Banner"
       width={1400}
       height={600}

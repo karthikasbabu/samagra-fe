@@ -278,8 +278,8 @@ export default function PsychometricTest() {
         className={`rounded-full px-4 py-2 text-xs font-medium text-white
           ${
             selectedJob === item
-              ? "bg-[#122b9c]"
-              : "bg-[#0A1B6F] hover:bg-[#122b9c]"
+              ? "bg-[#00BFFF]"
+              : "bg-[#0A1B6F] hover:bg-[#00A9FF]"
           }`}
       >
         {item}
