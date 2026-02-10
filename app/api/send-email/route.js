@@ -294,7 +294,7 @@ const candidateEmails = candidateEmailsRaw
   // 5️⃣ Send email to HR (existing logic)
   // -----------------------------
   const buffer = Buffer.from(await jdFile.arrayBuffer());
-const fromEmail = process.env.RESEND_FROM_EMAIL;
+const fromEmail = process.env.RESEND_FROM_EMAIL!;
 const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
 
   
