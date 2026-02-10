@@ -278,8 +278,8 @@ export default function PsychometricTest() {
         className={`rounded-full px-4 py-2 text-xs font-medium text-white
           ${
             selectedJob === item
-              ? "bg-[#122b9c]"
-              : "bg-[#0A1B6F] hover:bg-[#122b9c]"
+              ? "bg-[#00BFFF]"
+              : "bg-[#0A1B6F] hover:bg-[#00A9FF]"
           }`}
       >
         {item}
@@ -447,6 +447,11 @@ export default function PsychometricTest() {
           >
             {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
           </button>
+
+            <p className="mb-3 text-xs italic text-gray-400 mt-3">
+             To ensure a fair and reliable assessment process, the psychometric test includes monitoring mechanisms. Facial expressions are tracked during the test, and any attempt to close the browser or access the test from another browser or device will generate an alert. This helps reduce unfair practices and ensures genuine test outcomes.
+            </p>
+
         </div>
       </div>
 

@@ -142,7 +142,7 @@ export default function PsychometricPage() {
           hover:-translate-y-1 leading-relaxed"
       >
         <span className="transition-all duration-300 group-hover:tracking-wide">
-          Take Assessment
+          Purchase Assessment
         </span>
         <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-2" />
       </Link>

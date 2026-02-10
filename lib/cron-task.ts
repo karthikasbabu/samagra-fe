@@ -7,17 +7,31 @@ export async function runCronTask() {
   console.log("⏰ Cron task started");
 
   // after 24 hours
-  //const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const cutoff = new Date(Date.now() - 1 * 60 * 1000).toISOString();  // 🔥 FOR TESTING, USING 1 MINUTES INSTEAD OF 24 HOURS
+const SLA_HOURS = 24;
+  const CRON_INTERVAL_MINUTES = 1; // cron runs every minute
 
-  console.log("⏱ Cutoff time:", cutoff);
+  const now = Date.now();
+
+  const upperBound = new Date(
+    now - SLA_HOURS * 60 * 60 * 1000
+  ).toISOString();
+
+  const lowerBound = new Date(
+    now - (SLA_HOURS * 60 * 60 * 1000 + CRON_INTERVAL_MINUTES * 60 * 1000)
+  ).toISOString();
+
+  console.log("⏱ Escalation window:", lowerBound, "→", upperBound);
+
 
 const url =
   `${STRAPI_URL}/api/psychometric-requests?` +
   `populate=jd_file&` +
   `filters[acknowledged_at][$null]=true&` +
-  `filters[createdAt][$lte]=${cutoff}&` +
+  `filters[request_status][$eq]=submitted&` +
+   `filters[createdAt][$gt]=${lowerBound}&` +
+  `filters[createdAt][$lte]=${upperBound}`+
   `filters[vp_notified_at][$null]=true`;
+
 
   console.log("📡 Strapi URL:", url);
 

@@ -131,7 +131,14 @@ export async function sendVPEmail(data: {
   <tr>
     <td style="padding:0 20px 20px;color:#b91c1c;font-size:12px;">
       ⏰ Request created on
-      <strong>${new Date(data.createdAt).toLocaleString()}</strong><br/>
+      <strong>
+  ${new Date(data.createdAt).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  })}
+</strong>
+<br/>
       Immediate attention required.
     </td>
   </tr>
