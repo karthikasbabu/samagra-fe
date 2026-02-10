@@ -28,7 +28,7 @@ export default function ServicesPage() {
       icon: "/images/Space-logo.png",
     },
     {
-      title: "BCH (Buisness Coaching Hub)",
+      title: "BCH (Business Coaching Hub)",
       slug: "samagra-bch",
       icon: "/images/BCH-logo.png",
     },

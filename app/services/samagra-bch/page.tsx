@@ -32,7 +32,7 @@ export default function ELHPage() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-200"
             >
-             The ultimate learning community for all entrepreneurs. <br /> 
+             One Year Business Coaching Program for Entrepreneurs. <br /> 
              BCH is a one-year transformational journey designed for entrepreneurs to build and strengthen solid business foundations of business by giving them the skills, clarity, and network required for long-term success.
 
             </motion.p>

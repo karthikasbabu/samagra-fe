@@ -98,7 +98,7 @@ const FlagshipPrograms = () => {
             priority
             sizes="(max-width: 600px) 180px, (max-width: 900px) 240px, 400px"
           />
-          <p>The Ultimate Learning Community for All Entrepreneurs.</p>
+          <p>One Year Business Coaching Program for Entrepreneurs.</p>
           <Link href="/services/samagra-bch"
           aria-label="Learn more about Business Coaching Hub">
             <span className={styles.btn}>
