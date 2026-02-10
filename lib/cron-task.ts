@@ -16,8 +16,10 @@ const url =
   `${STRAPI_URL}/api/psychometric-requests?` +
   `populate=jd_file&` +
   `filters[acknowledged_at][$null]=true&` +
+  `filters[request_status][$eq]=submitted&` +
   `filters[createdAt][$lte]=${cutoff}&` +
   `filters[vp_notified_at][$null]=true`;
+
 
   console.log("📡 Strapi URL:", url);
 
