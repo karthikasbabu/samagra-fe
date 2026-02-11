@@ -200,10 +200,6 @@ jobs:
             IMAGE="registry.digitalocean.com/ni-reg-01/samagra-fe:dev"
 
             cd $CODE_DIR
-            git fetch origin
-            git checkout develop
-            git pull origin develop
-
             ENV_FILE="$CODE_DIR/.env"
 
             docker pull $IMAGE
