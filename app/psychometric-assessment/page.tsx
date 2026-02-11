@@ -222,15 +222,26 @@ export default function PsychometricTest() {
     <section className="w-full bg-white px-4 py-10 md:py-16 mb-25">
       <div className="mx-auto max-w-5xl">
         {/* Logo */}
-        <div className="mb-6 flex justify-center">
-          <Image
-            src="/images/PT Logo.png"
-            alt="Psychometric Test"
-            width={160}
-            height={60}
-            priority
-          />
-        </div>
+        <div className="mb-6 flex justify-center items-center gap-3">
+  {/* Favicon */}
+  <Image
+    src="/images/favicon.png"
+    alt="Samagra Favicon"
+    width={32}
+    height={32}
+    priority
+  />
+
+  {/* PT Logo */}
+  <Image
+    src="/images/PT Logo.png"
+    alt="Psychometric Test"
+    width={160}
+    height={60}
+    priority
+  />
+</div>
+
 
         <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:p-10">
           {/* Centered Heading */}
@@ -450,6 +461,8 @@ export default function PsychometricTest() {
 
             <p className="mb-3 text-xs italic text-gray-400 mt-3">
              To ensure a fair and reliable assessment process, the psychometric test includes monitoring mechanisms. Facial expressions are tracked during the test, and any attempt to close the browser or access the test from another browser or device will generate an alert. This helps reduce unfair practices and ensures genuine test outcomes.
+             <br/>
+             *The test is applicable only through laptop
             </p>
 
         </div>

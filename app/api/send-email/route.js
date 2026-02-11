@@ -348,6 +348,13 @@ export async function POST(req) {
     if (contentType.includes("multipart/form-data")) {
       return handlePsychometricEmail(req);
     } 
+    
+    // Get fromEmail for contact form emails
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+    if (!fromEmail) {
+      throw new Error("Missing RESEND_FROM_EMAIL environment variable");
+    }
+    
     const body = await req.json();
     console.log("CONTACT FORM PAYLOAD:", body);
 
