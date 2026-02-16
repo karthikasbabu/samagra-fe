@@ -1,11 +1,22 @@
 "use client";
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 
 function PaymentContent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
+
   const orderId = searchParams.get("order_id");
+
+  useEffect(() => {
+    // Redirect after 5 seconds
+    const timer = setTimeout(() => {
+      router.push("/services/psychometric-test");
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-white">
@@ -22,8 +33,12 @@ function PaymentContent() {
           {orderId || "Processing..."}
         </p>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 mb-3">
           Our team will process your psychometric assessments shortly.
+        </p>
+
+        <p className="text-xs text-gray-400">
+          You will be redirected automatically...
         </p>
       </div>
     </div>
