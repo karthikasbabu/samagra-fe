@@ -1,8 +1,9 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function PaymentSuccess() {
+function PaymentContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("order_id");
 
@@ -18,7 +19,7 @@ export default function PaymentSuccess() {
         </p>
 
         <p className="font-semibold text-blue-700 mb-4">
-          {orderId}
+          {orderId || "Processing..."}
         </p>
 
         <p className="text-sm text-gray-500">
@@ -26,5 +27,13 @@ export default function PaymentSuccess() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function PaymentSuccess() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PaymentContent />
+    </Suspense>
   );
 }
