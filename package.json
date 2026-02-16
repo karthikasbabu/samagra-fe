@@ -11,6 +11,7 @@
   "dependencies": {
     "@n8n/chat": "^0.64.0",
     "cashfree-dropjs": "^1.1.5",
+    "cashfree-pg": "^5.1.0",
     "cashfree-pg-sdk-nodejs": "^2.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

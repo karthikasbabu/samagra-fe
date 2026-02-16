@@ -56,10 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   header { position:relative; height:100vh; overflow:hidden; }
 `}} />
         {/* Cashfree Script */}
-        <Script
-          src="https://sdk.cashfree.com/js/ui/2.0.0/cashfree.sandbox.js"
-          strategy="beforeInteractive"
-        />
+       <script
+  src="https://sdk.cashfree.com/js/v3/cashfree.js"
+  defer
+></script>
       </head>
 
       <body className="bg-white text-gray-900">
