@@ -4,22 +4,96 @@ export async function POST(req) {
   try {
     const body = await req.json();
 
-    console.log("🔥 Cashfree Webhook Received:", body);
+    console.log("🔥 FULL CASHFREE WEBHOOK:", body);
 
-    // Example: Only handle successful payments
-    if (body.type === "PAYMENT_SUCCESS_WEBHOOK") {
-      const orderId = body.data?.order?.order_id;
-      const paymentStatus = body.data?.payment?.payment_status;
+    // Support both old & new formats safely
+    if (
+      body.type === "PAYMENT_SUCCESS_WEBHOOK" ||
+      body.event_type === "PAYMENT_SUCCESS"
+    ) {
+      const orderId =
+        body.data?.order?.order_id || body.data?.order_id;
 
-      console.log("✅ Payment Success for Order:", orderId);
-      console.log("Status:", paymentStatus);
+      if (!orderId) {
+        return NextResponse.json({ status: "no order id" });
+      }
 
-      // 👉 You will call Strapi here later
+      /* ===================================================
+         1️⃣ Find Strapi Record
+      =================================================== */
+
+      const findResponse = await fetch(
+        `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=*`,
+        {
+          headers: {
+            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+          },
+        }
+      );
+
+      const findData = await findResponse.json();
+
+      if (!findData.data || findData.data.length === 0) {
+        console.log("⚠️ No matching Strapi record found");
+        return NextResponse.json({ status: "record not found" });
+      }
+
+      const record = findData.data[0];
+      const recordId = record.id;
+      const details = record.attributes;
+
+      /* ===================================================
+         2️⃣ Update Payment Status
+      =================================================== */
+
+      await fetch(
+        `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+          },
+          body: JSON.stringify({
+            data: {
+              payment_status: "paid",
+            },
+          }),
+        }
+      );
+
+      console.log("🎉 Payment marked as PAID");
+
+      /* ===================================================
+         3️⃣ Call /api/send-email with REAL data
+      =================================================== */
+
+      await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "payment_webhook",
+
+          job_function: details.job_function,
+          other_job_function: details.other_job_function,
+          client_name: details.client_name,
+          company_name: details.company_name,
+          designation: details.designation,
+          location: details.location,
+          contact_number: details.contact_number,
+          email: details.email,
+          number_of_employees: details.number_of_employees,
+          candidate_emails: details.candidate_emails,
+        }),
+      });
+
+      console.log("📧 /api/send-email triggered successfully");
     }
 
-    return NextResponse.json({ status: "received" });
+    return NextResponse.json({ status: "ok" });
+
   } catch (error) {
-    console.error("❌ Webhook error:", error);
+    console.error("❌ Webhook Error:", error);
     return NextResponse.json({ error: "failed" }, { status: 500 });
   }
 }

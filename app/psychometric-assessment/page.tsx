@@ -157,15 +157,28 @@ return newErrors.length === 0;
       .map((e) => e.trim())
       .filter((e) => e.length > 0);
 
+    // ✅ CREATE FORM DATA
+    const formData = new FormData();
+
+    formData.append("jd_file", jdFile as File);
+
+    formData.append(
+      "candidateEmails",
+      JSON.stringify(emails)
+    );
+
+    formData.append(
+      "clientDetails",
+      JSON.stringify(clientDetails)
+    );
+
+    formData.append("job_function", jobInput);
+    formData.append("other_job_function", selectedJob === "Others" ? jobInput : "");
+
+    // ❗ DO NOT set Content-Type header
     const res = await fetch("/api/create-order", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        candidateEmails: emails,
-        clientDetails,
-      }),
+      body: formData,
     });
 
     const data = await res.json();
@@ -176,17 +189,16 @@ return newErrors.length === 0;
       return;
     }
 
+    const cashfree = new (window as any).Cashfree({
+      mode: process.env.NEXT_PUBLIC_CASHFREE_ENV === "production"
+        ? "production"
+        : "sandbox",
+    });
 
-const cashfree = new (window as any).Cashfree({
-  mode: "sandbox",
-});
-
-cashfree.checkout({
-  paymentSessionId: data.payment_session_id,
-  redirectTarget: "_self",
-});
-
-
+    cashfree.checkout({
+      paymentSessionId: data.payment_session_id,
+      redirectTarget: "_self",
+    });
 
   } catch (err) {
     console.error(err);
@@ -195,7 +207,6 @@ cashfree.checkout({
     setIsSubmitting(false);
   }
 };
-
 
  
 

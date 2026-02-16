@@ -335,7 +335,6 @@ await resend.emails.send({
 
 export async function POST(req) {
   try {
-        // 🔍 DEBUG ENV VARIABLES (TEMPORARY)
     console.log("STRAPI_URL:", process.env.STRAPI_URL);
     console.log(
       "STRAPI_API_TOKEN exists:",
@@ -344,19 +343,77 @@ export async function POST(req) {
 
     const contentType = req.headers.get("content-type") || "";
 
-    // 🔹 Psychometric form (multipart/form-data)
+    /* =====================================================
+       1️⃣ Psychometric Form (multipart/form-data)
+    ====================================================== */
     if (contentType.includes("multipart/form-data")) {
       return handlePsychometricEmail(req);
-    } 
-    
-    // Get fromEmail for contact form emails
+    }
+
+    /* =====================================================
+       2️⃣ Parse JSON Body ONCE
+    ====================================================== */
+    const body = await req.json();
+    console.log("JSON BODY RECEIVED:", body);
+
+    /* =====================================================
+       3️⃣ PAYMENT WEBHOOK EMAIL TRIGGER
+    ====================================================== */
+    if (body.source === "payment_webhook") {
+      console.log("📧 Triggering HR email from payment webhook");
+
+      const {
+        job_function,
+        other_job_function,
+        client_name,
+        company_name,
+        designation,
+        location,
+        contact_number,
+        email,
+        number_of_employees,
+        candidate_emails,
+      } = body;
+
+      const fromEmail = process.env.RESEND_FROM_EMAIL;
+      const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+
+      if (!fromEmail || !adminEmails) {
+        throw new Error("Missing email environment variables");
+      }
+
+      await resend.emails.send({
+        from: fromEmail,
+        to: adminEmails.split(","),
+        subject: "New Paid Psychometric Assessment Request",
+        html: psychometricHrEmailTemplate({
+          jobFunction: job_function,
+          otherJobFunction: other_job_function,
+          clientName: client_name,
+          companyName: company_name,
+          designation,
+          location,
+          contactNumber: contact_number,
+          email,
+          numberOfEmployees: number_of_employees,
+          candidateEmails: candidate_emails,
+          jdFileName: "JD already uploaded in system",
+        }),
+      });
+
+      console.log("✅ HR email sent after payment");
+
+      return NextResponse.json({ success: true });
+    }
+
+    /* =====================================================
+       4️⃣ CONTACT FORM LOGIC (with reCAPTCHA)
+    ====================================================== */
+
     const fromEmail = process.env.RESEND_FROM_EMAIL;
     if (!fromEmail) {
       throw new Error("Missing RESEND_FROM_EMAIL environment variable");
     }
-    
-    const body = await req.json();
-    console.log("CONTACT FORM PAYLOAD:", body);
 
     const {
       firstName,
@@ -367,7 +424,6 @@ export async function POST(req) {
       recaptchaToken,
     } = body;
 
-    // ❌ Missing reCAPTCHA token
     if (!recaptchaToken) {
       return NextResponse.json(
         { error: "Missing reCAPTCHA token" },
@@ -375,40 +431,32 @@ export async function POST(req) {
       );
     }
 
-    // 🔐 Verify reCAPTCHA with Google
     const recaptchaResult = await verifyRecaptcha(recaptchaToken);
 
-    console.log(
-  "RECAPTCHA FULL RESULT:",
-  JSON.stringify(recaptchaResult, null, 2)
-);
-
     if (!recaptchaResult.success) {
-  return NextResponse.json(
-    { error: "Spam detected" },
-    { status: 403 }
-  );
-}
+      return NextResponse.json(
+        { error: "Spam detected" },
+        { status: 403 }
+      );
+    }
 
-if (recaptchaResult.score < 0.5) {
-  return NextResponse.json(
-    { error: "Low trust score" },
-    { status: 403 }
-  );
-}
+    if (recaptchaResult.score < 0.5) {
+      return NextResponse.json(
+        { error: "Low trust score" },
+        { status: 403 }
+      );
+    }
 
-if (
-  recaptchaResult.action &&
-  recaptchaResult.action !== "contact_form"
-) {
-  return NextResponse.json(
-    { error: "Invalid reCAPTCHA action" },
-    { status: 403 }
-  );
-}
+    if (
+      recaptchaResult.action &&
+      recaptchaResult.action !== "contact_form"
+    ) {
+      return NextResponse.json(
+        { error: "Invalid reCAPTCHA action" },
+        { status: 403 }
+      );
+    }
 
-
-    // ❌ Validate required fields
     if (!firstName || !lastName || !email || !message) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -416,7 +464,7 @@ if (
       );
     }
 
-    // 1️⃣ Send email to admin
+    // 1️⃣ Send admin email
     const { error: adminError } = await resend.emails.send({
       from: fromEmail,
       to: [
@@ -443,20 +491,19 @@ if (
       );
     }
 
-    // 2️⃣ Send confirmation email to user
+    // 2️⃣ Send user confirmation
     const { error: userError } = await resend.emails.send({
       from: fromEmail,
       to: [email],
       subject: "Thank you for contacting Samagra!",
       html: `
         <h2>Hi ${firstName}!</h2>
-        <p>Thank you for reaching out to <strong>Samagra Progressive Learning Solutions Pvt. Ltd.</strong>.</p>
-        <p>We’ve received your message and our team will get back to you shortly.</p>
-        <p style="margin-top:16px;">Here’s a copy of your message:</p>
-        <blockquote style="border-left:4px solid #ccc; padding-left:12px; color:#555;">
+        <p>Thank you for contacting Samagra.</p>
+        <p>We’ve received your message and will respond shortly.</p>
+        <blockquote style="border-left:4px solid #ccc;padding-left:12px;">
           ${message}
         </blockquote>
-        <p style="margin-top:16px;">Best regards,<br/>The Samagra Team</p>
+        <p>Best regards,<br/>Samagra Team</p>
       `,
     });
 
@@ -469,6 +516,7 @@ if (
     }
 
     return NextResponse.json({ success: true });
+
   } catch (err) {
     console.error("Contact API error:", err);
 
@@ -476,7 +524,6 @@ if (
       {
         error: "Email failed",
         debug: err?.message || "Unknown error",
-        stack: err?.stack || "",
       },
       { status: 500 }
     );
