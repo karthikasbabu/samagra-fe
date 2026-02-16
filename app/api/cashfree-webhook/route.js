@@ -39,8 +39,8 @@ export async function POST(req) {
       }
 
       const record = findData.data[0];
-      const recordId = record.id;
-      const details = record.attributes;
+const recordId = record.id;
+const details = record; // ✅ STRAPI V4 FIX
 
       /* ===================================================
          2️⃣ Update Payment Status
