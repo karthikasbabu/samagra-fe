@@ -64,6 +64,9 @@ export default function PsychometricTest() {
       [name]: value,
     }));
   };
+const [candidateCount, setCandidateCount] = useState(0);
+const [pricePerUnit, setPricePerUnit] = useState(0);
+const [totalAmount, setTotalAmount] = useState(0);
 
   const handleSubmit = async () => {
     const newErrors: string[] = [];
@@ -135,67 +138,66 @@ export default function PsychometricTest() {
     }
 
     setErrors(newErrors);
-
-    // BUG FIX: Only proceed if no errors
-    if (newErrors.length > 0) return;
-
-    await submitPsychometricForm();
+return newErrors.length === 0;
   };
 
-  const submitPsychometricForm = async () => {
-    setIsSubmitting(true);
 
-    try {
-      const formData = new FormData();
+  const handlePayment = async () => {
+  setIsSubmitting(true);
 
-      formData.append("candidate_mode", "single");
-      if (selectedJob === "Others") {
-  formData.append("job_function", "Others");
-  formData.append("other_job_function", jobInput.trim());
-} else {
-  formData.append("job_function", jobInput);
-}
+  const isValid = await handleSubmit();
+  if (!isValid) {
+    setIsSubmitting(false);
+    return;
+  }
 
-      
-      // BUG FIX: Use state values instead of DOM queries
-      formData.append("client_name", clientDetails.client_name);
-      formData.append("company_name", clientDetails.company_name);
-      formData.append("designation", clientDetails.designation);
-      formData.append("location", clientDetails.location);
-      formData.append("contact_number", clientDetails.contact_number);
-      formData.append("email", clientDetails.email);
-      formData.append("number_of_employees", clientDetails.number_of_employees);
-      
-      // BUG FIX: Properly format candidate emails
-      formData.append(
-        "candidate_emails",
-        JSON.stringify(candidateEmail.split(",").map((e) => e.trim()))
-      );
-      formData.append("jd_file", jdFile as File);
+  try {
+    const emails = candidateEmail
+      .split(",")
+      .map((e) => e.trim())
+      .filter((e) => e.length > 0);
 
-      const res = await fetch("/api/send-email", {
-        method: "POST",
-        body: formData,
-      });
+    const res = await fetch("/api/create-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        candidateEmails: emails,
+        clientDetails,
+      }),
+    });
 
-      if (!res.ok) {
-        const errorText = await res.text();
-        console.error("Submission error:", errorText);
-        alert("Submission failed. Please try again later.");
-        return;
-      }
+    const data = await res.json();
 
-      // BUG FIX: Only show popup on successful submission
-      const responseData = await res.json();
-      console.log("Submission successful:", responseData);
-      setShowPopup(true);
-    } catch (error) {
-      console.error("Network error:", error);
-      alert("Network error. Please check your connection and try again.");
-    } finally {
+    if (!res.ok) {
+      alert("Payment initialization failed");
       setIsSubmitting(false);
+      return;
     }
-  };
+
+
+const cashfree = new (window as any).Cashfree({
+  mode: "sandbox",
+});
+
+cashfree.checkout({
+  paymentSessionId: data.payment_session_id,
+  redirectTarget: "_self",
+});
+
+
+
+  } catch (err) {
+    console.error(err);
+    alert("Something went wrong");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+
+ 
 
   const resetForm = () => {
     // BUG FIX: Reset all state variables
@@ -437,8 +439,58 @@ export default function PsychometricTest() {
               className="input-field w-full"
               placeholder="Enter Candidate email"
               value={candidateEmail}
-              onChange={(e) => setCandidateEmail(e.target.value)}
+              onChange={(e) => {
+  const value = e.target.value;
+  setCandidateEmail(value);
+
+  const emails = value
+    .split(",")
+    .map((email) => email.trim())
+    .filter((email) => email.length > 0);
+
+  const validEmails = emails.filter((email) => emailRegex.test(email));
+
+  const count = validEmails.length;
+  setCandidateCount(count);
+
+  if (count > 0) {
+    const price = count >= 5 ? 650 : 850;
+    setPricePerUnit(price);
+    setTotalAmount(count * price);
+  } else {
+    setPricePerUnit(0);
+    setTotalAmount(0);
+  }
+}}
+
             />
+
+            {candidateCount > 0 && (
+  <div className="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
+    <h3 className="text-sm font-semibold text-[#0A1B6F] mb-2">
+      Pricing Summary
+    </h3>
+
+    <p className="text-sm text-gray-700">
+      Number of Assessments: <strong>{candidateCount}</strong>
+    </p>
+
+    <p className="text-sm text-gray-700">
+      Price per Assessment: <strong>₹{pricePerUnit}</strong>
+    </p>
+
+    <p className="mt-2 text-base font-bold text-[#0A1B6F]">
+      Total Payable Amount: ₹{totalAmount}
+    </p>
+
+    {candidateCount >= 5 && (
+      <p className="mt-1 text-xs text-green-600">
+        🎉 Bulk discount applied (₹650 per assessment)
+      </p>
+    )}
+  </div>
+)}
+
           </div>
 
           {/* Errors */}
@@ -452,11 +504,11 @@ export default function PsychometricTest() {
 
           {/* Submit */}
           <button
-            onClick={handleSubmit}
+            onClick={handlePayment}
             disabled={isSubmitting}
             className="rounded-full bg-[#0A1B6F] px-10 py-3 text-sm font-semibold text-white hover:bg-[#122b9c] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
+            {isSubmitting ? "PROCESSING..." : "PROCEED TO PAYMENT"}
           </button>
 
             <p className="mb-3 text-xs italic text-gray-400 mt-3">
