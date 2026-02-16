@@ -26,9 +26,8 @@ export async function POST(req) {
         customer_phone: clientDetails.contact_number,
       },
       order_meta: {
-        return_url:
-          "http://localhost:3000/payment-success?order_id={order_id}",
-      },
+  return_url: `${process.env.NEXT_PUBLIC_BASE_URL}/payment-success?order_id={order_id}`,
+},
     };
 
     const response = await fetch(
