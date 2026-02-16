@@ -163,8 +163,19 @@ function psychometricHrEmailTemplate({
         <h3 style="margin:0 0 12px;color:#1a1a5e;font-size:14px;border-bottom:1px solid #1a1a5e;">
           Candidate Details
         </h3>
-        <div style="background:#1a1a5e;color:#fff;padding:15px;border-radius:6px;font-size:14px;">
-          ${candidateEmails.map(e => `• ${e}`).join("<br/>")}
+        <div style="background:#1a1a5e;color:#ffff;padding:15px;border-radius:6px;font-size:14px;">
+         ${candidateEmails
+  .map(
+    (e) => `
+      <div style="margin-bottom:6px;">
+        <a href="mailto:${e}" 
+           style="color:#ffffff;text-decoration:none;">
+          • ${e}
+        </a>
+      </div>
+    `
+  )
+  .join("")}
         </div>
       </div>
     </td>
@@ -360,51 +371,63 @@ export async function POST(req) {
        3️⃣ PAYMENT WEBHOOK EMAIL TRIGGER
     ====================================================== */
     if (body.source === "payment_webhook") {
-      console.log("📧 Triggering HR email from payment webhook");
+  console.log("📧 Triggering HR email from payment webhook");
 
-      const {
-        job_function,
-        other_job_function,
-        client_name,
-        company_name,
-        designation,
-        location,
-        contact_number,
-        email,
-        number_of_employees,
-        candidate_emails,
-      } = body;
+  const {
+    job_function,
+    other_job_function,
+    client_name,
+    company_name,
+    designation,
+    location,
+    contact_number,
+    email,
+    number_of_employees,
+    candidate_emails,
+    jd_file_buffer,
+    jd_file_name,
+  } = body;
 
-      const fromEmail = process.env.RESEND_FROM_EMAIL;
-      const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
 
-      if (!fromEmail || !adminEmails) {
-        throw new Error("Missing email environment variables");
-      }
+  if (!fromEmail || !adminEmails) {
+    throw new Error("Missing email environment variables");
+  }
 
-      await resend.emails.send({
-        from: fromEmail,
-        to: adminEmails.split(","),
-        subject: "New Paid Psychometric Assessment Request",
-        html: psychometricHrEmailTemplate({
-          jobFunction: job_function,
-          otherJobFunction: other_job_function,
-          clientName: client_name,
-          companyName: company_name,
-          designation,
-          location,
-          contactNumber: contact_number,
-          email,
-          numberOfEmployees: number_of_employees,
-          candidateEmails: candidate_emails,
-          jdFileName: "JD already uploaded in system",
-        }),
-      });
+  const attachments = jd_file_buffer
+    ? [
+        {
+          filename: jd_file_name || "JobDescription.pdf",
+          content: Buffer.from(jd_file_buffer, "base64"),
+        },
+      ]
+    : [];
 
-      console.log("✅ HR email sent after payment");
+  await resend.emails.send({
+    from: fromEmail,
+    to: adminEmails.split(","),
+    subject: "New Paid Psychometric Assessment Request",
+    html: psychometricHrEmailTemplate({
+      jobFunction: job_function,
+      otherJobFunction: other_job_function,
+      clientName: client_name,
+      companyName: company_name,
+      designation,
+      location,
+      contactNumber: contact_number,
+      email,
+      numberOfEmployees: number_of_employees,
+      candidateEmails: candidate_emails,
+      jdFileName: jd_file_name || "Attached Below",
+    }),
+    attachments,
+  });
 
-      return NextResponse.json({ success: true });
-    }
+  console.log("✅ HR email sent after payment (with attachment)");
+
+  return NextResponse.json({ success: true });
+}
 
     /* =====================================================
        4️⃣ CONTACT FORM LOGIC (with reCAPTCHA)
