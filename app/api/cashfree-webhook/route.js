@@ -39,30 +39,39 @@ export async function POST(req) {
       }
 
       const record = findData.data[0];
-const recordId = record.id;
-const details = record; // ✅ STRAPI V4 FIX
+const documentId = record.documentId;
+const details = record; 
 
       /* ===================================================
          2️⃣ Update Payment Status
       =================================================== */
 
-      await fetch(
-        `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-          },
-          body: JSON.stringify({
-            data: {
-              payment_status: "paid",
-            },
-          }),
-        }
-      );
+    const updateResponse = await fetch(
+  `${process.env.STRAPI_URL}/api/psychometric-requests/${documentId}`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+    },
+    body: JSON.stringify({
+      data: {
+        payment_status: "paid",
+      },
+    }),
+  }
+);
 
-      console.log("🎉 Payment marked as PAID");
+const updateData = await updateResponse.json();
+console.log("STRAPI UPDATE RESPONSE:", updateData);
+
+if (!updateResponse.ok) {
+  console.error("❌ STRAPI UPDATE FAILED:", updateData);
+  return NextResponse.json({ error: "Strapi update failed" });
+}
+
+console.log("🎉 Payment marked as PAID in Strapi");
+
 
       /* ===================================================
          3️⃣ Call /api/send-email with REAL data
