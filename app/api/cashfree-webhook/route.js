@@ -42,6 +42,23 @@ export async function POST(req) {
 const documentId = record.documentId;
 const details = record; 
 
+const jdFile = record.jd_file;
+
+let jdBuffer = null;
+let jdFileName = null;
+
+if (jdFile && jdFile.url) {
+  const fileUrl =
+    jdFile.url.startsWith("http")
+      ? jdFile.url
+      : `${process.env.STRAPI_URL}${jdFile.url}`;
+
+  const fileRes = await fetch(fileUrl);
+  jdBuffer = Buffer.from(await fileRes.arrayBuffer());
+  jdFileName = jdFile.name || "JobDescription.pdf";
+}
+
+
       /* ===================================================
          2️⃣ Update Payment Status
       =================================================== */
@@ -93,6 +110,8 @@ console.log("🎉 Payment marked as PAID in Strapi");
           email: details.email,
           number_of_employees: details.number_of_employees,
           candidate_emails: details.candidate_emails,
+          jd_file_buffer: jdBuffer?.toString("base64"),
+          jd_file_name: jdFileName,
         }),
       });
 
