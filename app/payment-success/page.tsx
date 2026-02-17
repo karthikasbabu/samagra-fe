@@ -26,6 +26,7 @@ function PaymentContent() {
         const data = await res.json();
 
         if (data.payment_status === "paid") {
+          sessionStorage.removeItem("psychometricForm");
           setStatus("success");
 
           // ✅ Redirect only if payment is actually paid

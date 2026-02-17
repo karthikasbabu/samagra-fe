@@ -2,6 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+
 
 const JOB_FUNCTIONS = [
   "Sales",
@@ -26,6 +30,11 @@ export default function PsychometricTest() {
   const [showPopup, setShowPopup] = useState(false);
   const [candidateEmail, setCandidateEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  
 
   // BUG FIX: Controlled components for all client details
   const [clientDetails, setClientDetails] = useState({
@@ -37,6 +46,61 @@ export default function PsychometricTest() {
     email: "",
     number_of_employees: "",
   });
+
+  useEffect(() => {
+  const cameFromCashfree = sessionStorage.getItem("cashfree_redirect");
+
+  if (!cameFromCashfree) {
+    setIsLoaded(true);
+    return;
+  }
+
+  const saved = sessionStorage.getItem("psychometricForm");
+
+  if (saved) {
+    const parsed = JSON.parse(saved);
+
+    setSelectedJob(parsed.selectedJob || "");
+    setJobInput(parsed.jobInput || "");
+    setCandidateEmail(parsed.candidateEmail || "");
+    setClientDetails(parsed.clientDetails || {
+      client_name: "",
+      company_name: "",
+      designation: "",
+      location: "",
+      contact_number: "",
+      email: "",
+      number_of_employees: "",
+    });
+  }
+
+  // ✅ IMPORTANT: clear the flag
+  sessionStorage.removeItem("cashfree_redirect");
+
+  setIsLoaded(true);
+
+}, []);
+
+
+
+useEffect(() => {
+  if (!isLoaded) return;
+
+  const formState = {
+    selectedJob,
+    jobInput,
+    candidateEmail,
+    clientDetails,
+  };
+
+  sessionStorage.setItem(
+    "psychometricForm",
+    JSON.stringify(formState)
+  );
+}, [selectedJob, jobInput, candidateEmail, clientDetails, isLoaded]);
+
+
+
 
   const handleJobSelect = (job: string) => {
     setSelectedJob(job);
@@ -210,6 +274,9 @@ formData.append(
       setIsSubmitting(false);
       return;
     }
+
+    // 🔥 ADD THIS
+    sessionStorage.setItem("cashfree_redirect", "true");
 
     const cashfree = new (window as any).Cashfree({
       mode: process.env.NEXT_PUBLIC_CASHFREE_ENV === "production"
