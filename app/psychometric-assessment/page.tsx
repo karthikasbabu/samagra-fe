@@ -124,14 +124,28 @@ const [totalAmount, setTotalAmount] = useState(0);
     }
 
     if (!candidateEmail) {
-      newErrors.push("Candidate email is required");
-    } else {
-      const candidateEmails = candidateEmail.split(",").map((e) => e.trim());
-      const invalidEmails = candidateEmails.filter((e) => !emailRegex.test(e));
-      if (invalidEmails.length > 0) {
-        newErrors.push("Enter valid candidate email address(es)");
-      }
-    }
+  newErrors.push("Candidate email is required");
+} else {
+  const candidateEmails = candidateEmail
+    .split(",")
+    .map((e) => e.trim())
+    .filter((e) => e.length > 0);
+
+  // 1️⃣ Check invalid format
+  const invalidEmails = candidateEmails.filter((e) => !emailRegex.test(e));
+  if (invalidEmails.length > 0) {
+    newErrors.push("Enter valid candidate email address(es)");
+  }
+
+  // 2️⃣ Check duplicates
+  const normalizedEmails = candidateEmails.map(e => e.toLowerCase());
+  const uniqueEmails = new Set(normalizedEmails);
+
+  if (uniqueEmails.size !== candidateEmails.length) {
+    newErrors.push("Duplicate candidate email IDs are not allowed");
+  }
+}
+
 
     if (!jdFile) {
       newErrors.push("Job description file is required");
@@ -172,8 +186,16 @@ return newErrors.length === 0;
       JSON.stringify(clientDetails)
     );
 
-    formData.append("job_function", jobInput);
-    formData.append("other_job_function", selectedJob === "Others" ? jobInput : "");
+    formData.append(
+  "job_function",
+  selectedJob === "Others" ? "Others" : selectedJob
+);
+
+formData.append(
+  "other_job_function",
+  selectedJob === "Others" ? jobInput : ""
+);
+
 
     // ❗ DO NOT set Content-Type header
     const res = await fetch("/api/create-order", {
@@ -522,6 +544,11 @@ return newErrors.length === 0;
             {isSubmitting ? "PROCESSING..." : "PROCEED TO PAYMENT"}
           </button>
 
+<h2 className="mb-3 italic text-gray-400 mt-3">Pricing Details:</h2>
+<p className="mb-3 text-xs italic text-gray-400 mt-3">
+            * ₹850 per assessment (Single Test) <br/>
+* ₹650 per assessment (Bulk – 5 tests & above)
+            </p> 
             <p className="mb-3 text-xs italic text-gray-400 mt-3">
              To ensure a fair and reliable assessment process, the psychometric test includes monitoring mechanisms. Facial expressions are tracked during the test, and any attempt to close the browser or access the test from another browser or device will generate an alert. This helps reduce unfair practices and ensures genuine test outcomes.
              <br/>
