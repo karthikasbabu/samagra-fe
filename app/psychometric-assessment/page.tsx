@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+
 import { useRouter } from "next/navigation";
 
 
@@ -31,7 +31,6 @@ export default function PsychometricTest() {
   const [candidateEmail, setCandidateEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const searchParams = useSearchParams();
   const router = useRouter();
 
   
