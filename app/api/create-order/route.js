@@ -85,6 +85,13 @@ export async function POST(req) {
       }
     );
 
+
+// ✅ DEFINE FIRST
+const strapiData = await strapiResponse.json();
+
+// ✅ THEN LOG
+console.log("🔥 STRAPI RESPONSE DATA:", strapiData);
+
     if (!strapiResponse.ok) {
       const err = await strapiResponse.text();
       console.error("Strapi Error:", err);

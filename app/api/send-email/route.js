@@ -239,67 +239,7 @@ const candidateEmails = candidateEmailsRaw
     return NextResponse.json({ error: "JD file missing" }, { status: 400 });
   }
 
-  // -----------------------------
-  // 3️⃣ Upload JD to Strapi (Media)
-  // -----------------------------
-  const uploadForm = new FormData();
-  uploadForm.append("files", jdFile);
-
-  const uploadRes = await fetch(
-    `${process.env.STRAPI_URL}/api/upload`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-      },
-      body: uploadForm,
-    }
-  );
-
-  if (!uploadRes.ok) {
-    const err = await uploadRes.text();
-    throw new Error("JD upload failed: " + err);
-  }
-
-  const uploadedFiles = await uploadRes.json();
-  const jdMediaId = uploadedFiles[0].id;
-
-  // -----------------------------
-  // 4️⃣ Create PsychometricRequest in Strapi
-  // -----------------------------
-  const createRes = await fetch(
-    `${process.env.STRAPI_URL}/api/psychometric-requests`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-      },
-      body: JSON.stringify({
-        data: {
-          candidate_mode: "single",
-          job_function: jobFunction,
-          other_job_function: jobFunction === "Others" ? otherJobFunction : null,
-          client_name: clientName,
-          company_name: companyName,
-          designation,
-          location,
-          contact_number: contactNumber,
-          number_of_employees: numberOfEmployees,
-          email,
-          candidate_emails: candidateEmails,
-          request_status: "submitted",
-          jd_file: jdMediaId,
-        },
-      }),
-    }
-  );
-
-  if (!createRes.ok) {
-    const err = await createRes.json();
-    console.error("Strapi create error:", err);
-    throw new Error("Failed to create psychometric request");
-  }
+  
 
   // -----------------------------
   // 5️⃣ Send email to HR (existing logic)
