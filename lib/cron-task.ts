@@ -29,7 +29,7 @@ const url =
   `filters[acknowledged_at][$null]=true&` +
   `filters[request_status][$eq]=submitted&` +
    `filters[createdAt][$gt]=${lowerBound}&` +
-  `filters[createdAt][$lte]=${upperBound}`+
+  `filters[createdAt][$lte]=${upperBound}&`+
   `filters[vp_notified_at][$null]=true`;
 
 

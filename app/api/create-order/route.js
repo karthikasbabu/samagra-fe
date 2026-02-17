@@ -8,6 +8,8 @@ export async function POST(req) {
 
     console.log("STRAPI TOKEN:", process.env.STRAPI_API_TOKEN);
 
+    console.log("REQUEST STATUS BEING SENT:", "draft");
+
     const jdFile = formData.get("jd_file");
     const candidateEmails = JSON.parse(formData.get("candidateEmails"));
     const clientDetails = JSON.parse(formData.get("clientDetails"));
@@ -60,7 +62,8 @@ export async function POST(req) {
         body: JSON.stringify({
   data: {
     order_id: orderId,              
-    payment_status: "pending",      
+    request_status: "draft",
+    payment_status: "pending",   
     amount: totalAmount,      
 
     candidate_mode:
@@ -76,7 +79,6 @@ export async function POST(req) {
     number_of_employees: Number(clientDetails.number_of_employees),
     email: clientDetails.email,
     candidate_emails: candidateEmails,
-    request_status: "submitted",
     jd_file: fileId,
   },
 }),

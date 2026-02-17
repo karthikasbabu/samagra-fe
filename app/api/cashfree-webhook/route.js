@@ -73,8 +73,9 @@ if (jdFile && jdFile.url) {
     },
     body: JSON.stringify({
       data: {
-        payment_status: "paid",
-      },
+    payment_status: "paid",
+    request_status: "submitted",
+  },
     }),
   }
 );
