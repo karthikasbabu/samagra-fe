@@ -24,7 +24,7 @@ export async function POST(req) {
 
     /* ========= FETCH STRAPI RECORD ========= */
     const findRes = await fetch(
-      `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=jd_file`,
+      `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=*`,
       {
         headers: {
           Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
@@ -61,44 +61,41 @@ export async function POST(req) {
       },
     };
 
-    let updateRes = await fetch(
-      `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
-      {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-        },
-        body: JSON.stringify(updatePayload),
-      }
-    );
+    const updateRes = await fetch(
+  `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+    },
+    body: JSON.stringify(updatePayload),
+  }
+);
 
-    // Fallback: if Strapi uses documentId and the first id fails, retry once.
-    if (!updateRes.ok && record?.documentId && record?.documentId !== recordId) {
-      updateRes = await fetch(
-        `${process.env.STRAPI_URL}/api/psychometric-requests/${record.documentId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-          },
-          body: JSON.stringify(updatePayload),
-        }
-      );
-    }
+// 🚨 If update fails, DO NOT send email
+if (!updateRes.ok) {
+  console.log("Webhook already processed — skipping email");
+  return NextResponse.json({ status: "already processed" });
+}
+
+
     
    /* ========= FETCH JD PDF (ATTACHMENT – FINAL) ========= */
 
-let attachments = [];
-const jdData = attrs?.jd_file?.data;
+/* ========= FETCH JD PDF (Strapi v5) ========= */
 
-if (!jdData?.attributes?.url) {
+let attachments = [];
+const jdData = attrs?.jd_file;
+
+if (!jdData?.url) {
   console.error("❌ JD relation missing or URL missing");
 } else {
-  const url = jdData.attributes.url.startsWith("http")
-    ? jdData.attributes.url
-    : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
+  const url = jdData.url.startsWith("http")
+    ? jdData.url
+    : `${process.env.STRAPI_URL}${jdData.url}`;
+
+  console.log("📎 Fetching JD from:", url);
 
   const pdfRes = await fetch(url);
   if (!pdfRes.ok) {
@@ -108,15 +105,16 @@ if (!jdData?.attributes?.url) {
   const buffer = Buffer.from(await pdfRes.arrayBuffer());
 
   console.log("✅ JD SIZE:", buffer.length);
-  console.log("✅ JD HEADER:", buffer.slice(0, 5).toString()); // %PDF-
+  console.log("✅ JD HEADER:", buffer.slice(0, 5).toString()); // should be %PDF-
 
   attachments.push({
-    filename: jdData.attributes.name || "JobDescription.pdf",
-    content: buffer.toString("base64"), // REQUIRED
-    encoding: "base64",                 // REQUIRED
-    contentType: "application/pdf",     // REQUIRED
+    filename: jdData.name || "JobDescription.pdf",
+    content: buffer.toString("base64"),
+    encoding: "base64",
+    contentType: jdData.mime || "application/pdf",
   });
 }
+
 
 
 
@@ -127,7 +125,7 @@ if (!jdData?.attributes?.url) {
       throw new Error("Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
     }
 
-   await resend.emails.send({
+  await resend.emails.send({
   from: fromEmail,
   to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
   subject: "New Paid Psychometric Assessment Request",
@@ -142,10 +140,11 @@ if (!jdData?.attributes?.url) {
     email: attrs?.email,
     numberOfEmployees: attrs?.number_of_employees,
     candidateEmails: attrs?.candidate_emails || [],
-    jdFileName: jdData?.attributes?.name || "JobDescription.pdf",
+    jdFileName: jdData?.name || "JobDescription.pdf",
   }),
-  attachments, // ✅ NOW ATTACHED
+  attachments,
 });
+
 
 
     return NextResponse.json({ status: "processed" });
