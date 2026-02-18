@@ -242,42 +242,107 @@ const candidateEmails = candidateEmailsRaw
   
 
   // -----------------------------
-  // 5️⃣ Send email to HR (existing logic)
+  // 3️⃣ Upload JD to Strapi (Media)
+  // -----------------------------
+  const uploadForm = new FormData();
+  uploadForm.append("files", jdFile);
+
+  const uploadRes = await fetch(
+    `${process.env.STRAPI_URL}/api/upload`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: uploadForm,
+    }
+  );
+
+  if (!uploadRes.ok) {
+    const err = await uploadRes.text();
+    throw new Error("JD upload failed: " + err);
+  }
+
+  const uploadedFiles = await uploadRes.json();
+  const jdMediaId = uploadedFiles[0].id;
+
+  // -----------------------------
+  // 4️⃣ Create PsychometricRequest in Strapi
+  // -----------------------------
+  const createRes = await fetch(
+    `${process.env.STRAPI_URL}/api/psychometric-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          candidate_mode: "single",
+          job_function: jobFunction,
+          other_job_function: jobFunction === "Others" ? otherJobFunction : null,
+          client_name: clientName,
+          company_name: companyName,
+          designation,
+          location,
+          contact_number: contactNumber,
+          number_of_employees: numberOfEmployees,
+          email,
+          candidate_emails: candidateEmails,
+          request_status: "submitted",
+          jd_file: jdMediaId,
+        },
+      }),
+    }
+  );
+
+  if (!createRes.ok) {
+    const err = await createRes.json();
+    console.error("Strapi create error:", err);
+    throw new Error("Failed to create psychometric request");
+  }
+
+  // -----------------------------
+  // 5️⃣ Send email to HR with PDF attachment
   // -----------------------------
   const buffer = Buffer.from(await jdFile.arrayBuffer());
-const fromEmail = process.env.RESEND_FROM_EMAIL;
-const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
 
-  
-if (!fromEmail || !adminEmails) {
-  throw new Error("Missing email environment variables");
-}
+  if (!fromEmail || !adminEmails) {
+    throw new Error("Missing email environment variables");
+  }
 
-/**await resend.emails.send({
-  from: fromEmail,
-  to: adminEmails.split(","),
-  subject: "New Psychometric Assessment Request",
-  html: psychometricHrEmailTemplate({
-    jobFunction,
-    otherJobFunction,
-    clientName,
-    companyName,
-    designation,
-    location,
-    contactNumber,
-    email,
-    numberOfEmployees,
-    candidateEmails,
-    jdFileName: jdFile.name,
-  }),
-  attachments: [
-    {
-      filename: jdFile.name,
-      content: buffer,
-    },
-  ],
-});**/
+  const emailResult = await resend.emails.send({
+    from: fromEmail,
+    to: adminEmails.split(","),
+    subject: "New Psychometric Assessment Request",
+    html: psychometricHrEmailTemplate({
+      jobFunction,
+      otherJobFunction,
+      clientName,
+      companyName,
+      designation,
+      location,
+      contactNumber,
+      email,
+      numberOfEmployees,
+      candidateEmails,
+      jdFileName: jdFile.name,
+    }),
+    attachments: [
+      {
+        filename: jdFile.name,
+        content: buffer,
+      },
+    ],
+  });
 
+  if (emailResult.error) {
+    console.error("Email send error:", emailResult.error);
+    throw new Error("Failed to send email: " + emailResult.error.message);
+  }
 
   return NextResponse.json({ success: true });
 }
