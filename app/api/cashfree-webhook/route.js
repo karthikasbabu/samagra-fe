@@ -38,35 +38,68 @@ export async function POST(req) {
     }
 
     const record = findData.data[0];
-    const documentId = record.documentId;
+    // Strapi v4 usually returns { id, attributes }, while v5 can return documentId.
+    const recordId = record?.id ?? record?.documentId;
+    const attrs = record?.attributes ?? record;
+
+    if (!recordId) {
+      console.error("Webhook: missing record id/documentId", record);
+      return NextResponse.json({ status: "invalid record" }, { status: 500 });
+    }
 
     /* ========= UPDATE + LOCK ========= */
-    const updateRes = await fetch(
-      `${process.env.STRAPI_URL}/api/psychometric-requests/${documentId}`,
+    // If Strapi record already marked as processed, avoid duplicate emails.
+    if (attrs?.webhook_processed) {
+      return NextResponse.json({ status: "already processed" });
+    }
+
+    const updatePayload = {
+      data: {
+        payment_status: "paid",
+        request_status: "submitted",
+        webhook_processed: true,
+      },
+    };
+
+    let updateRes = await fetch(
+      `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
       {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
         },
-        body: JSON.stringify({
-          data: {
-            payment_status: "paid",
-            request_status: "submitted",
-            webhook_processed: true,
-          },
-        }),
+        body: JSON.stringify(updatePayload),
       }
     );
 
+    // Fallback: if Strapi uses documentId and the first id fails, retry once.
+    if (!updateRes.ok && record?.documentId && record?.documentId !== recordId) {
+      updateRes = await fetch(
+        `${process.env.STRAPI_URL}/api/psychometric-requests/${record.documentId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+          },
+          body: JSON.stringify(updatePayload),
+        }
+      );
+    }
+
     if (!updateRes.ok) {
-      return NextResponse.json({ status: "already processed" });
+      const errText = await updateRes.text().catch(() => "");
+      console.error("Webhook: failed to update Strapi record", {
+        status: updateRes.status,
+        errText,
+      });
+      return NextResponse.json({ status: "update failed" }, { status: 500 });
     }
 
     /* ========= FETCH JD PDF ========= */
-    /* ========= FETCH JD PDF ========= */
-let attachments = [];
-const jd = record.jd_file?.data;
+    let attachments = [];
+    const jd = attrs?.jd_file?.data;
 
 if (jd?.attributes?.url) {
   const url = jd.attributes.url.startsWith("http")
@@ -94,21 +127,27 @@ if (jd?.attributes?.url) {
 
 
     /* ========= SEND EMAIL (SAME TEMPLATE) ========= */
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+    const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+    if (!fromEmail || !adminEmails) {
+      throw new Error("Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
+    }
+
     await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
-      to: process.env.PSYCHOMETRIC_ADMIN_EMAIL.split(","),
+      from: fromEmail,
+      to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
       subject: "New Paid Psychometric Assessment Request",
       html: psychometricHrEmailTemplate({
-        jobFunction: record.job_function,
-        otherJobFunction: record.other_job_function,
-        clientName: record.client_name,
-        companyName: record.company_name,
-        designation: record.designation,
-        location: record.location,
-        contactNumber: record.contact_number,
-        email: record.email,
-        numberOfEmployees: record.number_of_employees,
-        candidateEmails: record.candidate_emails,
+        jobFunction: attrs?.job_function,
+        otherJobFunction: attrs?.other_job_function,
+        clientName: attrs?.client_name,
+        companyName: attrs?.company_name,
+        designation: attrs?.designation,
+        location: attrs?.location,
+        contactNumber: attrs?.contact_number,
+        email: attrs?.email,
+        numberOfEmployees: attrs?.number_of_employees,
+        candidateEmails: attrs?.candidate_emails,
         jdFileName: jd?.attributes?.name || "JobDescription.pdf",
       }),
       attachments,
