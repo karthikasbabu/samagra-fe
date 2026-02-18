@@ -39,11 +39,6 @@ export async function POST(req) {
       }
 
       const record = findData.data[0];
-      // 🛑 Prevent duplicate processing
-if (record.payment_status === "paid") {
-  console.log("⚠️ Payment already processed. Skipping.");
-  return NextResponse.json({ status: "already processed" });
-}
 const documentId = record.documentId;
 const details = record; 
 
@@ -64,11 +59,18 @@ if (jdFile && jdFile.url) {
 }
 
 
-      /* ===================================================
-         2️⃣ Update Payment Status
-      =================================================== */
+     /* ===================================================
+   2️⃣ SAFE UPDATE WITH IDEMPOTENCY
+=================================================== */
 
-    const updateResponse = await fetch(
+// 🛑 Stop if already processed
+if (record.webhook_processed) {
+  console.log("⚠️ Webhook already processed. Skipping.");
+  return NextResponse.json({ status: "already processed" });
+}
+
+// ✅ Update to paid + mark processed
+const updateResponse = await fetch(
   `${process.env.STRAPI_URL}/api/psychometric-requests/${documentId}`,
   {
     method: "PUT",
@@ -78,22 +80,21 @@ if (jdFile && jdFile.url) {
     },
     body: JSON.stringify({
       data: {
-    payment_status: "paid",
-    request_status: "submitted",
-  },
+        payment_status: "paid",
+        request_status: "submitted",
+        webhook_processed: true,
+      },
     }),
   }
 );
 
-const updateData = await updateResponse.json();
-console.log("STRAPI UPDATE RESPONSE:", updateData);
-
 if (!updateResponse.ok) {
-  console.error("❌ STRAPI UPDATE FAILED:", updateData);
-  return NextResponse.json({ error: "Strapi update failed" });
+  console.error("❌ Update failed");
+  return NextResponse.json({ error: "update failed" });
 }
 
-console.log("🎉 Payment marked as PAID in Strapi");
+console.log("🎉 Payment marked as PAID + webhook locked");
+
 
 
       /* ===================================================
