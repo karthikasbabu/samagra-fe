@@ -97,36 +97,40 @@ export async function POST(req) {
       return NextResponse.json({ status: "update failed" }, { status: 500 });
     }
 
-    /* ========= FETCH JD PDF ========= */
-    let attachments = [];
-    const jd = attrs?.jd_file?.data;
+    /* ========= BUILD JD FILE LINK (no attachment – link only) ========= */
+    const jdData = attrs?.jd_file?.data;
+    let jdFileUrl = null;
+    let jdFileName = "JobDescription.pdf";
 
-if (jd?.attributes?.url) {
-  const url = jd.attributes.url.startsWith("http")
-    ? jd.attributes.url
-    : `${process.env.STRAPI_URL}${jd.attributes.url}`;
+    if (jdData) {
+      if (jdData.attributes?.url) {
+        jdFileUrl = jdData.attributes.url.startsWith("http")
+          ? jdData.attributes.url
+          : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
+        jdFileName = jdData.attributes?.name || jdFileName;
+      } else {
+        const jdFileId = jdData.id || attrs?.jd_file?.data?.id || attrs?.jd_file;
+        if (jdFileId) {
+          const mediaRes = await fetch(
+            `${process.env.STRAPI_URL}/api/upload/files/${jdFileId}`,
+            {
+              headers: {
+                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+              },
+            }
+          );
+          if (mediaRes.ok) {
+            const mediaData = await mediaRes.json();
+            jdFileUrl = mediaData.url?.startsWith("http")
+              ? mediaData.url
+              : `${process.env.STRAPI_URL}${mediaData.url}`;
+            jdFileName = mediaData.name || jdFileName;
+          }
+        }
+      }
+    }
 
-  const pdfRes = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-    },
-  });
-
-  if (!pdfRes.ok) {
-    throw new Error("Failed to fetch JD file from Strapi");
-  }
-
-  const buffer = Buffer.from(await pdfRes.arrayBuffer());
-
-  attachments.push({
-    filename: jd.attributes.name || "JobDescription.pdf",
-    content: buffer,
-    contentType: jd.attributes.mime || "application/pdf",
-  });
-}
-
-
-    /* ========= SEND EMAIL (SAME TEMPLATE) ========= */
+    /* ========= SEND EMAIL (link to JD, no attachment) ========= */
     const fromEmail = process.env.RESEND_FROM_EMAIL;
     const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
     if (!fromEmail || !adminEmails) {
@@ -147,10 +151,10 @@ if (jd?.attributes?.url) {
         contactNumber: attrs?.contact_number,
         email: attrs?.email,
         numberOfEmployees: attrs?.number_of_employees,
-        candidateEmails: attrs?.candidate_emails,
-        jdFileName: jd?.attributes?.name || "JobDescription.pdf",
+        candidateEmails: attrs?.candidate_emails || [],
+        jdFileName,
+        jdFileUrl,
       }),
-      attachments,
     });
 
     return NextResponse.json({ status: "processed" });

@@ -81,7 +81,12 @@ function psychometricHrEmailTemplate({
   numberOfEmployees,
   candidateEmails,
   jdFileName,
+  jdFileUrl,
 }) {
+  const jdLinkHtml = jdFileUrl
+    ? `<a href="${jdFileUrl}" target="_blank" style="color:#1a1a5e;font-weight:bold;text-decoration:underline;">Download Job Description (PDF)</a>`
+    : (jdFileName ? `<span style="display:inline-block;margin-top:10px;background:#6b7280;color:#fff;padding:10px 14px;border-radius:6px;">${jdFileName}</span>` : "");
+
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -181,13 +186,13 @@ function psychometricHrEmailTemplate({
     </td>
   </tr>
 
-  <!-- Attachment -->
+  <!-- Job Description (link) -->
   <tr>
     <td style="padding:0 20px 10px;">
       <div style="border:2px dashed #1a1a5e;border-radius:8px;padding:20px;">
-        <strong>Job Description Attached</strong><br/>
-        <span style="display:inline-block;margin-top:10px;background:#6b7280;color:#fff;padding:10px 14px;border-radius:6px;">
-          ${jdFileName}
+        <strong>Job Description</strong><br/>
+        <span style="display:inline-block;margin-top:10px;">
+          ${jdLinkHtml}
         </span>
       </div>
     </td>
@@ -264,7 +269,12 @@ const candidateEmails = candidateEmailsRaw
   }
 
   const uploadedFiles = await uploadRes.json();
-  const jdMediaId = uploadedFiles[0].id;
+  const jdMedia = uploadedFiles[0];
+  const jdMediaId = jdMedia.id;
+  // Build full URL for email link (Strapi returns relative url e.g. /uploads/...)
+  const jdFileUrl = jdMedia.url
+    ? (jdMedia.url.startsWith("http") ? jdMedia.url : `${process.env.STRAPI_URL}${jdMedia.url}`)
+    : null;
 
   // -----------------------------
   // 4️⃣ Create PsychometricRequest in Strapi
@@ -304,9 +314,8 @@ const candidateEmails = candidateEmailsRaw
   }
 
   // -----------------------------
-  // 5️⃣ Send email to HR with PDF attachment
+  // 5️⃣ Send email to HR with JD download link (no attachment)
   // -----------------------------
-  const buffer = Buffer.from(await jdFile.arrayBuffer());
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
 
@@ -330,13 +339,8 @@ const candidateEmails = candidateEmailsRaw
       numberOfEmployees,
       candidateEmails,
       jdFileName: jdFile.name,
+      jdFileUrl,
     }),
-    attachments: [
-      {
-        filename: jdFile.name,
-        content: buffer,
-      },
-    ],
   });
 
   if (emailResult.error) {
