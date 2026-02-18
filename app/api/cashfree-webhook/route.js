@@ -87,75 +87,66 @@ export async function POST(req) {
         }
       );
     }
+    
+   /* ========= FETCH JD PDF (ATTACHMENT – FINAL) ========= */
 
-    if (!updateRes.ok) {
-      const errText = await updateRes.text().catch(() => "");
-      console.error("Webhook: failed to update Strapi record", {
-        status: updateRes.status,
-        errText,
-      });
-      return NextResponse.json({ status: "update failed" }, { status: 500 });
-    }
+let attachments = [];
+const jdData = attrs?.jd_file?.data;
 
-    /* ========= BUILD JD FILE LINK (no attachment – link only) ========= */
-    const jdData = attrs?.jd_file?.data;
-    let jdFileUrl = null;
-    let jdFileName = "JobDescription.pdf";
+if (!jdData?.attributes?.url) {
+  console.error("❌ JD relation missing or URL missing");
+} else {
+  const url = jdData.attributes.url.startsWith("http")
+    ? jdData.attributes.url
+    : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
 
-    if (jdData) {
-      if (jdData.attributes?.url) {
-        jdFileUrl = jdData.attributes.url.startsWith("http")
-          ? jdData.attributes.url
-          : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
-        jdFileName = jdData.attributes?.name || jdFileName;
-      } else {
-        const jdFileId = jdData.id || attrs?.jd_file?.data?.id || attrs?.jd_file;
-        if (jdFileId) {
-          const mediaRes = await fetch(
-            `${process.env.STRAPI_URL}/api/upload/files/${jdFileId}`,
-            {
-              headers: {
-                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-              },
-            }
-          );
-          if (mediaRes.ok) {
-            const mediaData = await mediaRes.json();
-            jdFileUrl = mediaData.url?.startsWith("http")
-              ? mediaData.url
-              : `${process.env.STRAPI_URL}${mediaData.url}`;
-            jdFileName = mediaData.name || jdFileName;
-          }
-        }
-      }
-    }
+  const pdfRes = await fetch(url);
+  if (!pdfRes.ok) {
+    throw new Error("Failed to fetch JD file");
+  }
 
-    /* ========= SEND EMAIL (link to JD, no attachment) ========= */
+  const buffer = Buffer.from(await pdfRes.arrayBuffer());
+
+  console.log("✅ JD SIZE:", buffer.length);
+  console.log("✅ JD HEADER:", buffer.slice(0, 5).toString()); // %PDF-
+
+  attachments.push({
+    filename: jdData.attributes.name || "JobDescription.pdf",
+    content: buffer.toString("base64"), // REQUIRED
+    encoding: "base64",                 // REQUIRED
+    contentType: "application/pdf",     // REQUIRED
+  });
+}
+
+
+
+    /* ========= SEND EMAIL (JD ATTACHED) ========= */
     const fromEmail = process.env.RESEND_FROM_EMAIL;
     const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
     if (!fromEmail || !adminEmails) {
       throw new Error("Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
     }
 
-    await resend.emails.send({
-      from: fromEmail,
-      to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
-      subject: "New Paid Psychometric Assessment Request",
-      html: psychometricHrEmailTemplate({
-        jobFunction: attrs?.job_function,
-        otherJobFunction: attrs?.other_job_function,
-        clientName: attrs?.client_name,
-        companyName: attrs?.company_name,
-        designation: attrs?.designation,
-        location: attrs?.location,
-        contactNumber: attrs?.contact_number,
-        email: attrs?.email,
-        numberOfEmployees: attrs?.number_of_employees,
-        candidateEmails: attrs?.candidate_emails || [],
-        jdFileName,
-        jdFileUrl,
-      }),
-    });
+   await resend.emails.send({
+  from: fromEmail,
+  to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
+  subject: "New Paid Psychometric Assessment Request",
+  html: psychometricHrEmailTemplate({
+    jobFunction: attrs?.job_function,
+    otherJobFunction: attrs?.other_job_function,
+    clientName: attrs?.client_name,
+    companyName: attrs?.company_name,
+    designation: attrs?.designation,
+    location: attrs?.location,
+    contactNumber: attrs?.contact_number,
+    email: attrs?.email,
+    numberOfEmployees: attrs?.number_of_employees,
+    candidateEmails: attrs?.candidate_emails || [],
+    jdFileName: jdData?.attributes?.name || "JobDescription.pdf",
+  }),
+  attachments, // ✅ NOW ATTACHED
+});
+
 
     return NextResponse.json({ status: "processed" });
 
