@@ -38,79 +38,118 @@ export async function POST(req) {
     }
 
     const record = findData.data[0];
-    const documentId = record.documentId;
+    // Strapi v4 usually returns { id, attributes }, while v5 can return documentId.
+    const recordId = record?.id ?? record?.documentId;
+    const attrs = record?.attributes ?? record;
+
+    if (!recordId) {
+      console.error("Webhook: missing record id/documentId", record);
+      return NextResponse.json({ status: "invalid record" }, { status: 500 });
+    }
 
     /* ========= UPDATE + LOCK ========= */
-    const updateRes = await fetch(
-      `${process.env.STRAPI_URL}/api/psychometric-requests/${documentId}`,
+    // If Strapi record already marked as processed, avoid duplicate emails.
+    if (attrs?.webhook_processed) {
+      return NextResponse.json({ status: "already processed" });
+    }
+
+    const updatePayload = {
+      data: {
+        payment_status: "paid",
+        request_status: "submitted",
+        webhook_processed: true,
+      },
+    };
+
+    let updateRes = await fetch(
+      `${process.env.STRAPI_URL}/api/psychometric-requests/${recordId}`,
       {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
         },
-        body: JSON.stringify({
-          data: {
-            payment_status: "paid",
-            request_status: "submitted",
-            webhook_processed: true,
-          },
-        }),
+        body: JSON.stringify(updatePayload),
       }
     );
 
-    if (!updateRes.ok) {
-      return NextResponse.json({ status: "already processed" });
+    // Fallback: if Strapi uses documentId and the first id fails, retry once.
+    if (!updateRes.ok && record?.documentId && record?.documentId !== recordId) {
+      updateRes = await fetch(
+        `${process.env.STRAPI_URL}/api/psychometric-requests/${record.documentId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+          },
+          body: JSON.stringify(updatePayload),
+        }
+      );
     }
     
     /* ========= FETCH JD PDF ========= */
 let attachments = [];
 const jd = record.jd_file?.data;
 
-if (jd?.attributes?.url) {
-  const url = jd.attributes.url.startsWith("http")
-    ? jd.attributes.url
-    : `${process.env.STRAPI_URL}${jd.attributes.url}`;
+    /* ========= BUILD JD FILE LINK (no attachment – link only) ========= */
+    const jdData = attrs?.jd_file?.data;
+    let jdFileUrl = null;
+    let jdFileName = "JobDescription.pdf";
 
-  const pdfRes = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-    },
-  });
+    if (jdData) {
+      if (jdData.attributes?.url) {
+        jdFileUrl = jdData.attributes.url.startsWith("http")
+          ? jdData.attributes.url
+          : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
+        jdFileName = jdData.attributes?.name || jdFileName;
+      } else {
+        const jdFileId = jdData.id || attrs?.jd_file?.data?.id || attrs?.jd_file;
+        if (jdFileId) {
+          const mediaRes = await fetch(
+            `${process.env.STRAPI_URL}/api/upload/files/${jdFileId}`,
+            {
+              headers: {
+                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+              },
+            }
+          );
+          if (mediaRes.ok) {
+            const mediaData = await mediaRes.json();
+            jdFileUrl = mediaData.url?.startsWith("http")
+              ? mediaData.url
+              : `${process.env.STRAPI_URL}${mediaData.url}`;
+            jdFileName = mediaData.name || jdFileName;
+          }
+        }
+      }
+    }
 
-  if (!pdfRes.ok) {
-    throw new Error("Failed to fetch JD file from Strapi");
-  }
+    /* ========= SEND EMAIL (link to JD, no attachment) ========= */
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+    const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+    if (!fromEmail || !adminEmails) {
+      throw new Error("Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
+    }
 
-  const buffer = Buffer.from(await pdfRes.arrayBuffer());
-
-  attachments.push({
-    filename: jd.attributes.name || "JobDescription.pdf",
-    content: buffer,
-    contentType: jd.attributes.mime || "application/pdf",
-  });
-}
-
-
-    /* ========= SEND EMAIL (SAME TEMPLATE) ========= */
     await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
-      to: process.env.PSYCHOMETRIC_ADMIN_EMAIL.split(","),
+      from: fromEmail,
+      to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
       subject: "New Paid Psychometric Assessment Request",
       html: psychometricHrEmailTemplate({
-        jobFunction: record.job_function,
-        otherJobFunction: record.other_job_function,
-        clientName: record.client_name,
-        companyName: record.company_name,
-        designation: record.designation,
-        location: record.location,
-        contactNumber: record.contact_number,
-        email: record.email,
-        numberOfEmployees: record.number_of_employees,
-        candidateEmails: record.candidate_emails,
-        jdFileName: jd?.attributes?.name || "JobDescription.pdf",
+        jobFunction: attrs?.job_function,
+        otherJobFunction: attrs?.other_job_function,
+        clientName: attrs?.client_name,
+        companyName: attrs?.company_name,
+        designation: attrs?.designation,
+        location: attrs?.location,
+        contactNumber: attrs?.contact_number,
+        email: attrs?.email,
+        numberOfEmployees: attrs?.number_of_employees,
+        candidateEmails: attrs?.candidate_emails || [],
+        jdFileName,
+        jdFileUrl,
       }),
-      attachments,
     });
 
     return NextResponse.json({ status: "processed" });
