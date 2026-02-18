@@ -4,6 +4,22 @@ import { psychometricHrEmailTemplate } from "@/lib/emails/psychometricHrEmailTem
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// In-memory idempotency: only send one email per order_id (handles Cashfree retries/duplicates)
+const MAX_RECENT_ORDER_IDS = 2000;
+const recentProcessedOrderIds = new Set();
+
+function markOrderProcessed(orderId) {
+  recentProcessedOrderIds.add(orderId);
+  if (recentProcessedOrderIds.size > MAX_RECENT_ORDER_IDS) {
+    const toRemove = Math.floor(MAX_RECENT_ORDER_IDS / 2);
+    const it = recentProcessedOrderIds.values();
+    for (let i = 0; i < toRemove; i++) {
+      const v = it.next().value;
+      if (v != null) recentProcessedOrderIds.delete(v);
+    }
+  }
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -23,6 +39,12 @@ export async function POST(req) {
     if (!orderId) {
       console.error("[Cashfree Webhook] No order_id in body");
       return NextResponse.json({ status: "no order id" });
+    }
+
+    // Idempotency: skip if we already sent email for this order (prevents 2 emails on duplicate webhook)
+    if (recentProcessedOrderIds.has(orderId)) {
+      console.log("[Cashfree Webhook] Already processed this order_id, skipping:", orderId);
+      return NextResponse.json({ status: "already processed" });
     }
 
     /* ========= FETCH STRAPI RECORD ========= */
@@ -90,6 +112,15 @@ export async function POST(req) {
         }
       );
     }
+
+    if (!updateRes.ok) {
+      const errText = await updateRes.text().catch(() => "");
+      console.error("[Cashfree Webhook] Failed to update Strapi:", updateRes.status, errText);
+      return NextResponse.json({ status: "update failed" }, { status: 500 });
+    }
+
+    // Mark as processed so duplicate webhook deliveries don't send a second email
+    markOrderProcessed(orderId);
     
     /* ========= FETCH JD PDF AND BUILD ATTACHMENT ========= */
     const attachments = [];
