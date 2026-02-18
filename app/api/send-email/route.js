@@ -253,7 +253,7 @@ if (!fromEmail || !adminEmails) {
   throw new Error("Missing email environment variables");
 }
 
-await resend.emails.send({
+/**await resend.emails.send({
   from: fromEmail,
   to: adminEmails.split(","),
   subject: "New Psychometric Assessment Request",
@@ -276,7 +276,7 @@ await resend.emails.send({
       content: buffer,
     },
   ],
-});
+});**/
 
 
   return NextResponse.json({ success: true });
@@ -306,6 +306,9 @@ export async function POST(req) {
     ====================================================== */
     const body = await req.json();
     console.log("JSON BODY RECEIVED:", body);
+
+    console.log("SEND EMAIL SOURCE:", body.source);
+console.log("ORDER EMAIL:", body.company_name);
 
     /* =====================================================
        3️⃣ PAYMENT WEBHOOK EMAIL TRIGGER
