@@ -6,7 +6,7 @@ export async function POST(req) {
 
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
-    console.log("STRAPI TOKEN:", process.env.STRAPI_API_TOKEN);
+    console.log("STRAPI_API_TOKEN set:", !!process.env.STRAPI_API_TOKEN);
 
     console.log("REQUEST STATUS BEING SENT:", "draft");
 

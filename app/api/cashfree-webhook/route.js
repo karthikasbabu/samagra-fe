@@ -18,7 +18,10 @@ export async function POST(req) {
     const orderId =
       body.data?.order?.order_id || body.data?.order_id;
 
+    console.log("[Cashfree Webhook] Payment success, orderId:", orderId);
+
     if (!orderId) {
+      console.error("[Cashfree Webhook] No order_id in body");
       return NextResponse.json({ status: "no order id" });
     }
 
@@ -34,14 +37,14 @@ export async function POST(req) {
 
     const findData = await findRes.json();
     if (!findData.data?.length) {
+      console.error("[Cashfree Webhook] No psychometric request for orderId:", orderId);
       return NextResponse.json({ status: "record not found" });
     }
 
     const record = findData.data[0];
-    // Strapi v4 usually returns { id, attributes }, while v5 can return documentId.
     const recordId = record?.id ?? record?.documentId;
     const attrs = record?.attributes ?? record;
-
+    console.log("[Cashfree Webhook] Record found:", { recordId, jd_file_keys: attrs?.jd_file ? Object.keys(attrs.jd_file) : "none" });
     if (!recordId) {
       console.error("Webhook: missing record id/documentId", record);
       return NextResponse.json({ status: "invalid record" }, { status: 500 });
@@ -88,70 +91,116 @@ export async function POST(req) {
       );
     }
     
-   /* ========= FETCH JD PDF (ATTACHMENT – FINAL) ========= */
+    /* ========= FETCH JD PDF AND BUILD ATTACHMENT ========= */
+    const attachments = [];
+    let jdFileUrl = null;
+    let jdFileName = "JobDescription.pdf";
 
-let attachments = [];
-const jdData = attrs?.jd_file?.data;
+    const jdFileRelation = attrs?.jd_file;
+    const jdData = jdFileRelation?.data ?? jdFileRelation;
+    const jdAttrs = jdData?.attributes ?? jdData;
+    const jdId = jdData?.id ?? jdFileRelation;
+    const jdDocumentId = jdData?.documentId ?? jdAttrs?.documentId;
 
-if (!jdData?.attributes?.url) {
-  console.error("❌ JD relation missing or URL missing");
-} else {
-  const url = jdData.attributes.url.startsWith("http")
-    ? jdData.attributes.url
-    : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
+    console.log("[Cashfree Webhook] jd_file raw (for debugging):", JSON.stringify(jdFileRelation)?.slice(0, 400));
 
-  const pdfRes = await fetch(url);
-  if (!pdfRes.ok) {
-    throw new Error("Failed to fetch JD file");
-  }
+    if (!jdData && jdFileRelation != null) {
+      console.error("[Cashfree Webhook] jd_file present but no jdData. Relation:", typeof jdFileRelation, JSON.stringify(jdFileRelation)?.slice(0, 200));
+    }
 
-  const buffer = Buffer.from(await pdfRes.arrayBuffer());
+    if (!jdData) {
+      console.error("[Cashfree Webhook] jd_file missing on record.");
+    } else {
+      let pdfUrl = (jdAttrs?.url || jdData?.url)
+        ? ((jdAttrs?.url || jdData?.url).startsWith("http") ? (jdAttrs?.url || jdData?.url) : `${process.env.STRAPI_URL}${jdAttrs?.url || jdData?.url}`)
+        : null;
+      if (jdAttrs?.name || jdData?.name) jdFileName = jdAttrs?.name || jdData?.name;
 
-  console.log("✅ JD SIZE:", buffer.length);
-  console.log("✅ JD HEADER:", buffer.slice(0, 5).toString()); // %PDF-
+      if (!pdfUrl && (jdId != null || jdDocumentId != null)) {
+        const idToTry = jdId != null ? jdId : jdDocumentId;
+        console.log("[Cashfree Webhook] Fetching media by id/documentId:", idToTry);
+        const mediaRes = await fetch(
+          `${process.env.STRAPI_URL}/api/upload/files/${idToTry}`,
+          { headers: { Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}` } }
+        );
+        if (mediaRes.ok) {
+          const media = await mediaRes.json();
+          pdfUrl = media.url?.startsWith("http") ? media.url : `${process.env.STRAPI_URL}${media.url}`;
+          jdFileName = media.name || jdFileName;
+        } else {
+          console.error("[Cashfree Webhook] Failed to fetch media by id:", mediaRes.status, (await mediaRes.text())?.slice(0, 150));
+        }
+      }
 
-  attachments.push({
-    filename: jdData.attributes.name || "JobDescription.pdf",
-    content: buffer.toString("base64"), // REQUIRED
-    encoding: "base64",                 // REQUIRED
-    contentType: "application/pdf",     // REQUIRED
-  });
-}
+      jdFileUrl = pdfUrl;
 
+      if (pdfUrl) {
+        const pdfRes = await fetch(pdfUrl, {
+          headers: { Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}` },
+        });
+        if (pdfRes.ok) {
+          const buffer = Buffer.from(await pdfRes.arrayBuffer());
+          attachments.push({
+            filename: jdFileName,
+            content: buffer.toString("base64"),
+            encoding: "base64",
+            contentType: "application/pdf",
+          });
+          console.log("[Cashfree Webhook] PDF attachment ready:", { filename: jdFileName, sizeBytes: buffer.length, url: pdfUrl });
+        } else {
+          console.error("[Cashfree Webhook] Failed to fetch PDF from Strapi:", pdfRes.status, pdfRes.statusText, "url:", pdfUrl);
+        }
+      } else {
+        console.error("[Cashfree Webhook] Could not resolve PDF URL. jdData:", JSON.stringify(jdData)?.slice(0, 300));
+      }
+    }
 
-
-    /* ========= SEND EMAIL (JD ATTACHED) ========= */
     const fromEmail = process.env.RESEND_FROM_EMAIL;
     const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
     if (!fromEmail || !adminEmails) {
+      console.error("[Cashfree Webhook] Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
       throw new Error("Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
     }
 
-   await resend.emails.send({
-  from: fromEmail,
-  to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
-  subject: "New Paid Psychometric Assessment Request",
-  html: psychometricHrEmailTemplate({
-    jobFunction: attrs?.job_function,
-    otherJobFunction: attrs?.other_job_function,
-    clientName: attrs?.client_name,
-    companyName: attrs?.company_name,
-    designation: attrs?.designation,
-    location: attrs?.location,
-    contactNumber: attrs?.contact_number,
-    email: attrs?.email,
-    numberOfEmployees: attrs?.number_of_employees,
-    candidateEmails: attrs?.candidate_emails || [],
-    jdFileName: jdData?.attributes?.name || "JobDescription.pdf",
-  }),
-  attachments, // ✅ NOW ATTACHED
-});
+    console.log("[Cashfree Webhook] Sending email:", {
+      to: adminEmails.split(",").map((e) => e.trim()),
+      attachmentCount: attachments.length,
+      attachmentSize: attachments[0]?.content?.length ?? 0,
+      jdFileUrl: jdFileUrl || "(none)",
+    });
 
+    const emailResult = await resend.emails.send({
+      from: fromEmail,
+      to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
+      subject: "New Paid Psychometric Assessment Request",
+      html: psychometricHrEmailTemplate({
+        jobFunction: attrs?.job_function,
+        otherJobFunction: attrs?.other_job_function,
+        clientName: attrs?.client_name,
+        companyName: attrs?.company_name,
+        designation: attrs?.designation,
+        location: attrs?.location,
+        contactNumber: attrs?.contact_number,
+        email: attrs?.email,
+        numberOfEmployees: attrs?.number_of_employees,
+        candidateEmails: attrs?.candidate_emails || [],
+        jdFileName,
+        jdFileUrl,
+      }),
+      attachments,
+    });
 
+    if (emailResult.error) {
+      console.error("[Cashfree Webhook] Resend error:", emailResult.error);
+      throw new Error("Email send failed: " + emailResult.error.message);
+    }
+
+    console.log("[Cashfree Webhook] Email sent, id:", emailResult.data?.id);
     return NextResponse.json({ status: "processed" });
 
   } catch (err) {
-    console.error("Webhook error:", err);
+    console.error("[Cashfree Webhook] Error:", err?.message || err);
+    if (err?.stack) console.error("[Cashfree Webhook] Stack:", err.stack);
     return NextResponse.json({ error: "failed" }, { status: 500 });
   }
 }
