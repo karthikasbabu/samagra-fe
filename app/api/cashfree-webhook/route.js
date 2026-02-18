@@ -62,8 +62,7 @@ export async function POST(req) {
     if (!updateRes.ok) {
       return NextResponse.json({ status: "already processed" });
     }
-
-    /* ========= FETCH JD PDF ========= */
+    
     /* ========= FETCH JD PDF ========= */
 let attachments = [];
 const jd = record.jd_file?.data;
