@@ -241,10 +241,11 @@ const candidateEmails = candidateEmailsRaw
   // -----------------------------
   const jdFile = formData.get("jd_file");
   if (!jdFile) {
+    console.error("[Psychometric Email] JD file missing from formData");
     return NextResponse.json({ error: "JD file missing" }, { status: 400 });
   }
-
-  
+  const jdFileName = jdFile.name || "JobDescription.pdf";
+  console.log("[Psychometric Email] JD file received:", { name: jdFileName, size: jdFile.size, type: jdFile.type });
 
   // -----------------------------
   // 3️⃣ Upload JD to Strapi (Media)
@@ -265,16 +266,23 @@ const candidateEmails = candidateEmailsRaw
 
   if (!uploadRes.ok) {
     const err = await uploadRes.text();
+    console.error("[Psychometric Email] Strapi upload failed:", uploadRes.status, err);
     throw new Error("JD upload failed: " + err);
   }
 
   const uploadedFiles = await uploadRes.json();
   const jdMedia = uploadedFiles[0];
   const jdMediaId = jdMedia.id;
-  // Build full URL for email link (Strapi returns relative url e.g. /uploads/...)
   const jdFileUrl = jdMedia.url
     ? (jdMedia.url.startsWith("http") ? jdMedia.url : `${process.env.STRAPI_URL}${jdMedia.url}`)
     : null;
+
+  console.log("[Psychometric Email] Strapi upload OK:", {
+    mediaId: jdMediaId,
+    url: jdMedia.url,
+    fullUrl: jdFileUrl,
+    name: jdMedia.name,
+  });
 
   // -----------------------------
   // 4️⃣ Create PsychometricRequest in Strapi
@@ -314,18 +322,37 @@ const candidateEmails = candidateEmailsRaw
   }
 
   // -----------------------------
-  // 5️⃣ Send email to HR with JD download link (no attachment)
+  // 5️⃣ Build PDF attachment and send email
   // -----------------------------
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
 
   if (!fromEmail || !adminEmails) {
+    console.error("[Psychometric Email] Missing RESEND_FROM_EMAIL or PSYCHOMETRIC_ADMIN_EMAIL");
     throw new Error("Missing email environment variables");
   }
 
+  const pdfBuffer = Buffer.from(await jdFile.arrayBuffer());
+  const attachments = [
+    {
+      filename: jdFileName,
+      content: pdfBuffer.toString("base64"),
+      encoding: "base64",
+      contentType: "application/pdf",
+    },
+  ];
+
+  console.log("[Psychometric Email] Sending email with PDF attachment:", {
+    to: adminEmails.split(",").map((e) => e.trim()),
+    attachmentFilename: jdFileName,
+    attachmentSizeBytes: pdfBuffer.length,
+    attachmentBase64Length: attachments[0].content.length,
+    jdFileUrl: jdFileUrl || "(none)",
+  });
+
   const emailResult = await resend.emails.send({
     from: fromEmail,
-    to: adminEmails.split(","),
+    to: adminEmails.split(",").map((e) => e.trim()).filter(Boolean),
     subject: "New Psychometric Assessment Request",
     html: psychometricHrEmailTemplate({
       jobFunction,
@@ -338,16 +365,18 @@ const candidateEmails = candidateEmailsRaw
       email,
       numberOfEmployees,
       candidateEmails,
-      jdFileName: jdFile.name,
+      jdFileName,
       jdFileUrl,
     }),
+    attachments,
   });
 
   if (emailResult.error) {
-    console.error("Email send error:", emailResult.error);
+    console.error("[Psychometric Email] Resend error:", emailResult.error);
     throw new Error("Failed to send email: " + emailResult.error.message);
   }
 
+  console.log("[Psychometric Email] Email sent successfully, id:", emailResult.data?.id);
   return NextResponse.json({ success: true });
 }
 
