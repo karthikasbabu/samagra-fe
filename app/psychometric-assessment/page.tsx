@@ -478,6 +478,9 @@ formData.append(
                     Upload Job Description (JD){" "}
                     <span className="text-red-500">*</span>
                   </label>
+                 <p className="mt-1 text-xs italic text-gray-400">
+                   Upload one consolidated document containing the job descriptions for all roles.
+                  </p>
                   <label
                     htmlFor="jdUpload"
                     className="flex items-center flex-col sm:flex-row  break-words gap-10  cursor-pointer rounded-lg border border-blue-800 px-6  py-6 min-h-[140px]"
@@ -530,7 +533,7 @@ formData.append(
               sent
             </p>
             <p className="mb-3 text-xs italic text-gray-400">
-              *For multiple candidates, separate email IDs with commas
+             If there is more than one employee, enter all email IDs separated by commas.
             </p>
 
             <input
@@ -609,6 +612,10 @@ formData.append(
           >
             {isSubmitting ? "PROCESSING..." : "PROCEED TO PAYMENT"}
           </button>
+
+          <p className="mb-3 text-xs italic text-gray-400 mt-3">
+           * After successful payment submission, our expert will contact you within 24 hours.
+            </p> 
 
 <h2 className="mb-3 italic text-gray-400 mt-3">Pricing Details:</h2>
 <p className="mb-3 text-xs italic text-gray-400 mt-3">
