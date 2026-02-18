@@ -39,6 +39,11 @@ export async function POST(req) {
       }
 
       const record = findData.data[0];
+      // 🛑 Prevent duplicate processing
+if (record.payment_status === "paid") {
+  console.log("⚠️ Payment already processed. Skipping.");
+  return NextResponse.json({ status: "already processed" });
+}
 const documentId = record.documentId;
 const details = record; 
 
