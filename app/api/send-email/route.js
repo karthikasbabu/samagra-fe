@@ -313,7 +313,7 @@ console.log("ORDER EMAIL:", body.company_name);
     /* =====================================================
        3️⃣ PAYMENT WEBHOOK EMAIL TRIGGER
     ====================================================== */
-    if (body.source === "payment_webhook") {
+    /**if (body.source === "payment_webhook") {
   console.log("📧 Triggering HR email from payment webhook");
 
   const {
@@ -370,7 +370,7 @@ console.log("ORDER EMAIL:", body.company_name);
   console.log("✅ HR email sent after payment (with attachment)");
 
   return NextResponse.json({ success: true });
-}
+}**/
 
     /* =====================================================
        4️⃣ CONTACT FORM LOGIC (with reCAPTCHA)

@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req) {
   try {
     const body = await req.json();
     console.log("🔥 FULL CASHFREE WEBHOOK:", body);
 
-    // ✅ Accept both Cashfree webhook formats
+    /* =====================================================
+       0️⃣ ACCEPT ONLY PAYMENT SUCCESS EVENTS
+    ====================================================== */
     if (
       body.type !== "PAYMENT_SUCCESS_WEBHOOK" &&
       body.event_type !== "PAYMENT_SUCCESS"
@@ -21,11 +26,10 @@ export async function POST(req) {
     }
 
     /* =====================================================
-       1️⃣ FETCH STRAPI RECORD
+       1️⃣ FETCH STRAPI RECORD (WITH JD FILE)
     ====================================================== */
-
     const findResponse = await fetch(
-      `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=*`,
+      `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=jd_file`,
       {
         headers: {
           Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
@@ -43,20 +47,8 @@ export async function POST(req) {
     const documentId = record.documentId;
 
     /* =====================================================
-       2️⃣ HARD STOP — ALREADY PROCESSED
-       (prevents duplicate emails)
+       2️⃣ UPDATE + HARD LOCK (IDEMPOTENT)
     ====================================================== */
-
-    if (record.webhook_processed === true) {
-      console.log("⚠️ Webhook already processed. Skipping.");
-      return NextResponse.json({ status: "already processed" });
-    }
-
-    /* =====================================================
-       3️⃣ UPDATE + LOCK (CRITICAL STEP)
-       This MUST happen BEFORE sending email
-    ====================================================== */
-
     const updateResponse = await fetch(
       `${process.env.STRAPI_URL}/api/psychometric-requests/${documentId}`,
       {
@@ -69,47 +61,97 @@ export async function POST(req) {
           data: {
             payment_status: "paid",
             request_status: "submitted",
-            webhook_processed: true, // 🔐 IDPOTENCY LOCK
+            webhook_processed: true,
           },
         }),
       }
     );
 
+    // ❗ If update fails → do NOT send email
     if (!updateResponse.ok) {
-      console.error("❌ Update failed");
-      return NextResponse.json({ status: "update failed" });
+      console.log("⚠️ Webhook already processed. Skipping email.");
+      return NextResponse.json({ status: "already processed" });
     }
 
-    console.log("🎉 Payment marked as PAID + LOCKED");
+    console.log("🔐 Payment locked. Preparing HR email…");
 
     /* =====================================================
-       4️⃣ SEND HR EMAIL (ONCE)
+       3️⃣ FETCH JD PDF FROM STRAPI
     ====================================================== */
+    let attachments = [];
 
-    await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "payment_webhook",
-        job_function: record.job_function,
-        other_job_function: record.other_job_function,
-        client_name: record.client_name,
-        company_name: record.company_name,
-        designation: record.designation,
-        location: record.location,
-        contact_number: record.contact_number,
-        email: record.email,
-        number_of_employees: record.number_of_employees,
-        candidate_emails: record.candidate_emails,
-      }),
+    const jdFile = record.jd_file?.data;
+    if (jdFile?.attributes?.url) {
+      const jdUrl = jdFile.attributes.url.startsWith("http")
+        ? jdFile.attributes.url
+        : `${process.env.STRAPI_URL}${jdFile.attributes.url}`;
+
+      const pdfRes = await fetch(jdUrl);
+      const pdfBuffer = Buffer.from(await pdfRes.arrayBuffer());
+
+      attachments.push({
+        filename: jdFile.attributes.name || "JobDescription.pdf",
+        content: pdfBuffer,
+      });
+    }
+
+    /* =====================================================
+       4️⃣ SEND HR EMAIL (ONCE, WITH PDF)
+    ====================================================== */
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+    const adminEmails = process.env.PSYCHOMETRIC_ADMIN_EMAIL;
+
+    if (!fromEmail || !adminEmails) {
+      throw new Error("Missing email environment variables");
+    }
+
+    await resend.emails.send({
+      from: fromEmail,
+      to: adminEmails.split(","),
+      subject: "New Paid Psychometric Assessment Request",
+      html: `
+        <h2>New Psychometric Assessment (Payment Confirmed)</h2>
+
+        <h3>Job Details</h3>
+        <p><strong>Job Function:</strong> ${record.job_function}</p>
+        ${
+          record.other_job_function
+            ? `<p><strong>Other Job Function:</strong> ${record.other_job_function}</p>`
+            : ""
+        }
+
+        <h3>Client Details</h3>
+        <p><strong>Client Name:</strong> ${record.client_name}</p>
+        <p><strong>Company Name:</strong> ${record.company_name}</p>
+        <p><strong>Designation:</strong> ${record.designation}</p>
+        <p><strong>Location:</strong> ${record.location}</p>
+        <p><strong>Contact Number:</strong> ${record.contact_number}</p>
+        <p><strong>Email:</strong> ${record.email}</p>
+        <p><strong>No. of Employees:</strong> ${record.number_of_employees}</p>
+
+        <h3>Candidate Emails</h3>
+        <ul>
+          ${record.candidate_emails
+            .map((e) => `<li>${e}</li>`)
+            .join("")}
+        </ul>
+
+        <p style="margin-top:20px;color:#e74c3c;font-size:12px;">
+          *Please acknowledge this request within 24 hours.
+        </p>
+      `,
+      attachments,
     });
 
-    console.log("✅ HR email sent exactly once");
+    console.log("✅ HR email sent ONCE with JD PDF");
 
     return NextResponse.json({ status: "processed" });
 
   } catch (error) {
-    console.error("❌ Webhook Error:", error);
-    return NextResponse.json({ error: "failed" }, { status: 500 });
+    console.error("❌ Cashfree Webhook Error:", error);
+    return NextResponse.json(
+      { error: "failed", message: error.message },
+      { status: 500 }
+    );
   }
 }
