@@ -100,29 +100,34 @@ console.log("🎉 Payment marked as PAID in Strapi");
          3️⃣ Call /api/send-email with REAL data
       =================================================== */
 
-      await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          source: "payment_webhook",
+      /* ===================================================
+   3️⃣ Trigger Email ASYNC (DO NOT AWAIT)
+=================================================== */
 
-          job_function: details.job_function,
-          other_job_function: details.other_job_function,
-          client_name: details.client_name,
-          company_name: details.company_name,
-          designation: details.designation,
-          location: details.location,
-          contact_number: details.contact_number,
-          email: details.email,
-          number_of_employees: details.number_of_employees,
-          candidate_emails: details.candidate_emails,
-          jd_file_buffer: jdBuffer?.toString("base64"),
-          jd_file_name: jdFileName,
-        }),
-      });
+fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    source: "payment_webhook",
+    job_function: details.job_function,
+    other_job_function: details.other_job_function,
+    client_name: details.client_name,
+    company_name: details.company_name,
+    designation: details.designation,
+    location: details.location,
+    contact_number: details.contact_number,
+    email: details.email,
+    number_of_employees: details.number_of_employees,
+    candidate_emails: details.candidate_emails,
+    jd_file_buffer: jdBuffer?.toString("base64"),
+    jd_file_name: jdFileName,
+  }),
+})
+.then(() => console.log("📧 Email triggered"))
+.catch((err) => console.error("Email error:", err));
 
-      console.log("📧 /api/send-email triggered successfully");
-    }
+console.log("📧 Email call fired (non-blocking)");
+  }
 
     return NextResponse.json({ status: "ok" });
 
