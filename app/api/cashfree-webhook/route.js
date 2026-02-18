@@ -6,15 +6,16 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req) {
   try {
+    console.log("🚀 CASHFREE WEBHOOK HIT");
+
     const body = await req.json();
 
-    /* =========================================
-       1️⃣ ACCEPT ONLY PAYMENT SUCCESS
-    ========================================= */
-    if (
-      body.type !== "PAYMENT_SUCCESS_WEBHOOK" &&
-      body.event_type !== "PAYMENT_SUCCESS"
-    ) {
+    const isPaymentSuccess =
+      body?.event_type === "PAYMENT_SUCCESS" ||
+      body?.type === "PAYMENT_SUCCESS_WEBHOOK";
+
+    if (!isPaymentSuccess) {
+      console.log("⏭ Webhook ignored");
       return NextResponse.json({ status: "ignored" });
     }
 
@@ -26,7 +27,7 @@ export async function POST(req) {
     }
 
     /* =========================================
-       2️⃣ FETCH STRAPI RECORD (WITH JD)
+       FETCH STRAPI RECORD
     ========================================= */
     const findRes = await fetch(
       `${process.env.STRAPI_URL}/api/psychometric-requests?filters[order_id][$eq]=${orderId}&populate=jd_file`,
@@ -47,9 +48,10 @@ export async function POST(req) {
     const documentId = record.documentId;
 
     /* =========================================
-       3️⃣ HARD LOCK (IDEMPOTENCY)
+       IDEMPOTENCY CHECK
     ========================================= */
     if (record.webhook_processed === true) {
+      console.log("🔒 Already processed");
       return NextResponse.json({ status: "already processed" });
     }
 
@@ -72,8 +74,10 @@ export async function POST(req) {
     );
 
     /* =========================================
-       4️⃣ FETCH JD FILE (EXACT send-email LOGIC)
+       FETCH JD FILE (SAFE)
     ========================================= */
+    console.log("📎 JD FILE OBJECT:", JSON.stringify(record.jd_file, null, 2));
+
     const jdData = record.jd_file?.data;
 
     if (!jdData?.attributes?.url) {
@@ -85,12 +89,19 @@ export async function POST(req) {
       : `${process.env.STRAPI_URL}${jdData.attributes.url}`;
 
     const jdResponse = await fetch(jdUrl);
+
+    if (!jdResponse.ok) {
+      throw new Error(`Failed to fetch JD file: ${jdResponse.status}`);
+    }
+
     const jdBuffer = Buffer.from(await jdResponse.arrayBuffer());
 
     /* =========================================
-       5️⃣ SEND EMAIL (IDENTICAL TEMPLATE + ATTACHMENT)
+       SEND EMAIL (IDENTICAL TO send-email)
     ========================================= */
-    await resend.emails.send({
+    console.log("📤 Sending HR email...");
+
+    const emailRes = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL,
       to: process.env.PSYCHOMETRIC_ADMIN_EMAIL.split(","),
       subject: "New Paid Psychometric Assessment Request",
@@ -110,15 +121,17 @@ export async function POST(req) {
       attachments: [
         {
           filename: jdData.attributes.name,
-          content: jdBuffer, // 🔥 EXACT SAME AS send-email
+          content: jdBuffer,
         },
       ],
     });
 
+    console.log("📨 RESEND RESPONSE:", emailRes);
+
     return NextResponse.json({ status: "processed" });
 
   } catch (err) {
-    console.error("Cashfree webhook error:", err);
+    console.error("❌ Cashfree webhook error:", err);
     return NextResponse.json(
       { error: "failed", message: err.message },
       { status: 500 }
