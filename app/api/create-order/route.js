@@ -79,7 +79,9 @@ export async function POST(req) {
     number_of_employees: Number(clientDetails.number_of_employees),
     email: clientDetails.email,
     candidate_emails: candidateEmails,
-    jd_file: fileId,
+    jd_file: {
+  connect: [fileId],
+}
   },
 }),
       }
