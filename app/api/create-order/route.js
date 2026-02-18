@@ -123,10 +123,7 @@ console.log("🔥 STRAPI RESPONSE DATA:", strapiData);
           },
           order_meta: {
             return_url: `${baseUrl}/payment-success?order_id={order_id}`,
-            notify_url:
-              process.env.CASHFREE_ENV === "production"
-                ? `${baseUrl}/api/cashfree-webhook`
-                : undefined,
+            notify_url: `${baseUrl}/api/cashfree-webhook`,
           },
         }),
       }
