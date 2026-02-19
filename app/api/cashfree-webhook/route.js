@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { psychometricHrEmailTemplate } from "@/lib/emails/psychometricHrEmailTemplate";

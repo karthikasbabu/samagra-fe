@@ -22,8 +22,10 @@ export async function POST(req) {
 
     const count = candidateEmails.length;
     const pricePerUnit = count >= 5 ? 650 : 850;
-    const totalAmount = count * pricePerUnit;
+   const totalAmount = 1; // 🔥 TEMPORARY ₹1 LIVE TEST
 
+    
+    
     const orderId = "ORDER_" + Date.now();
 
     /* ========= Upload JD to Strapi ========= */
