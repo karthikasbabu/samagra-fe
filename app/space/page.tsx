@@ -50,19 +50,42 @@ function ThreeLogo() {
     const loader = new THREE.TextureLoader();
     const texture = loader.load("/images/Space-logo1.png");
 
-    const geometry = new THREE.PlaneGeometry(5.6, 5.1);
 
-    const material = new THREE.MeshPhysicalMaterial({
-      map: texture,
-      transparent: true,
-      roughness: 0.45,
-      metalness: 0.2,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.2,
-    });
+loader.load("/images/Space-logo1.png", (texture) => {
+  const aspect = texture.image.width / texture.image.height;
 
-    const logo = new THREE.Mesh(geometry, material);
-    scene.add(logo);
+  const baseHeight = 4.4; // ← slightly bigger than before
+  const width = baseHeight * aspect;
+
+  const geometry = new THREE.PlaneGeometry(width, baseHeight);
+
+  const material = new THREE.MeshPhysicalMaterial({
+    map: texture,
+    transparent: true,
+    roughness: 0.45,
+    metalness: 0.2,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.2,
+  });
+
+  const logo = new THREE.Mesh(geometry, material);
+
+  // 👇 responsive scaling
+  const scale =
+    window.innerWidth < 640
+      ? 0.55     // mobile
+      : window.innerWidth < 1024
+      ? 0.75     // tablet
+      : 1;       // desktop keeps full size
+
+  logo.scale.set(scale, scale, scale);
+
+  scene.add(logo);
+
+  animateLogo(logo);
+});
+
+
 
     let targetX = 0;
     let targetY = 0;
@@ -74,23 +97,49 @@ function ThreeLogo() {
 
     document.addEventListener("mousemove", handleMouseMove);
 
-    const animate = () => {
-      requestAnimationFrame(animate);
+   function animateLogo(logo: THREE.Mesh) {
+  let targetX = 0;
+  let targetY = 0;
 
-      logo.rotation.y += (targetX - logo.rotation.y) * 0.14;
-      logo.rotation.x += (targetY - logo.rotation.x) * 0.14;
-      logo.position.y = Math.sin(Date.now() * 0.001) * 0.06;
+  const handleMouseMove = (e: MouseEvent) => {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+  };
 
-      renderer.render(scene, camera);
-    };
+  document.addEventListener("mousemove", handleMouseMove);
 
-    animate();
+  const animate = () => {
+    requestAnimationFrame(animate);
+
+    logo.rotation.y += (targetX - logo.rotation.y) * 0.14;
+    logo.rotation.x += (targetY - logo.rotation.x) * 0.14;
+    logo.position.y = Math.sin(Date.now() * 0.001) * 0.06;
+
+    renderer.render(scene, camera);
+  };
+
+  animate();
+}
+
 
     const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  scene.children.forEach((child) => {
+    if (child instanceof THREE.Mesh) {
+      const scale =
+        window.innerWidth < 640
+          ? 0.45
+          : window.innerWidth < 1024
+          ? 0.75
+          : 1;
+
+      child.scale.set(scale, scale, scale);
+    }
+  });
+};
 
     window.addEventListener("resize", handleResize);
 
