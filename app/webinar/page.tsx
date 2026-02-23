@@ -210,10 +210,10 @@ export default function WebinarListPage() {
           <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
-        <section className="container mx-auto px-4 py-10 max-w-5xl">
+      {/* <section className="container mx-auto px-4 py-10 max-w-5xl">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-    {/* LEFT — IMAGE */}
+    {/* LEFT — IMAGE 
     <div className="rounded-2xl overflow-hidden shadow-xl">
       <img
         src="/images/webinar-image2.jpeg"
@@ -222,7 +222,7 @@ export default function WebinarListPage() {
       />
     </div>
 
-    {/* RIGHT — CONTENT */}
+    {/* RIGHT — CONTENT 
     <div className="space-y-6">
       <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
         Hidden Reasons Behind Low Sales in Business
@@ -234,7 +234,7 @@ export default function WebinarListPage() {
 
       <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
 
-  {/* Title */}
+  {/* Title 
   <div className="flex items-center gap-2">
     <Target className="text-[#04016C]" size={20} />
     <p className="font-semibold text-lg">
@@ -242,7 +242,7 @@ export default function WebinarListPage() {
     </p>
   </div>
 
-  {/* Date & Time */}
+  {/* Date & Time 
   <div className="flex items-center gap-4 text-gray-700 text-lg">
 
     <div className="flex items-center gap-1">
@@ -257,7 +257,7 @@ export default function WebinarListPage() {
 
   </div>
 
-  {/* Price */}
+  {/* Price 
   <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
     <IndianRupee size={20} />
     <span>99 Only</span>
@@ -266,7 +266,7 @@ export default function WebinarListPage() {
 </div>
 
 
-      {/* REGISTER BUTTON */}
+      {/* REGISTER BUTTON
       <motion.a
         href="https://payments.cashfree.com/forms/BCHWebinarWebsite"
         target="_blank"
@@ -283,12 +283,12 @@ export default function WebinarListPage() {
     </div>
 
   </div>
-</section>
+</section> */}
 
-      <section className="container mx-auto px-4 py-10 max-w-5xl">
+     {/* <section className="container mx-auto px-4 py-10 max-w-5xl">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-    {/* LEFT — IMAGE */}
+    {/* LEFT — IMAGE 
     <div className="rounded-2xl overflow-hidden shadow-xl">
       <img
         src="/images/webinar-image.jpeg"   // 👈 your image
@@ -297,7 +297,7 @@ export default function WebinarListPage() {
       />
     </div>
 
-    {/* RIGHT — CONTENT */}
+    {/* RIGHT — CONTENT 
     <div className="space-y-6">
       <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
         Fundamentals of BUSINESS — LIVE WEBINAR in TAMIL
@@ -310,7 +310,7 @@ export default function WebinarListPage() {
 
     <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
 
-  {/* Title */}
+  {/* Title
   <div className="flex items-center gap-2">
     <Target className="text-[#04016C]" size={20} />
     <p className="font-semibold text-lg">
@@ -318,7 +318,7 @@ export default function WebinarListPage() {
     </p>
   </div>
 
-  {/* Date & Time */}
+  {/* Date & Time
   <div className="flex items-center gap-4 text-gray-700 text-lg">
 
     <div className="flex items-center gap-1">
@@ -333,7 +333,7 @@ export default function WebinarListPage() {
 
   </div>
 
-  {/* Price */}
+  {/* Price 
   <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
     <IndianRupee size={20} />
     <span>99 Only</span>
@@ -356,7 +356,7 @@ export default function WebinarListPage() {
     </div>
   </div>
 </section>
-
+} */}
 
 
       </div>
