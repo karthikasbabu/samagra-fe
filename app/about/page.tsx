@@ -269,7 +269,7 @@ purpose and working on it tirelessly brings results.
     viewport={{ once: true }}
     className={styles.purposeText}
   >
-    “ To creative Meaningful, progressive and value driven leaders by
+    “ To create Meaningful, progressive and value driven leaders by
     providing tools and strategies to unleash their immense potential. ”
   </motion.p>
 </section>
