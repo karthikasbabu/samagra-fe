@@ -49,7 +49,7 @@ export default function GalleryAllContent() {
 
   useEffect(() => {
     const load = async () => {
-      const res = await fetch(`${API_URL}/api/galleries?populate=*`);
+      const res = await fetch(`${API_URL}/api/galleries?populate=*&pagination[pageSize]=500`);
       const json = await res.json();
 
       const out: MediaItem[] = [];

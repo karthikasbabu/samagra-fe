@@ -84,7 +84,7 @@ const handleViewMore = () => {
     const load = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`${API_URL}/api/galleries?populate=*`);
+        const res = await fetch(`${API_URL}/api/galleries?populate=*&pagination[pageSize]=500`);
         const json = await res.json();
 
         const out: MediaItem[] = [];
