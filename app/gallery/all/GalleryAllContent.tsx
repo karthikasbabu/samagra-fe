@@ -58,21 +58,29 @@ export default function GalleryAllContent() {
         if (!entry.media) return;
         if (entry.category?.id !== categoryId) return;
 
-        const formats = entry.media.formats || {};
-        const best =
-          formats.large?.url ||
-          formats.medium?.url ||
-          formats.small?.url ||
-          formats.thumbnail?.url ||
-          entry.media.url;
+        const mediaList = Array.isArray(entry.media) ? entry.media : [entry.media];
 
-        out.push({
-          id: String(entry.id),
-          src: normalize(best),
-          categoryId,
-          subTitle: entry.sub_title ?? null,
-          year: entry.year ?? null,
-        });
+mediaList.forEach((media) => {
+  if (!media) return;
+
+  const formats = media.formats || {};
+  const best =
+    formats.large?.url ||
+    formats.medium?.url ||
+    formats.small?.url ||
+    formats.thumbnail?.url ||
+    media.url;
+
+  if (!best) return;
+
+  out.push({
+    id: `${entry.id}-${media.url}`,
+    src: normalize(best),
+    categoryId,
+    subTitle: entry.sub_title ?? null,
+    year: entry.year ?? null,
+  });
+});
       });
 
       setItems(out);
@@ -133,7 +141,7 @@ export default function GalleryAllContent() {
                   className={styles.imageCard}
                   onClick={() => setActiveImage(item.src)}
                 >
-                  <img src={item.src} alt="" />
+                 {item.src && <img src={item.src} alt="" />}
                 </div>
               ))}
 

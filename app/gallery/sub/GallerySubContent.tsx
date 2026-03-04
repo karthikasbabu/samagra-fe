@@ -47,7 +47,7 @@ export default function GallerySubContent() {
 
   useEffect(() => {
     const load = async () => {
-      const res = await fetch(`${API_URL}/api/galleries?populate=*`);
+      const res = await fetch(`${API_URL}/api/galleries?populate=*&pagination[pageSize]=500`);
       const json = await res.json();
 
       const out: MediaItem[] = [];
@@ -58,18 +58,26 @@ export default function GallerySubContent() {
         if (entry.sub_title !== subTitle) return;
         if (String(entry.year) !== String(year)) return;
 
-        const formats = entry.media.formats || {};
-        const best =
-          formats.large?.url ||
-          formats.medium?.url ||
-          formats.small?.url ||
-          formats.thumbnail?.url ||
-          entry.media.url;
+       const mediaList = Array.isArray(entry.media) ? entry.media : [entry.media];
 
-        out.push({
-          id: String(entry.id),
-          src: normalize(best),
-        });
+mediaList.forEach((media) => {
+  if (!media) return;
+
+  const formats = media.formats || {};
+  const best =
+    formats.large?.url ||
+    formats.medium?.url ||
+    formats.small?.url ||
+    formats.thumbnail?.url ||
+    media.url;
+
+  if (!best) return;
+
+  out.push({
+    id: `${entry.id}-${media.url}`,
+    src: normalize(best),
+  });
+});
       });
 
       setItems(out);
@@ -99,7 +107,7 @@ export default function GallerySubContent() {
           className={styles.imageCard}
           onClick={() => setActiveImage(item.src)}
         >
-          <img src={item.src} alt="" />
+          {item.src && <img src={item.src} alt="" />}
         </div>
       ))}
     </div>

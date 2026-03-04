@@ -92,32 +92,36 @@ const handleViewMore = () => {
         json.data?.forEach((entry: StrapiGalleryEntry) => {
           const type = entry.type === "video" ? "video" : "picture";
 
-          const media = entry.media;
-          if (!media) return;
+          const mediaList = Array.isArray(entry.media) ? entry.media : [entry.media];
 
-          // pick best format
-          const formats = media.formats || {};
-          const best =
-            formats.large?.url ||
-            formats.medium?.url ||
-            formats.small?.url ||
-            formats.thumbnail?.url ||
-            media.url;
+mediaList.forEach((media) => {
+  if (!media) return;
 
-          const src = normalize(best);
-          const poster = normalize(formats.thumbnail?.url || media.url);
+  const formats = media.formats || {};
+  const best =
+    formats.large?.url ||
+    formats.medium?.url ||
+    formats.small?.url ||
+    formats.thumbnail?.url ||
+    media.url;
 
-          const categoryId = entry.category?.id ?? null;
-          const categoryName = entry.category?.name ?? "Uncategorized";
+  if (!best) return;
 
-          out.push({
-            id: String(entry.id),
-            type,
-            src,
-            poster,
-            categoryId,
-            categoryName,
-          });
+  const src = normalize(best);
+  const poster = normalize(formats.thumbnail?.url || media.url);
+
+  const categoryId = entry.category?.id ?? null;
+  const categoryName = entry.category?.name ?? "Uncategorized";
+
+  out.push({
+    id: `${entry.id}-${media.url}`,
+    type,
+    src,
+    poster,
+    categoryId,
+    categoryName,
+  });
+});
         });
 
         setItems(out);
