@@ -61,7 +61,7 @@ export default function LiveSessions() {
 
 {/* ---- BUTTON ---- */}
 <div className={styles.buttonWrapper}>
-  <Link href="/webinar" className={styles.buttonLink}>
+  <Link href="/contact" className={styles.buttonLink}>
     <button className={styles.learnMoreButton}>
   <span className={styles.buttonText}>Enquiry</span>
 

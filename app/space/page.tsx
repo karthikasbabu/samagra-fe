@@ -9,9 +9,154 @@ import Navbar from "../components/Navbar";
 import Link from "next/link";
 import WhatsAppButton from "../components/WhatsAppButton";
 import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
+import styles from "./space.module.css";
+import { useRef } from "react";
+import * as THREE from "three";
+
+
+function ThreeLogo() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) return;
+
+    const canvas = canvasRef.current;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.z = 5.4;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+    });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.99));
+
+    const light = new THREE.DirectionalLight(0xffffff, 0.8);
+    light.position.set(1, 1, 3);
+    scene.add(light);
+
+    const loader = new THREE.TextureLoader();
+    const texture = loader.load("/images/Space-logo1.png");
+
+
+loader.load("/images/Space-logo1.png", (texture) => {
+  const aspect = texture.image.width / texture.image.height;
+
+  const baseHeight = 4.4; // ← slightly bigger than before
+  const width = baseHeight * aspect;
+
+  const geometry = new THREE.PlaneGeometry(width, baseHeight);
+
+  const material = new THREE.MeshPhysicalMaterial({
+    map: texture,
+    transparent: true,
+    roughness: 0.45,
+    metalness: 0.2,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.2,
+  });
+
+  const logo = new THREE.Mesh(geometry, material);
+
+  // 👇 responsive scaling
+  const scale =
+    window.innerWidth < 640
+      ? 0.55     // mobile
+      : window.innerWidth < 1024
+      ? 0.75     // tablet
+      : 1;       // desktop keeps full size
+
+  logo.scale.set(scale, scale, scale);
+
+  scene.add(logo);
+
+  animateLogo(logo);
+});
 
 
 
+    let targetX = 0;
+    let targetY = 0;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+
+   function animateLogo(logo: THREE.Mesh) {
+  let targetX = 0;
+  let targetY = 0;
+
+  const handleMouseMove = (e: MouseEvent) => {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+  };
+
+  document.addEventListener("mousemove", handleMouseMove);
+
+  const animate = () => {
+    requestAnimationFrame(animate);
+
+    logo.rotation.y += (targetX - logo.rotation.y) * 0.14;
+    logo.rotation.x += (targetY - logo.rotation.x) * 0.14;
+    logo.position.y = Math.sin(Date.now() * 0.001) * 0.06;
+
+    renderer.render(scene, camera);
+  };
+
+  animate();
+}
+
+
+    const handleResize = () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  scene.children.forEach((child) => {
+    if (child instanceof THREE.Mesh) {
+      const scale =
+        window.innerWidth < 640
+          ? 0.45
+          : window.innerWidth < 1024
+          ? 0.75
+          : 1;
+
+      child.scale.set(scale, scale, scale);
+    }
+  });
+};
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", handleResize);
+      renderer.dispose();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+     className="absolute inset-0 w-full h-full z-[5] opacity-95"
+    />
+  );
+}
 
 // ✅ COUNTER HOOK (must be above component)
 const useRafCounter = (target: number, duration: number = 1200) => {
@@ -98,79 +243,91 @@ const counters: CounterValue[] = [
 
       <div className="min-h-screen bg-white text-slate-900">
 
-        {/* =====================
-            HERO SECTION
-        ====================== */}
-       <header className="relative w-full  flex items-center justify-center overflow-hidden">
+      {/* =====================
+    NEW HERO SECTION
+===================== */}
+<section className={`relative w-full h-screen overflow-hidden ${styles.heroBackground}`}>
 
   {/* Background Video */}
-  <video
-    src="/videos/space-hero-video.mp4"
-    autoPlay
-    loop
-    muted
-    playsInline
-    className="absolute inset-0 w-full h-full object-cover"
-  />
+ 
 
-  {/* Dark Overlay for readability */}
+  {/* Wave Background */}
+  <div className="absolute bottom-0 left-0 w-full h-[70%] pointer-events-none z-[1]">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="absolute w-full h-full">
+      <path
+        d="M0,160 C360,220 1080,100 1440,160 L1440,320 L0,320 Z"
+        fill="rgba(0,120,255,0.08)"
+      />
+    </svg>
 
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="absolute w-full h-full">
+      <path
+        d="M0,180 C360,140 1080,220 1440,180 L1440,320 L0,320 Z"
+        fill="rgba(0,120,255,0.04)"
+      />
+    </svg>
 
-  {/* Foreground Content */}
-  <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white mt-[-130px] md:mt-[-150px] ">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="absolute w-full h-full">
+      <path
+        d="M0,150 C360,200 1080,120 1440,150 L1440,320 L0,320 Z"
+        fill="rgba(0,120,255,0.03)"
+      />
+    </svg>
+  </div>
+{/* Soft Top & Bottom Shadow Gradient */}
+<div className="absolute inset-0 z-0 pointer-events-none">
 
-    {/* SPACE LOGO */}
-    <Image
-      src="/images/Space-logo1.png"
-      alt="SPACE Logo"
-      width={500}
-      height={200}
-      className="mx-auto w-[400px] md:w-[480px] lg:w-[640px] object-contain"
-    />
+  {/* Top shadow */}
+  <div className="absolute top-0 left-0 w-full h-[35%] 
+    bg-gradient-to-b from-gray-400/50 via-gray-200/30 to-transparent" />
 
+  {/* Bottom shadow */}
+  <div className="absolute bottom-0 left-0 w-full h-[45%] 
+    bg-gradient-to-t from-[#bfc7d6] via-[#d9dde7]/70 to-transparent" />
 
-    {/* SUB-TAGLINE */}
-   <p className="mt-[-40px] text-[18px] md:text-[20px] font-medium text-[#002B6B] flex justify-center flex-wrap">
-  <span className="mx-2">Global</span>
-  <span className="text-[#00A9FF]">|</span>
+  {/* Subtle center light */}
+  <div className={`absolute inset-0 ${styles.bgRadialGradient}`} />
 
-  <span className="mx-2">Premium</span>
-  <span className="text-[#00A9FF]">|</span>
+</div>
 
-  <span className="mx-2">Collaborative</span>
-  <span className="text-[#00A9FF]">|</span>
+  {/* Three.js Canvas */}
+  <ThreeLogo />
 
-  <span className="mx-2">Growth-Oriented</span>
-</p>
+  {/* Text Content */}
+  <div className="absolute bottom-[5%] w-full text-center z-[10] px-6">
 
+    {/* Tagline */}
+    <p className="text-[18px] md:text-[20px] font-medium text-[#002B6B] tracking-[4px] uppercase">
+      Global | Premium | Collaborative | Growth-Oriented
+    </p>
 
-
-    {/* MAIN HEADING */}
-    <h1 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-wide text-[#002B6B]">
+    {/* Heading */}
+    <h1 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-wide text-[#002B6B]">
       COMMUNITY OF ENTREPRENEURS
     </h1>
 
-    {/* CTA BUTTON */}
+    {/* CTA */}
     <div className="mt-8">
       <Link
         href="/contact"
-        className="
-          group inline-flex items-center gap-3 
-          bg-[#00A9FF] hover:bg-[#00BFFF] 
-          text-white px-6 py-3 rounded-full
-          font-semibold shadow-lg transition-all duration-300
-          hover:-translate-y-1
-        "
+        className="group inline-flex items-center gap-3 
+        bg-[#00A9FF] hover:bg-[#00BFFF] 
+        text-white px-6 py-3 rounded-full
+        font-semibold shadow-lg transition-all duration-300
+        hover:-translate-y-1"
       >
         <span className="transition-all duration-300 group-hover:tracking-wide">
           Join SPACE
         </span>
-        <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-2" />
+        <ArrowRight
+          size={18}
+          className="transition-transform duration-300 group-hover:translate-x-2"
+        />
       </Link>
     </div>
-
   </div>
-</header>
+</section>
+
 
 
 {/* =====================================================

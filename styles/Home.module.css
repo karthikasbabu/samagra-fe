@@ -2517,6 +2517,7 @@ background: linear-gradient(
 
 /* Logo Image */
 .logoImg {
+  max-height: 130px;
   object-fit: contain;
   width: 100%;
   height: auto;

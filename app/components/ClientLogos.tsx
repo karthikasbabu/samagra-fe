@@ -7,8 +7,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const logos = [
-  "AGTE-01.png","Almaraghi.png","Alzico-01.png","Best Bakery-01.png",
-  "Cigma-01.png","Danat Group-01.png","Diaz Invest-01.png","Essar-01.png",
+  "AGTE-01.png","Almaraghi.png","IMG_8947 - Vishnu S 1.png","OPUS LOGO_00001.png","Oxy Valley Logo.png", "womonex gold.png", "bluedot_final_logo - Nijil Tharakandathil.png", "BOSQ LOGO COLOUR VALUE-01 - OPERATIONS MANAGER.png", "DAC logo - Dr George Koluthara.png", "ELSOL LOGO-01 - Libin Boban (1).png", "Euro Tech New Logo - MUHAMMED KALLAT.png", "Fi-Tec Logo- Latest 2018 - Jayachandran KP.png", "German_Parts_Logo_Final-01_result - Irshad Shihabudeen (1).png", "IMG_3249 - Charles Thayil.png","IMG_6462 - Sajan Ashok Tradelines.png", "IMG_6806 - irfan rahman.png",
+  "Diaz Invest-01.png","Essar-01.png", "PRAYANA LOGO - rathish vr.png","SERAH OPTICALS_LOGO.png","TAJ_Furniture.png",
   "Greentech-01.png","Kabani-01.png","Kallat-01.png","Lakshya-01.png",
   "Ma_din Polytechnic College-01.png","Mother_s-01.png","Navio-01.png",
   "Parambadan-01.png","Pradeep-01.png","Silver Line-01.png",

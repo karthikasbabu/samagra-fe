@@ -179,8 +179,8 @@ future-ready business.
     />
 
     <Image
-      src="/images/clients/Cigma-01.png"
-      alt="Client Cigma"
+      src="/images/clients/womonex gold.png"
+      alt="Client womenx gold"
       width={80}
       height={80}
       loading="lazy"

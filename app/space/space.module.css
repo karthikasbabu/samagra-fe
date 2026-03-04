@@ -1,0 +1,28 @@
+.heroBackground {
+  background:
+    /* 1️⃣ Bright horizontal glow behind logo */
+    radial-gradient(
+      ellipse 50% 35% at center,
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,0.98) 25%,
+      rgba(245,245,245,0.85) 45%,
+      rgba(255, 252, 252, 0.6) 60%,
+      rgba(255, 253, 253, 0.893) 75%,
+      rgba(0,0,0,0) 85%
+    ),
+
+    /* 2️⃣ Dark corner vignette */
+    radial-gradient(
+      circle at center,
+      rgba(23, 23, 23, 0) 55%,
+      rgba(34, 31, 31, 0.2) 75%,
+      rgba(0,0,0,0.38) 100%
+    ),
+
+    /* 3️⃣ Bottom subtle cool tint */
+    linear-gradient(
+      to top,
+      #fff 0%,
+      #fff 35%
+    );
+}
