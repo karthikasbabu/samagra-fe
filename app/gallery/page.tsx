@@ -1,22 +1,17 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useRef, useCallback  } from "react";
+import React, { useEffect, useMemo, useState, useCallback } from "react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ChatbotPage from "../chatbot/page";
 import { motion, AnimatePresence } from "framer-motion";
-
 import styles from "./gallery.module.css";
-
 import { useRouter } from "next/navigation";
 import FloatingAssessmentCTA from "../components/FloatingAssessmentCTA";
 
-
-
 type MediaItem = {
   id: string;
-  type: "picture" | "video";
   src: string;
   poster?: string;
   categoryId: number | null;
@@ -25,7 +20,6 @@ type MediaItem = {
 
 type StrapiGalleryEntry = {
   id: number;
-  type?: string;
   media?: {
     url: string;
     formats?: {
@@ -34,13 +28,12 @@ type StrapiGalleryEntry = {
       small?: { url: string };
       thumbnail?: { url: string };
     };
-  };
+  } | any[];
   category?: {
     id: number;
     name: string;
   };
 };
-
 
 export default function GalleryPage() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -48,80 +41,78 @@ export default function GalleryPage() {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<MediaItem[]>([]);
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
-  const [activeTab, setActiveTab] = useState<"pictures" | "videos">("pictures");
-const [selectedCategory, setSelectedCategory] = useState<number | "all" | null>(null);
+  const router = useRouter();
 
+  const normalize = useCallback(
+    (url: string | null | undefined) => {
+      if (!url) return "";
+      if (url.startsWith("http")) return url;
+      return `${API_URL}${url}`;
+    },
+    [API_URL]
+  );
 
-  const videoRefs = useRef<HTMLVideoElement[]>([]);
+  const handleViewMore = () => {
+    if (!selectedCategory) return;
 
+    const category = categories.find((c) => c.id === selectedCategory);
+    if (!category) return;
 
-const router = useRouter();
+    const query = new URLSearchParams({
+      categoryId: String(category.id),
+      categoryName: category.name,
+    }).toString();
 
-  const normalize = useCallback((url: string | null | undefined) => {
-  if (!url) return "";
-  if (url.startsWith("http")) return url;
-  return `${API_URL}${url}`;
-}, [API_URL]);
+    router.push(`/gallery/all?${query}`);
+  };
 
-
-const handleViewMore = () => {
-  if (!selectedCategory) return;
-
-  const category = categories.find(c => c.id === selectedCategory);
-  if (!category) return;
-
-  const query = new URLSearchParams({
-    categoryId: String(category.id),
-    categoryName: category.name,
-  }).toString();
-
-  router.push(`/gallery/all?${query}`);
-};
-
-  // ✔ FETCH STRAPI v5 GALLERY
+  // FETCH GALLERY
   useEffect(() => {
     const load = async () => {
       setLoading(true);
+
       try {
-        const res = await fetch(`${API_URL}/api/galleries?populate=*&pagination[pageSize]=500`);
+        const res = await fetch(
+          `${API_URL}/api/galleries?populate=*&pagination[pageSize]=500`
+        );
         const json = await res.json();
 
         const out: MediaItem[] = [];
 
         json.data?.forEach((entry: StrapiGalleryEntry) => {
-          const type = entry.type === "video" ? "video" : "picture";
+          const mediaList = Array.isArray(entry.media)
+            ? entry.media
+            : [entry.media];
 
-          const mediaList = Array.isArray(entry.media) ? entry.media : [entry.media];
+          mediaList.forEach((media) => {
+            if (!media) return;
 
-mediaList.forEach((media) => {
-  if (!media) return;
+            const formats = media.formats || {};
+            const best =
+              formats.large?.url ||
+              formats.medium?.url ||
+              formats.small?.url ||
+              formats.thumbnail?.url ||
+              media.url;
 
-  const formats = media.formats || {};
-  const best =
-    formats.large?.url ||
-    formats.medium?.url ||
-    formats.small?.url ||
-    formats.thumbnail?.url ||
-    media.url;
+            if (!best) return;
 
-  if (!best) return;
+            const src = normalize(best);
+            const poster = normalize(formats.thumbnail?.url || media.url);
 
-  const src = normalize(best);
-  const poster = normalize(formats.thumbnail?.url || media.url);
+            const categoryId = entry.category?.id ?? null;
+            const categoryName = entry.category?.name ?? "Uncategorized";
 
-  const categoryId = entry.category?.id ?? null;
-  const categoryName = entry.category?.name ?? "Uncategorized";
-
-  out.push({
-    id: `${entry.id}-${media.url}`,
-    type,
-    src,
-    poster,
-    categoryId,
-    categoryName,
-  });
-});
+            out.push({
+              id: `${entry.id}-${media.url}`,
+              src,
+              poster,
+              categoryId,
+              categoryName,
+            });
+          });
         });
 
         setItems(out);
@@ -135,7 +126,7 @@ mediaList.forEach((media) => {
     load();
   }, [API_URL, normalize]);
 
-  // ✔ unique categories
+  // UNIQUE CATEGORIES
   const categories = useMemo(() => {
     const map = new Map();
     items.forEach((i) => i.categoryId && map.set(i.categoryId, i.categoryName));
@@ -143,48 +134,19 @@ mediaList.forEach((media) => {
   }, [items]);
 
   useEffect(() => {
-  if (categories.length > 0 && selectedCategory === null) {
-    setSelectedCategory(categories[0].id); // 👈 first option auto-selected
-  }
-}, [categories, selectedCategory]);
+    if (categories.length > 0 && selectedCategory === null) {
+      setSelectedCategory(categories[0].id);
+    }
+  }, [categories, selectedCategory]);
 
-
-  // ✔ filter
   const filtered = items.filter((i) => {
-    if (activeTab === "pictures" && i.type !== "picture") return false;
-    if (activeTab === "videos" && i.type !== "video") return false;
- if (selectedCategory !== null && i.categoryId !== selectedCategory) return false;
+    if (selectedCategory !== null && i.categoryId !== selectedCategory)
+      return false;
     return true;
   });
 
-  
-const PREVIEW_COUNT = 15;
-
-const previewItems = filtered.slice(0, PREVIEW_COUNT);
-
-   useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target as HTMLVideoElement;  // ✔ typed
-        if (entry.isIntersecting) {
-          if (video.dataset.src) {
-            video.src = video.dataset.src;
-            video.removeAttribute("data-src");
-          }
-          observer.unobserve(video);
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-
-  videoRefs.current.forEach((video) => {
-    if (video) observer.observe(video);
-  });
-
-  return () => observer.disconnect();
-}, [filtered]);
+  const PREVIEW_COUNT = 15;
+  const previewItems = filtered.slice(0, PREVIEW_COUNT);
 
   return (
     <>
@@ -193,160 +155,88 @@ const previewItems = filtered.slice(0, PREVIEW_COUNT);
       <main className={styles.pageWrap}>
         {/* HERO */}
         <section className={styles.heroSection}>
-         <div className={styles.heroGradient} aria-hidden="true" />
-
-
+          <div className={styles.heroGradient} aria-hidden="true" />
           <div className={styles.heroOverlay} />
+
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>Gallery</h1>
-            <p className={styles.heroSubtitle}>Explore pictures and videos</p>
-
-            {/* toggle */}
-            <div className={styles.toggleWrapper}>
-              <div className={styles.togglePillar}>
-                <div
-                  className={`${styles.toggleOption} ${activeTab === "pictures" ? styles.active : ""}`}
-                  onClick={() => setActiveTab("pictures")}
-                >
-                  Pictures
-                </div>
-
-                <div
-                  className={`${styles.toggleOption} ${activeTab === "videos" ? styles.active : ""}`}
-                  onClick={() => setActiveTab("videos")}
-                >
-                  Videos
-                </div>
-
-                <motion.div
-                  className={styles.toggleIndicator}
-                  layout
-                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  style={{ left: activeTab === "pictures" ? "2px" : "calc(50% + 2px)" }}
-                />
-              </div>
-            </div>
-
-        
-
-
-
+            <p className={styles.heroSubtitle}>Explore our photo gallery</p>
           </div>
         </section>
 
-
         {/* GRID */}
-<section className={styles.gridSection}>
-  <div className={styles.sharedContainer}>
-
-    {/* categories */}
-    <div className={styles.categoryNav}>
-      {categories.map((c) => (
-        <span
-          key={c.id}
-          className={`${styles.categoryItem} ${
-            selectedCategory === c.id ? styles.active : ""
-          }`}
-          onClick={() => setSelectedCategory(c.id)}
-        >
-          <span>{c.name}</span>
-        </span>
-      ))}
-    </div>
-
-    {/* GRID */}
-    <div className={styles.grid}>
-      {previewItems.map((it, index) => (
-        <div
-          key={it.id}
-          className={styles.card}
-          onClick={() => setSelectedMedia(it)}
-        >
-          {it.type === "picture" ? (
-            <img src={it.src} className={styles.media} loading="lazy" />
-          ) : (
-            <div className={styles.videoWrapper}>
-              <video
-                ref={(el) => {
-                  if (el) videoRefs.current[index] = el;
-                }}
-                src={it.src}
-                muted
-                playsInline
-                className={styles.media}
-              />
-              <div className={styles.playButton}></div>
+        <section className={styles.gridSection}>
+          <div className={styles.sharedContainer}>
+            {/* categories */}
+            <div className={styles.categoryNav}>
+              {categories.map((c) => (
+                <span
+                  key={c.id}
+                  className={`${styles.categoryItem} ${
+                    selectedCategory === c.id ? styles.active : ""
+                  }`}
+                  onClick={() => setSelectedCategory(c.id)}
+                >
+                  <span>{c.name}</span>
+                </span>
+              ))}
             </div>
-          )}
-        </div>
-      ))}
-    </div>
 
-   <div className={styles.viewMoreWrapper}>
-  <button
-    className={styles.viewMoreBtn}
-    onClick={handleViewMore}
-  >
-    View More
-  </button>
-</div>
+            {/* images */}
+            <div className={styles.grid}>
+              {previewItems.map((it) => (
+                <div
+                  key={it.id}
+                  className={styles.card}
+                  onClick={() => setSelectedMedia(it)}
+                >
+                  {it.src && (
+                    <img
+                      src={it.src}
+                      className={styles.media}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
 
-
-  </div>
-</section>
-
-
+            <div className={styles.viewMoreWrapper}>
+              <button className={styles.viewMoreBtn} onClick={handleViewMore}>
+                View More
+              </button>
+            </div>
+          </div>
+        </section>
 
         {/* LIGHTBOX */}
         <AnimatePresence>
           {selectedMedia && (
-            <motion.div className={styles.lightboxBackdrop} onClick={() => {
-  // reset play icon
-  const wrappers = document.querySelectorAll(`.${styles.videoWrapper}`);
-  wrappers.forEach(w => w.classList.remove(styles.playing));
+            <motion.div
+              className={styles.lightboxBackdrop}
+              onClick={() => setSelectedMedia(null)}
+            >
+              <div
+                className={styles.lightboxInner}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <img
+                  src={selectedMedia.src}
+                  className={styles.lightboxMedia}
+                />
 
-  // pause all videos
-  const videos = document.querySelectorAll("video");
-  videos.forEach(v => {
-    v.pause();
-    v.currentTime = 0;
-  });
-
-  setSelectedMedia(null);
-}}>
-              <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
-                {selectedMedia.type === "video" ? (
-                  <video src={selectedMedia.src} controls autoPlay className={styles.lightboxMedia} />
-                ) : (
-                  <img src={selectedMedia.src} className={styles.lightboxMedia} />
-                )}
-               <button
-    className={styles.closeBtn}
-    onClick={(e) => {
-      e.stopPropagation();
-
-      const wrappers = document.querySelectorAll(`.${styles.videoWrapper}`);
-      wrappers.forEach(w => w.classList.remove(styles.playing));
-
-      const videos = document.querySelectorAll("video");
-      videos.forEach(v => {
-        v.pause();
-        v.currentTime = 0;
-      });
-
-      setSelectedMedia(null);
-    }}
-  >
-    ✕
-  </button>
-
-
-
+                <button
+                  className={styles.closeBtn}
+                  onClick={() => setSelectedMedia(null)}
+                >
+                  ✕
+                </button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </main>
+
       <FloatingAssessmentCTA />
       <WhatsAppButton />
       <ChatbotPage />
