@@ -119,7 +119,7 @@ export default function Footer() {
       {/* Footer Bottom */}
       <div className="footer-bottom">
        <p>
-  © 2025 Samagra Learning. All Rights Reserved. 
+  © 2026 Samagra Progressive Learning Solutions Pvt Ltd. All Rights Reserved. 
 </p>
 
        <div className="footer-socials">
