@@ -136,6 +136,74 @@ export default function FinancialConsultationPage() {
             </p>
           </motion.div>
 
+          {/* OFFERING 5 */}
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5 }}
+  viewport={{ once: true }}
+  className="mb-10"
+>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Diagnostic Assessment & Roadmap
+  </h3>
+</motion.div>
+
+{/* OFFERING 6 */}
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5 }}
+  viewport={{ once: true }}
+  className="mb-10"
+>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Finance & Accounts Transformation
+  </h3>
+</motion.div>
+
+{/* OFFERING 7 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Financial Planning, Control & Reporting
+  </h3>
+</motion.div>
+
+{/* OFFERING 8 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Compliance Oversight (Advisory & Coordination)
+  </h3>
+</motion.div>
+
+{/* OFFERING 9 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Strategic CFO Advisory to Management / Promoters
+  </h3>
+</motion.div>
+
+{/* OFFERING 10 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Execution Support & Change Management
+  </h3>
+</motion.div>
+
+{/* OFFERING 11 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Capability Building, Crisis & Decision Support
+  </h3>
+</motion.div>
+
+{/* OFFERING 12 */}
+<motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
+  <h3 className="text-2xl font-semibold text-[#003071]">
+    Cross-Functional Financial Alignment
+  </h3>
+</motion.div>
+
          
         </section>
       </main>

@@ -210,39 +210,43 @@ export default function WebinarListPage() {
           <p className="animate-fadein-slow mt-2">Learn from experts, explore insights, and grow your skills.</p>
         </section>
 
-      {/* <section className="container mx-auto px-4 py-10 max-w-5xl">
+     <section className="container mx-auto px-4 py-10 max-w-5xl">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-    {/* LEFT — IMAGE 
+    {/* LEFT — IMAGE */}
     <div className="rounded-2xl overflow-hidden shadow-xl">
       <img
-        src="/images/webinar-image2.jpeg"
+        src="/images/webinar-image.jpeg"
         alt="Webinar Learning Outcomes"
         className="w-full h-full object-cover"
       />
     </div>
 
-    {/* RIGHT — CONTENT 
+    {/* RIGHT — CONTENT */}
     <div className="space-y-6">
       <h2 className="text-3xl md:text-4xl font-bold text-[#ffff] leading-tight">
-        Hidden Reasons Behind Low Sales in Business
+      Enroll now at just ₹99—Multiply Your Growth in Revenue, Profit & Cash!
       </h2>
 
+      <h5 className="text-3xl md:text-2xl font-bold text-[#ffff] leading-tight">
+     Are you an entrepreneur looking to scale your business faster and smarter?
+      </h5>
+
       <p className="text-[#ffff] text-lg">
-       Uncover the real reasons your sales are low and learn proven ways to fix them in this live business webinar.
+      Join our powerful Webinar by Mr.Madhu Bhaskaran – Business Strategist & Coach.
       </p>
 
-      <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
+        {/* <div className="bg-gray-50 rounded-xl p-5 border space-y-3">
 
-  {/* Title 
+Title 
   <div className="flex items-center gap-2">
     <Target className="text-[#04016C]" size={20} />
     <p className="font-semibold text-lg">
       Webinar Details
     </p>
-  </div>
+  </div> 
 
-  {/* Date & Time 
+  {/* Date & Time
   <div className="flex items-center gap-4 text-gray-700 text-lg">
 
     <div className="flex items-center gap-1">
@@ -255,20 +259,20 @@ export default function WebinarListPage() {
       <span>7:00 PM - 9:00 PM</span>
     </div>
 
-  </div>
+  </div> 
 
   {/* Price 
   <div className="flex items-center gap-1 text-[#04016C] font-bold text-xl">
     <IndianRupee size={20} />
     <span>99 Only</span>
-  </div>
+  </div> 
 
-</div>
+</div>*/}
 
 
-      {/* REGISTER BUTTON
+      {/* REGISTER BUTTON */}
       <motion.a
-        href="https://payments.cashfree.com/forms/BCHWebinarWebsite"
+        href="https://event.webinarjam.com/kkrmy/register/lrpmgax?webinar_id=7"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Register for Goal Setting Webinar 2026"
@@ -280,10 +284,21 @@ export default function WebinarListPage() {
       >
         Register Now
       </motion.a>
+
+       <h6 className="text-2xl md:text-xl font-bold text-[#ffff] leading-tight">
+     Who should attend?
+      </h6>
+      <h6 className="text-2xl md:text-lg font-bold text-[#ffff]">
+    Entrepreneurs & Business owners only
+      </h6>
+      <h6 className="text-2xl md:text-xl font-bold text-[#ffff] leading-tight">
+     Don&apos;t miss this opportunity to transform your business growth. <br/>
+      Register Now and secure your seat!
+      </h6>
     </div>
 
   </div>
-</section> */}
+</section> 
 
      {/* <section className="container mx-auto px-4 py-10 max-w-5xl">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
