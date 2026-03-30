@@ -48,7 +48,11 @@ export default function ServicesPage() {
       slug: "sales-reengineering",
       icon: "/images/Sales Re-engineering Logo-01.png",
     },
-    
+    {
+      title: "Business Performance Dashboards",
+      slug: "business-performance-dashboards",
+      icon: "/images/Business Performance Dashboards-01.png",
+    },
     {
       title: "Performance Review Mastery",
       slug: "performance-review-mastery",
@@ -81,11 +85,6 @@ export default function ServicesPage() {
       title: "Psychometric Test",
       slug: "psychometric-test",
       icon: "/images/PT card Logo.png",
-    },
-    {
-      title: "Business Performance Dashboards",
-      slug: "business-performance-dashboards",
-      icon: "/images/Business Performance Dashboards-01.png",
     },
     {
       title: " Smart Tech Support",
