@@ -359,9 +359,9 @@ purpose and working on it tirelessly brings results.
     {/* ROW 1 — 3 cards */}
     <div className={styles.teamRow}>
       {[
-        { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya1.jpg" },
-        { name: "Judy Babychan", role: "Asst.Manager (Finance)", img: "/images/judy1.jpg" },
-        { name: "Krishnendu Ramakrishnan", role: "Asst.Manager (Content & Research)", img: "/images/krishnendu1.jpg" }
+        { name: "Dhanya Vishnu", role: "Operations Manager", img: "/images/dhanya1.jpg", description: "Leads operational excellence by ensuring smooth execution of programs and team coordination." },
+        { name: "Judy Babychan", role: "Asst.Manager (Finance)", img: "/images/judy1.jpg", description: "Leads operational excellence by ensuring smooth execution of programs and team coordination." },
+        { name: "Krishnendu Ramakrishnan", role: "Asst.Manager (Content & Research)", img: "/images/krishnendu1.jpg", description: "Leads operational excellence by ensuring smooth execution of programs and team coordination." }
       ].map((member, i) => (
         <motion.div
           key={i}
@@ -375,6 +375,10 @@ purpose and working on it tirelessly brings results.
           </div>
           <h4 className={styles.teamName}>{member.name}</h4>
           <p className={styles.teamRole}>{member.role}</p>
+          <p className={styles.teamDescription}>
+  {member.description}
+</p>
+
           <div className={styles.teamdot}></div>
         </motion.div>
       ))}
@@ -383,8 +387,8 @@ purpose and working on it tirelessly brings results.
     {/* ROW 2 — 2 cards */}
     <div className={styles.teamRowBottom}>
       {[
-        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali1.JPG" },
-        { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu1.jpg" }
+        { name: "Sonali Prince", role: "Asst.Manager (Sales & Strategy)", img: "/images/sonali1.JPG", description: "Leads operational excellence by ensuring smooth execution of programs and team coordination." },
+        { name: "Vishnu G Nath", role: "Data Analyst", img: "/images/vishnu1.jpg", description: "Analyzes data to provide insights and support decision-making processes." }
       ].map((member, i) => (
         <motion.div
           key={i}

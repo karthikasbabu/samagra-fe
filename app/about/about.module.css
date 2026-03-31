@@ -74,6 +74,15 @@
 }
 
 
+.teamDescription {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 220px;
+}
+
 /* LARGE SCREENS – max-width 1440px */
 @media (max-width: 1440px) {
   .gradientWrapper {
